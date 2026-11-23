@@ -1,0 +1,469 @@
+---
+import { s, c, nf, ordinal, dateFmt, snapshot, snapshotIsSample } from '../lib/data';
+import type { RaceRef } from '../lib/types';
+
+const race = (r?: RaceRef | null) => (r ? `${r.name.replace(' Grand Prix', ' GP')} ${r.season}` : '');
+const pct = (v: number, max: number) => (max > 0 ? Math.max(2, Math.min(100, (v / max) * 100)) : 0);
+const asOf = snapshot?.asOf ? `${race(snapshot.asOf)} (${dateFmt(snapshot.asOf.date)})` : '';
+const nav = [
+  { id: 'intro', label: 'Introduction' },
+  { id: 'career', label: 'Career' },
+  { id: 'seasons', label: 'Seasons' },
+  { id: 'circuits', label: 'Circuits' },
+  { id: 'teammates', label: 'Teammates' },
+  { id: 'vs', label: 'Vs Teams' },
+  { id: 'records', label: 'Records' },
+];
+const tiles = [
+  ['Wins', c('wins')], ['Poles', c('poles')], ['Podiums', c('podiums')], ['Titles', c('titles')],
+  ['Starts', c('starts')], ['Fastest laps', c('fastestLaps')], ['Points', c('points')], ['Front rows', c('frontRows')],
+  ['Laps led', c('lapsLed')], ['Hat-tricks', c('hatTricks')], ['Grand slams', c('grandSlams')], ['Sprint wins', c('sprintWins')],
+] as [string, number][];
+const pctTiles = [['Win rate', c('winPct')], ['Pole rate', c('polePct')], ['Podium rate', c('podiumPct')]] as [string, number][];
+const moreCareer = [
+  ['Points finishes', c('pointsFinishes')], ['Top-5 finishes', c('top5')], ['DNFs', c('dnfs')], ['Races led', c('racesLed')],
+  ['Sprint podiums', c('sprintPodiums')], ['Sprint poles', c('sprintPoles')], ['Points per start', c('pointsPerStart')],
+] as [string, number][];
+const maxCircWins = Math.max(1, ...s.circuits.map((x) => x.wins));
+const circuits = [...s.circuits].sort((a, b) => b.wins - a.wins || b.starts - a.starts);
+const maxSeasonPts = Math.max(1, ...s.seasons.map((x) => x.points));
+const wb = s.wb;
+---
+<section class="library surface-light section" id="library" data-sube data-surface="light" aria-labelledby="lib-title">
+  <div class="wrap">
+    <div class="lib__head">
+      <p class="label"><span class="dot"></span> Library</p>
+      <h2 id="lib-title">Every number, <em>documented.</em></h2>
+      <p class="lead">A living reference of everything the record book knows about Max. {snapshotIsSample ? 'Showing sample data until the first pipeline run.' : ''}</p>
+    </div>
+
+    <div class="doc" id="doc" data-tabs>
+      <aside class="doc__side">
+        <p class="doc__brand"><b>max</b> / library</p>
+        <div class="doc__tabs liquid" role="tablist" aria-label="Library sections" aria-orientation="vertical">
+          <span class="liquid__pill" aria-hidden="true"></span>
+          {nav.map((n, i) => (
+            <button type="button" role="tab" id={`tab-${n.id}`} aria-controls={`pane-${n.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={n.id}>{n.label}</button>
+          ))}
+        </div>
+        <p class="doc__ver mono">v{snapshot?.schemaVersion ?? 1} · {snapshot?.generatedAt?.slice(0, 10) ?? ''}</p>
+      </aside>
+
+      <div class="doc__main">
+        <p class="doc__crumb mono" aria-hidden="true">max / library / <span id="crumb">Introduction</span></p>
+
+        <!-- Introduction -->
+        <div class="pane" role="tabpanel" id="pane-intro" aria-labelledby="tab-intro" data-panel="intro">
+          <h3>Introduction</h3>
+          <p class="doc__p">{snapshot?.driver?.name ?? 'Max Verstappen'}, {snapshot?.driver?.nationality ?? ''}, #{snapshot?.driver?.permanentNumber ?? ''}, currently with {snapshot?.driver?.currentTeam ?? ''}. Figures run through the {asOf || 'latest race'}.</p>
+          <figure>
+            <div class="swatches">
+              {tiles.map(([l, v], i) => (
+                <div class="swatch" style={`--i:${i}`}><span class="swatch__v mono">{nf(v, v % 1 ? 1 : 0)}</span><span class="swatch__l">{l}</span></div>
+              ))}
+            </div>
+            <figcaption class="fig"><b>Fig. 1</b> Career totals.</figcaption>
+          </figure>
+          <figure>
+            <div class="specimens">
+              {pctTiles.map(([l, v]) => (
+                <div class="specimen"><span class="specimen__v">{nf(v, 1)}<small>%</small></span><span class="specimen__l label">{l}</span></div>
+              ))}
+            </div>
+            <figcaption class="fig"><b>Fig. 2</b> Conversion rates across every start.</figcaption>
+          </figure>
+          {s.headlines.length > 0 && (
+            <ul class="headlines">
+              {s.headlines.map((h) => <li>{h}</li>)}
+            </ul>
+          )}
+        </div>
+
+        <!-- Career -->
+        <div class="pane" role="tabpanel" id="pane-career" aria-labelledby="tab-career" data-panel="career" hidden>
+          <h3>Career</h3>
+          <div class="subtabs liquid" role="tablist" aria-label="Career views" data-subtabs>
+            <span class="liquid__pill" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-stab="rank">Rankings</button>
+            <button type="button" role="tab" aria-selected="false" data-stab="streaks">Streaks</button>
+            <button type="button" role="tab" aria-selected="false" data-stab="breakdown">Wins breakdown</button>
+          </div>
+          <div data-spanel="rank">
+            {s.rankings.length === 0 && <p class="doc__p">No rankings yet.</p>}
+            <div class="rk-grid">
+              {s.rankings.map((r) => {
+                const maxV = Math.max(1, ...r.top.map((e) => e.value), r.max.value);
+                return (
+                  <article class="rk">
+                    <header><span class="label">{r.label}</span><span class="rk__rank mono">{r.max.tied ? 'T-' : ''}P{r.max.rank}</span></header>
+                    <p class="rk__big">{r.max.display}</p>
+                    <p class="rk__rel">
+                      {r.ahead ? <span>Chasing <b>{r.ahead.name}</b> ({nf(r.ahead.value, 1)}), {nf(r.ahead.value - r.max.value, 1)} ahead.</span> : <span>Nobody is ahead. <b>P1.</b></span>}
+                      {r.behind && <span> {r.behind.name} is next behind ({nf(r.behind.value, 1)}).</span>}
+                    </p>
+                    <ol class="rk__top" aria-label={`Top 10, ${r.label}`}>
+                      {r.top.map((e) => (
+                        <li class={e.driverId === 'max_verstappen' ? 'me' : ''}>
+                          <span class="rk__pos mono">{e.rank}</span>
+                          <span class="rk__name">{e.name}</span>
+                          <span class="rk__bar"><i style={`--w:${pct(e.value, maxV)}%`}></i></span>
+                          <span class="rk__val mono">{nf(e.value, r.unit === 'percent' ? 1 : 0)}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {(r.note || r.source !== 'computed') && <p class="rk__note label">{r.note ?? ''} {r.source !== 'computed' ? `· ${r.source}` : ''}</p>}
+                  </article>
+                );
+              })}
+            </div>
+            <p class="fig"><b>Fig. 3</b> Where Max sits among every driver in Formula 1 history.</p>
+            <div class="mini-table">
+              {moreCareer.map(([l, v]) => <div><span>{l}</span><b class="mono">{nf(v, v % 1 ? 2 : 0)}</b></div>)}
+            </div>
+          </div>
+          <div data-spanel="streaks" hidden>
+            {s.streaks.length === 0 && <p class="doc__p">No streak data yet.</p>}
+            <div class="streaks">
+              {s.streaks.map((st) => (
+                <article class="streak">
+                  <span class="label">{st.label}</span>
+                  <p class="streak__v">{st.value}<small> best · P{st.rank} all time</small></p>
+                  <p class="streak__r">{race(st.from)} to {race(st.to)}</p>
+                  <p class="streak__c">Current run: <b class="mono">{st.current}</b></p>
+                  {st.record.length > 0 && <p class="streak__rec">Record: {st.record.map((r) => `${r.holder.name} (${r.value})`).join(', ')}</p>}
+                </article>
+              ))}
+            </div>
+            <p class="fig"><b>Fig. 4</b> Best-ever streaks versus the record holders.</p>
+          </div>
+          <div data-spanel="breakdown" hidden>
+            <div class="swatches swatches--sm">
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.fromPole)}</span><span class="swatch__l">Wins from pole</span></div>
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.fromFrontRow)}</span><span class="swatch__l">From the front row</span></div>
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.fromOutsideTop10)}</span><span class="swatch__l">From outside the top 10</span></div>
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.lightsToFlag)}</span><span class="swatch__l">Lights-to-flag</span></div>
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.hatTricks)}</span><span class="swatch__l">Hat-tricks</span></div>
+              <div class="swatch"><span class="swatch__v mono">{nf(wb.grandSlams)}</span><span class="swatch__l">Grand slams</span></div>
+            </div>
+            {wb.lowestGridWin && <p class="doc__p">Lowest grid slot he has won from: <b>P{wb.lowestGridWin.grid}</b> at the {race(wb.lowestGridWin.race)}.</p>}
+            {wb.comebackWins.length > 0 && (
+              <ul class="list">
+                {wb.comebackWins.map((w) => <li><span class="mono">P{w.grid}</span><span>{race(w.race)}</span></li>)}
+              </ul>
+            )}
+            <p class="fig"><b>Fig. 5</b> How the wins were built, including comebacks from P6 or lower.</p>
+          </div>
+        </div>
+
+        <!-- Seasons -->
+        <div class="pane" role="tabpanel" id="pane-seasons" aria-labelledby="tab-seasons" data-panel="seasons" hidden>
+          <h3>Seasons</h3>
+          <div class="subtabs liquid" role="tablist" aria-label="Season views" data-subtabs>
+            <span class="liquid__pill" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-stab="table">Season by season</button>
+            <button type="button" role="tab" aria-selected="false" data-stab="srecords">Season records</button>
+          </div>
+          <div data-spanel="table">
+            {s.seasons.length === 0 && <p class="doc__p">No seasons yet.</p>}
+            <div class="tscroll">
+              <table class="tbl">
+                <thead><tr><th>Year</th><th>Team</th><th>Pos</th><th>W</th><th>Pod</th><th>Pole</th><th>FL</th><th>Pts</th><th>Team share</th><th>Alone in WCC</th></tr></thead>
+                <tbody>
+                  {s.seasons.map((x) => (
+                    <tr class={x.champion ? 'champ' : ''}>
+                      <th scope="row">{x.season}{x.champion ? ' ★' : ''}</th>
+                      <td>{x.team}</td><td class="mono">{x.championshipPosition}</td>
+                      <td class="mono">{x.wins}</td><td class="mono">{x.podiums}</td><td class="mono">{x.poles}</td><td class="mono">{x.fastestLaps}</td>
+                      <td class="mono pts"><span class="pts__bar" style={`--w:${pct(x.points, maxSeasonPts)}%`}></span>{nf(x.points, 1)}</td>
+                      <td class="mono">{nf(x.shareOfTeamPoints, 0)}%</td>
+                      <td class="mono">P{x.aloneConstructorsPosition} of {x.constructorsCount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="fig"><b>Fig. 6</b> ★ marks a title year. "Alone in WCC" is where Max's points by themselves would rank among the constructors.</p>
+            {s.seasons.some((x) => x.champion) && (
+              <div class="mini-table">
+                {s.seasons.filter((x) => x.champion).map((x) => (
+                  <div><span>{x.season} title margin{x.clinchedWithRacesLeft != null ? `, clinched ${x.clinchedWithRacesLeft} to go` : ''}</span><b class="mono">{x.titleMargin} pts</b></div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div data-spanel="srecords" hidden>
+            {s.seasonRecords.length === 0 && <p class="doc__p">No season records yet.</p>}
+            <div class="rk-grid">
+              {s.seasonRecords.map((r) => {
+                const maxV = Math.max(1, ...r.top.map((e) => e.value), r.maxBest.value);
+                return (
+                  <article class="rk">
+                    <header><span class="label">{r.label}</span><span class="rk__rank mono">P{r.maxRank}</span></header>
+                    <p class="rk__big">{r.maxBest.display}<small> in {r.maxBest.season}</small></p>
+                    <p class="rk__rel">Record: {r.record.map((h) => `${h.holder.name}, ${h.season} (${nf(h.value, 1)})`).join('; ') || 'n/a'}</p>
+                    <ol class="rk__top">
+                      {r.top.map((e) => (
+                        <li class={e.holder.driverId === 'max_verstappen' ? 'me' : ''}>
+                          <span class="rk__pos mono">{e.rank}</span>
+                          <span class="rk__name">{e.holder.name} <small>{e.season}</small></span>
+                          <span class="rk__bar"><i style={`--w:${pct(e.value, maxV)}%`}></i></span>
+                          <span class="rk__val mono">{nf(e.value, 1)}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {r.note && <p class="rk__note label">{r.note}</p>}
+                  </article>
+                );
+              })}
+            </div>
+            <p class="fig"><b>Fig. 7</b> Best single-season figures, all drivers, all seasons.</p>
+          </div>
+        </div>
+
+        <!-- Circuits -->
+        <div class="pane" role="tabpanel" id="pane-circuits" aria-labelledby="tab-circuits" data-panel="circuits" hidden>
+          <h3>Circuits</h3>
+          <p class="doc__p">Won at <b>{circuits.filter((x) => x.wins > 0).length}</b> different circuits from {circuits.length} visited.</p>
+          {circuits.length === 0 && <p class="doc__p">No circuit data yet.</p>}
+          <ul class="bars">
+            {circuits.map((x) => (
+              <li>
+                <span class="bars__l">{x.name}<small>{x.country}</small></span>
+                <span class="bars__b"><i style={`--w:${pct(x.wins, maxCircWins)}%`}></i></span>
+                <span class="bars__v mono">{x.wins}<small>/{x.starts}</small></span>
+                <span class="bars__x mono">{x.poles}P {x.podiums}Pod{x.lastWin ? ` · last ${x.lastWin.season}` : ''}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="fig"><b>Fig. 8</b> Wins per circuit, out of starts there. P = poles, Pod = podiums.</p>
+        </div>
+
+        <!-- Teammates -->
+        <div class="pane" role="tabpanel" id="pane-teammates" aria-labelledby="tab-teammates" data-panel="teammates" hidden>
+          <h3>Teammates</h3>
+          {s.teammates.length === 0 && <p class="doc__p">No teammate data yet.</p>}
+          <div class="mates">
+            {s.teammates.map((t) => {
+              const rt = t.raceAhead.max + t.raceAhead.mate || 1;
+              const qt = t.qualiAhead.max + t.qualiAhead.mate || 1;
+              const pt = t.points.max + t.points.mate || 1;
+              const row = (l: string, a: number, b: number, tot: number) => (
+                <div class="h2h"><span class="label">{l}</span><span class="h2h__bar"><i style={`--w:${(a / tot) * 100}%`}></i></span><span class="mono h2h__v">{nf(a, l === 'Points' ? 1 : 0)} - {nf(b, l === 'Points' ? 1 : 0)}</span></div>
+              );
+              return (
+                <article class="mate">
+                  <header><h4>{t.teammate.name}</h4><span class="label">{t.seasons.join(', ')} · {t.races} races</span></header>
+                  {row('Race', t.raceAhead.max, t.raceAhead.mate, rt)}
+                  {row('Qualifying', t.qualiAhead.max, t.qualiAhead.mate, qt)}
+                  {row('Points', t.points.max, t.points.mate, pt)}
+                </article>
+              );
+            })}
+          </div>
+          <p class="fig"><b>Fig. 9</b> Head to head, Max first. Race comparison counts races both finished classified.</p>
+        </div>
+
+        <!-- Vs Teams -->
+        <div class="pane" role="tabpanel" id="pane-vs" aria-labelledby="tab-vs" data-panel="vs" hidden>
+          <h3>Vs Teams</h3>
+          {s.vs.allTime.constructorsTotal > 0 && (
+            <p class="doc__p">Max on his own has more wins than <b>{s.vs.allTime.constructorsWithFewerWins}</b> of {s.vs.allTime.constructorsTotal} constructors ever, more podiums than {s.vs.allTime.constructorsWithFewerPodiums} and more poles than {s.vs.allTime.constructorsWithFewerPoles}.</p>
+          )}
+          <div class="vs2">
+            <div>
+              <h4 class="label">Beaten on career wins</h4>
+              <ul class="list">{s.vs.allTime.notableBeaten.map((k) => <li><span>{k.name}</span><span class="mono">{k.wins} wins</span></li>)}</ul>
+            </div>
+            <div>
+              <h4 class="label">Still ahead</h4>
+              <ul class="list">{s.vs.allTime.stillAhead.map((k) => <li><span>{k.name}</span><span class="mono">{k.wins} wins</span></li>)}</ul>
+            </div>
+          </div>
+          {s.vs.seasons.length > 0 && (
+            <>
+              <h4 class="label" style="margin-top:2rem">Season by season: Max vs the constructors' table</h4>
+              <div class="tscroll">
+                <table class="tbl">
+                  <thead><tr><th>Year</th><th>Max pts</th><th>Alone in WCC</th><th>Teams outscored</th><th>Max wins</th><th>All other teams' wins</th></tr></thead>
+                  <tbody>
+                    {s.vs.seasons.map((x) => (
+                      <tr><th scope="row">{x.season}</th><td class="mono">{nf(x.maxPoints, 1)}</td><td class="mono">P{x.aloneConstructorsPosition}</td><td class="mono">{x.teamsOutscored}</td><td class="mono">{x.maxWins}</td><td class="mono">{x.otherWinsCombined}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+          <p class="fig"><b>Fig. 10</b> One driver against whole organisations.</p>
+        </div>
+
+        <!-- Records -->
+        <div class="pane" role="tabpanel" id="pane-records" aria-labelledby="tab-records" data-panel="records" hidden>
+          <h3>Records</h3>
+          {s.held.length === 0 && <p class="doc__p">No records held yet.</p>}
+          <ul class="held">
+            {s.held.map((h) => <li><span>{h.label}{h.tied ? ' (shared)' : ''}</span><b class="mono">{h.display}</b></li>)}
+          </ul>
+          <p class="fig"><b>Fig. 11</b> Records Max holds today.</p>
+          {s.youngest.length > 0 && (
+            <>
+              <h4 class="label" style="margin-top:2rem">Youngest ever</h4>
+              <div class="tscroll">
+                <table class="tbl">
+                  <thead><tr><th>Milestone</th><th>Max</th><th>Rank</th><th>Record holder</th></tr></thead>
+                  <tbody>
+                    {s.youngest.map((y) => (
+                      <tr>
+                        <th scope="row">{y.label}</th>
+                        <td class="mono">{y.max ? y.max.display : '-'}{y.max ? <small> · {race(y.max.race)}</small> : ''}</td>
+                        <td class="mono">{y.max ? ordinal(y.rank) : '-'}</td>
+                        <td>{y.record.holder.name} <small>{y.record.display}</small></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="fig"><b>Fig. 12</b> Age at each first, ranked against every driver.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .library { font-family: var(--font-lib); }
+  .library h2, .library h3 { font-family: var(--font-display); }
+  .lib__head { display: grid; gap: 1.2rem; justify-items: start; margin-bottom: 3rem; }
+  .lib__head .label { display: flex; gap: .6rem; align-items: center; }
+  .doc { display: grid; border-radius: var(--r-5); background: #fff; color: var(--color-cacao); border: 1px solid var(--rule); box-shadow: 0 30px 70px -40px rgba(16,22,47,.5); overflow: hidden; }
+  .doc__side { background: #f0f0f4; padding: 1rem; border-bottom: 1px solid var(--rule); display: grid; gap: .8rem; }
+  .doc__brand { font-size: 1rem; }
+  .doc__brand b { font-weight: 800; }
+  .doc__ver { font-size: .7rem; color: var(--color-nogal); display: none; }
+  .doc__main { padding: 1.4rem 1.2rem 2rem; min-width: 0; display: grid; gap: 1.2rem; align-content: start; }
+  .doc__crumb { font-size: .72rem; color: var(--color-nogal); }
+  .doc__main h3 { font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem); }
+  .doc__p { max-width: 46em; color: var(--color-nogal); }
+  .doc__p b { color: var(--color-cacao); }
+  .pane[hidden], [data-spanel][hidden] { display: none; }
+  .pane { display: grid; gap: 1.4rem; align-content: start; animation: paneIn .6s var(--ease-out-expo); }
+  @keyframes paneIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* liquid tabs */
+  .liquid { position: relative; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: var(--r-pill); background: rgba(16,22,47,.06); width: fit-content; max-width: 100%; }
+  .liquid::-webkit-scrollbar { display: none; }
+  .liquid button { position: relative; z-index: 1; height: 2.3rem; padding: 0 1rem; border-radius: var(--r-pill); font-size: .88rem; font-weight: 600; white-space: nowrap; color: var(--color-nogal); transition: color .35s var(--ease-suave); }
+  .liquid button[aria-selected='true'] { color: #fff; }
+  .liquid__pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); background: var(--noche); border-radius: var(--r-pill); transition: transform .55s var(--ease-out-expo), width .55s var(--ease-out-expo); }
+  html[data-compound='wet'] .liquid__pill { background: #14213d; }
+  .doc__side .liquid { background: transparent; padding: 0; width: auto; }
+
+  /* swatches (stat tiles) */
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .swatch { border-radius: var(--r-4); padding: 1rem 1rem .9rem; display: grid; gap: .2rem; background: var(--tile, #f0f0f4); transition: transform .5s var(--btn-ease); }
+  .swatch:nth-child(4n+1) { --tile: color-mix(in srgb, var(--arbol) 16%, #fff); }
+  .swatch:nth-child(4n+2) { --tile: color-mix(in srgb, var(--color-salvia) 70%, #fff); }
+  .swatch:nth-child(4n+3) { --tile: #e6e8f2; }
+  .swatch:hover { transform: translateY(-3px); }
+  .swatch__v { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1; font-family: var(--font-lib); }
+  .swatch__l { font-size: .8rem; color: var(--color-nogal); }
+  .swatches--sm { grid-template-columns: repeat(2, 1fr); }
+  .specimens { display: grid; gap: 1rem; }
+  .specimen { display: grid; border-bottom: 1px solid var(--rule); padding-bottom: .5rem; }
+  .specimen__v { font-size: clamp(3.4rem, 2rem + 6vw, 7rem); line-height: .95; letter-spacing: -.04em; font-weight: 800; }
+  .specimen__v small { font-size: .45em; color: var(--arbol); }
+  .fig { font-family: var(--font-mono); font-size: .72rem; color: var(--color-nogal); margin-top: .7rem; }
+  .fig b { color: var(--arbol); font-weight: 600; margin-right: .4rem; }
+  .headlines { display: grid; gap: .5rem; }
+  .headlines li { padding: .8rem 1rem; border-radius: var(--r-3); background: #f0f0f4; font-size: .95rem; }
+
+  /* rankings */
+  .subtabs { margin-bottom: .4rem; }
+  .rk-grid { display: grid; gap: 1rem; }
+  .rk { border: 1px solid var(--rule); border-radius: var(--r-4); padding: 1.1rem; display: grid; gap: .55rem; align-content: start; background: #fff; }
+  .rk header { display: flex; justify-content: space-between; align-items: center; }
+  .rk header .label { color: var(--color-nogal); }
+  .rk__rank { padding: .15rem .6rem; border-radius: var(--r-pill); background: var(--noche); color: #fff; font-size: .75rem; }
+  html[data-compound='wet'] .rk__rank { background: #14213d; }
+  .rk__big { font-size: clamp(2.6rem, 2rem + 2vw, 3.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .rk__big small { font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--color-nogal); }
+  .rk__rel { font-size: .85rem; color: var(--color-nogal); }
+  .rk__rel b { color: var(--color-cacao); }
+  .rk__top { display: grid; gap: 3px; margin-top: .3rem; }
+  .rk__top li { display: grid; grid-template-columns: 1.4rem minmax(6rem, 9rem) 1fr auto; gap: .5rem; align-items: center; font-size: .78rem; padding: 2px 0; }
+  .rk__top .me { font-weight: 700; color: var(--arbol); }
+  .rk__pos { color: var(--color-nogal); font-size: .7rem; }
+  .rk__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rk__name small { color: var(--color-nogal); font-weight: 400; }
+  .rk__bar { height: 6px; border-radius: 6px; background: rgba(16,22,47,.08); overflow: hidden; }
+  .rk__bar i { display: block; height: 100%; width: var(--w); background: var(--color-cacao); border-radius: inherit; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out-expo); }
+  .rk__top .me .rk__bar i { background: var(--arbol); }
+  .pane.vis .rk__bar i, .pane.vis .bars__b i, .pane.vis .h2h__bar i, .pane.vis .pts__bar { transform: scaleX(1); }
+  .rk__val { font-size: .74rem; }
+  .rk__note { font-size: .65rem; }
+  .mini-table { display: grid; gap: 1px; background: var(--rule); border-radius: var(--r-3); overflow: hidden; }
+  .mini-table > div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; background: #fff; font-size: .9rem; }
+  .streaks { display: grid; gap: 1rem; }
+  .streak { border: 1px solid var(--rule); border-radius: var(--r-4); padding: 1.1rem; display: grid; gap: .3rem; }
+  .streak__v { font-size: 3rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .streak__v small { font-size: .8rem; font-weight: 500; letter-spacing: 0; color: var(--color-nogal); }
+  .streak__r, .streak__rec { font-size: .82rem; color: var(--color-nogal); }
+  .list { display: grid; gap: 1px; background: var(--rule); border-radius: var(--r-3); overflow: hidden; }
+  .list li { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 1rem; background: #fff; font-size: .9rem; }
+  .held { display: grid; gap: 1px; background: var(--rule); border-radius: var(--r-3); overflow: hidden; }
+  .held li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; background: #fff; }
+  .held b { color: var(--arbol); }
+
+  /* tables */
+  .tscroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-3); }
+  .tbl { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 40rem; }
+  .tbl th, .tbl td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  .tbl thead th { font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-nogal); background: #f7f7fa; }
+  .tbl tbody th { font-weight: 700; }
+  .tbl tr.champ th, .tbl tr.champ td { background: color-mix(in srgb, var(--color-salvia) 35%, #fff); }
+  .tbl tbody tr:last-child > * { border-bottom: 0; }
+  .tbl small { color: var(--color-nogal); }
+  .pts { position: relative; min-width: 6.5rem; }
+  .pts__bar { position: absolute; left: .8rem; right: .8rem; bottom: 6px; height: 3px; width: auto; background: var(--arbol); opacity: .35; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out-expo); clip-path: inset(0 calc(100% - var(--w)) 0 0); }
+
+  /* circuits */
+  .bars { display: grid; gap: .2rem; }
+  .bars li { display: grid; grid-template-columns: 1fr 5rem; gap: .2rem .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--rule); font-size: .88rem; }
+  .bars__l small { display: block; font-size: .7rem; color: var(--color-nogal); }
+  .bars__b { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(16,22,47,.08); overflow: hidden; order: 3; }
+  .bars__b i { display: block; height: 100%; width: var(--w); background: var(--arbol); border-radius: inherit; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out-expo); }
+  .bars__v { text-align: right; font-weight: 700; }
+  .bars__v small { font-weight: 400; color: var(--color-nogal); }
+  .bars__x { grid-column: 1 / -1; font-size: .68rem; color: var(--color-nogal); order: 4; }
+
+  /* teammates */
+  .mates { display: grid; gap: 1rem; }
+  .mate { border: 1px solid var(--rule); border-radius: var(--r-4); padding: 1.1rem; display: grid; gap: .6rem; }
+  .mate header { display: grid; gap: .1rem; }
+  .mate h4 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+  .mate .label { color: var(--color-nogal); }
+  .h2h { display: grid; grid-template-columns: 5.5rem 1fr 5.5rem; gap: .6rem; align-items: center; font-size: .8rem; }
+  .h2h__bar { height: 8px; border-radius: 8px; background: rgba(16,22,47,.1); overflow: hidden; }
+  .h2h__bar i { display: block; height: 100%; width: var(--w); background: var(--arbol); border-radius: inherit; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out-expo); }
+  .h2h__v { text-align: right; }
+  .vs2 { display: grid; gap: 1.4rem; }
+  .vs2 h4 { margin-bottom: .5rem; color: var(--color-nogal); }
+
+  @media (min-width: 40em) { .swatches { grid-template-columns: repeat(3, 1fr); } .specimens { grid-template-columns: repeat(3, 1fr); } .bars li { grid-template-columns: 1fr 12rem 4rem 12rem; } .bars__b { grid-column: auto; order: 0; } .bars__x { grid-column: auto; order: 0; text-align: right; } }
+  @media (min-width: 64em) {
+    .doc { grid-template-columns: 15rem 1fr; min-height: 44rem; }
+    .doc__side { border-bottom: 0; border-right: 1px solid var(--rule); padding: 1.6rem 1.1rem; align-content: start; }
+    .doc__side .liquid { flex-direction: column; border-radius: var(--r-4); gap: 2px; }
+    .doc__side .liquid button { justify-content: flex-start; text-align: left; border-radius: var(--r-3); width: 100%; }
+    .doc__side .liquid__pill { left: 0; right: 0; width: auto; top: 0; bottom: auto; height: var(--h, 2.3rem); transform: translateY(var(--y, 0)); border-radius: var(--r-3); transition: transform .55s var(--ease-out-expo), height .55s var(--ease-out-expo); }
+    .doc__ver { display: block; margin-top: 2rem; }
+    .doc__main { padding: 2rem 2.4rem 3rem; }
+    .rk-grid { grid-template-columns: repeat(2, 1fr); }
+    .streaks { grid-template-columns: repeat(2, 1fr); }
+    .mates { grid-template-columns: repeat(2, 1fr); }
+    .vs2 { grid-template-columns: 1fr 1fr; }
+    .swatches { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

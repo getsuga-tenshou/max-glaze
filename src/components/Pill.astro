@@ -1,0 +1,10 @@
+---
+interface Props { href?: string; label: string; variant?: 'default' | 'light' | 'ghost'; small?: boolean; class?: string; id?: string; type?: 'button' | 'submit'; external?: boolean }
+const { href, label, variant = 'default', small = false, class: cls = '', id, type = 'button', external = false } = Astro.props;
+const classes = ['pill', variant !== 'default' ? `pill--${variant}` : '', small ? 'pill--sm' : '', cls].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={classes} href={href} id={id} type={href ? undefined : type} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <span class="roll"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+  <slot />
+</Tag>

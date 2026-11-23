@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "updatedAt": "2026-11-23T10:00:00Z",
+ "events": [
+  {
+   "id": "2026-22:MILESTONE:wins",
+   "type": "MILESTONE",
+   "race": {
+    "season": 2026,
+    "round": 22,
+    "name": "Las Vegas Grand Prix",
+    "date": "2026-11-21",
+    "circuitId": "vegas",
+    "circuitName": "Las Vegas Strip Circuit",
+    "country": "USA"
+   },
+   "statKey": "wins",
+   "title": "Milestone: 75 career wins",
+   "detail": "Win number 75 in Las Vegas. (Sample data)",
+   "importance": 3,
+   "value": 75
+  },
+  {
+   "id": "2026-19:RANK_UP:podiums",
+   "type": "RANK_UP",
+   "race": {
+    "season": 2026,
+    "round": 19,
+    "name": "Mexico City Grand Prix",
+    "date": "2026-10-26",
+    "circuitId": "rodriguez",
+    "circuitName": "Rodríguez",
+    "country": "Mexico"
+   },
+   "statKey": "podiums",
+   "title": "Passes Vettel for P3 on the podium list",
+   "detail": "Podium number 123 moves him past Sebastian Vettel into third all time. (Sample data)",
+   "importance": 2,
+   "value": 123,
+   "passed": [
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 122
+    }
+   ]
+  },
+  {
+   "id": "2025-24:RACE_FEAT:grandSlam",
+   "type": "RACE_FEAT",
+   "race": {
+    "season": 2025,
+    "round": 24,
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2025-12-07",
+    "circuitId": "yas_marina",
+    "circuitName": "Yas Marina",
+    "country": "UAE"
+   },
+   "statKey": "grandSlam",
+   "title": "Grand slam",
+   "detail": "Pole, win, fastest lap and every lap led. (Sample data)",
+   "importance": 2
+  },
+  {
+   "id": "2024-6:EXTENDS_RECORD:sprintWins",
+   "type": "EXTENDS_RECORD",
+   "race": {
+    "season": 2024,
+    "round": 6,
+    "name": "Chinese Grand Prix",
+    "date": "2024-04-20",
+    "circuitId": "shanghai",
+    "circuitName": "Shanghai",
+    "country": "China"
+   },
+   "statKey": "sprintWins",
+   "title": "Extends sprint wins record",
+   "detail": "Sprint win number 11. (Sample data)",
+   "importance": 1,
+   "value": 11
+  },
+  {
+   "id": "2023-22:NEW_RECORD:seasonWins",
+   "type": "NEW_RECORD",
+   "race": {
+    "season": 2023,
+    "round": 22,
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2023-11-26",
+    "circuitId": "yas_marina",
+    "circuitName": "Yas Marina",
+    "country": "UAE"
+   },
+   "statKey": "seasonWins",
+   "title": "New all-time record: most wins in a season",
+   "detail": "19 wins in 2023, beating his own 15 from 2022. (Sample data)",
+   "importance": 3,
+   "value": 19
+  },
+  {
+   "id": "2023-14:EXTENDS_RECORD:consecutiveWins",
+   "type": "EXTENDS_RECORD",
+   "race": {
+    "season": 2023,
+    "round": 14,
+    "name": "Italian Grand Prix",
+    "date": "2023-09-03",
+    "circuitId": "monza",
+    "circuitName": "Autodromo Nazionale di Monza",
+    "country": "Italy"
+   },
+   "statKey": "consecutiveWins",
+   "title": "Tenth straight win, a new record",
+   "detail": "Ten consecutive wins breaks the nine from 2013. (Sample data)",
+   "importance": 3,
+   "value": 10,
+   "passed": [
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "id": "2022-22:MILESTONE:starts",
+   "type": "MILESTONE",
+   "race": {
+    "season": 2022,
+    "round": 22,
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2022-11-20",
+    "circuitId": "yas_marina",
+    "circuitName": "Yas Marina",
+    "country": "UAE"
+   },
+   "statKey": "starts",
+   "title": "Milestone: 150 starts",
+   "detail": " (Sample data)",
+   "importance": 1,
+   "value": 150
+  },
+  {
+   "id": "2021-22:RACE_FEAT:titles",
+   "type": "RACE_FEAT",
+   "race": {
+    "season": 2021,
+    "round": 22,
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuitId": "yas_marina",
+    "circuitName": "Yas Marina",
+    "country": "UAE"
+   },
+   "statKey": "titles",
+   "title": "First world title",
+   "detail": "Champion at 24 on the final lap of the final race. (Sample data)",
+   "importance": 3,
+   "value": 1
+  },
+  {
+   "id": "2016-5:NEW_RECORD:firstWin",
+   "type": "NEW_RECORD",
+   "race": {
+    "season": 2016,
+    "round": 5,
+    "name": "Spanish Grand Prix",
+    "date": "2016-05-15",
+    "circuitId": "catalunya",
+    "circuitName": "Circuit de Barcelona-Catalunya",
+    "country": "Spain"
+   },
+   "statKey": "firstWin",
+   "title": "Youngest ever race winner",
+   "detail": "18 years and 228 days. (Sample data)",
+   "importance": 3
+  }
+ ]
+}

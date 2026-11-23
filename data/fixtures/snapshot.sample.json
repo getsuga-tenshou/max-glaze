@@ -1,0 +1,3277 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-11-23T10:00:00Z",
+ "asOf": {
+  "season": 2026,
+  "round": 22,
+  "name": "Las Vegas Grand Prix",
+  "date": "2026-11-21",
+  "circuitId": "vegas",
+  "circuitName": "Las Vegas Strip Circuit",
+  "country": "USA"
+ },
+ "driver": {
+  "driverId": "max_verstappen",
+  "name": "Max Verstappen",
+  "code": "VER",
+  "permanentNumber": "3",
+  "dob": "1997-09-30",
+  "nationality": "Dutch",
+  "currentTeam": "Red Bull",
+  "debut": {
+   "season": 2015,
+   "round": 1,
+   "name": "Australian Grand Prix",
+   "date": "2015-03-15",
+   "circuitId": "albert_park",
+   "circuitName": "Albert Park",
+   "country": "Australia"
+  },
+  "firstWin": {
+   "season": 2016,
+   "round": 5,
+   "name": "Spanish Grand Prix",
+   "date": "2016-05-15",
+   "circuitId": "catalunya",
+   "circuitName": "Circuit de Barcelona-Catalunya",
+   "country": "Spain"
+  }
+ },
+ "career": {
+  "starts": 255,
+  "wins": 75,
+  "poles": 51,
+  "podiums": 140,
+  "fastestLaps": 36,
+  "points": 3707.5,
+  "titles": 4,
+  "frontRows": 96,
+  "pointsFinishes": 215,
+  "top5": 180,
+  "dnfs": 29,
+  "racesLed": 102,
+  "lapsLed": 5600,
+  "hatTricks": 20,
+  "grandSlams": 7,
+  "lightsToFlag": 19,
+  "sprintWins": 11,
+  "sprintPodiums": 20,
+  "sprintPoles": 8,
+  "winPct": 29.41,
+  "polePct": 20,
+  "podiumPct": 54.9,
+  "pointsPerStart": 14.54
+ },
+ "rankings": [
+  {
+   "key": "wins",
+   "label": "Race wins",
+   "unit": "count",
+   "better": "higher",
+   "max": {
+    "value": 75,
+    "rank": 3,
+    "tied": false,
+    "display": "75"
+   },
+   "ahead": {
+    "driverId": "michael_schumacher",
+    "name": "Michael Schumacher",
+    "nationality": "German",
+    "value": 91,
+    "rank": 2
+   },
+   "behind": {
+    "driverId": "vettel",
+    "name": "Sebastian Vettel",
+    "nationality": "German",
+    "value": 53,
+    "rank": 4
+   },
+   "top": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 105,
+     "rank": 1
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 91,
+     "rank": 2
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 75,
+     "rank": 3
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 53,
+     "rank": 4
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 51,
+     "rank": 5
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 41,
+     "rank": 6
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 32,
+     "rank": 7
+    },
+    {
+     "driverId": "mansell",
+     "name": "Nigel Mansell",
+     "nationality": "British",
+     "value": 31,
+     "rank": 8
+    },
+    {
+     "driverId": "stewart",
+     "name": "Jackie Stewart",
+     "nationality": "British",
+     "value": 27,
+     "rank": 9
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 25,
+     "rank": 10
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 105,
+     "rank": 1
+    }
+   ],
+   "source": "computed"
+  },
+  {
+   "key": "poles",
+   "label": "Pole positions",
+   "unit": "count",
+   "better": "higher",
+   "max": {
+    "value": 51,
+    "rank": 5,
+    "tied": false,
+    "display": "51"
+   },
+   "ahead": {
+    "driverId": "vettel",
+    "name": "Sebastian Vettel",
+    "nationality": "German",
+    "value": 57,
+    "rank": 4
+   },
+   "behind": {
+    "driverId": "prost",
+    "name": "Alain Prost",
+    "nationality": "French",
+    "value": 33,
+    "rank": 6
+   },
+   "top": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 104,
+     "rank": 1
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 68,
+     "rank": 2
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 65,
+     "rank": 3
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 57,
+     "rank": 4
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 51,
+     "rank": 5
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 33,
+     "rank": 6
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 33,
+     "rank": 6
+    },
+    {
+     "driverId": "mansell",
+     "name": "Nigel Mansell",
+     "nationality": "British",
+     "value": 32,
+     "rank": 8
+    },
+    {
+     "driverId": "fangio",
+     "name": "Juan Manuel Fangio",
+     "nationality": "Argentine",
+     "value": 29,
+     "rank": 9
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 22,
+     "rank": 10
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 104,
+     "rank": 1
+    }
+   ],
+   "source": "computed"
+  },
+  {
+   "key": "podiums",
+   "label": "Podiums",
+   "unit": "count",
+   "better": "higher",
+   "max": {
+    "value": 140,
+    "rank": 3,
+    "tied": false,
+    "display": "140"
+   },
+   "ahead": {
+    "driverId": "michael_schumacher",
+    "name": "Michael Schumacher",
+    "nationality": "German",
+    "value": 155,
+    "rank": 2
+   },
+   "behind": {
+    "driverId": "vettel",
+    "name": "Sebastian Vettel",
+    "nationality": "German",
+    "value": 122,
+    "rank": 4
+   },
+   "top": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 202,
+     "rank": 1
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 155,
+     "rank": 2
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 140,
+     "rank": 3
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 122,
+     "rank": 4
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 106,
+     "rank": 5
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 106,
+     "rank": 5
+    },
+    {
+     "driverId": "raikkonen",
+     "name": "Kimi Räikkönen",
+     "nationality": "Finnish",
+     "value": 103,
+     "rank": 7
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 80,
+     "rank": 8
+    },
+    {
+     "driverId": "bottas",
+     "name": "Valtteri Bottas",
+     "nationality": "Finnish",
+     "value": 67,
+     "rank": 9
+    },
+    {
+     "driverId": "mansell",
+     "name": "Nigel Mansell",
+     "nationality": "British",
+     "value": 59,
+     "rank": 10
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 202,
+     "rank": 1
+    }
+   ],
+   "source": "computed"
+  },
+  {
+   "key": "fastestLaps",
+   "label": "Fastest laps",
+   "unit": "count",
+   "better": "higher",
+   "max": {
+    "value": 36,
+    "rank": 6,
+    "tied": false,
+    "display": "36"
+   },
+   "ahead": {
+    "driverId": "vettel",
+    "name": "Sebastian Vettel",
+    "nationality": "German",
+    "value": 38,
+    "rank": 5
+   },
+   "behind": {
+    "driverId": "mansell",
+    "name": "Nigel Mansell",
+    "nationality": "British",
+    "value": 30,
+    "rank": 7
+   },
+   "top": [
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 77,
+     "rank": 1
+    },
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 67,
+     "rank": 2
+    },
+    {
+     "driverId": "raikkonen",
+     "name": "Kimi Räikkönen",
+     "nationality": "Finnish",
+     "value": 46,
+     "rank": 3
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 41,
+     "rank": 4
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 38,
+     "rank": 5
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 36,
+     "rank": 6
+    },
+    {
+     "driverId": "mansell",
+     "name": "Nigel Mansell",
+     "nationality": "British",
+     "value": 30,
+     "rank": 7
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 28,
+     "rank": 8
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 24,
+     "rank": 9
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 19,
+     "rank": 10
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 77,
+     "rank": 1
+    }
+   ],
+   "source": "computed+curated",
+   "note": "Fastest-lap data computed from 2004, curated before"
+  },
+  {
+   "key": "points",
+   "label": "Career points",
+   "unit": "points",
+   "better": "higher",
+   "max": {
+    "value": 3707.5,
+    "rank": 2,
+    "tied": false,
+    "display": "3,707.5"
+   },
+   "ahead": {
+    "driverId": "hamilton",
+    "name": "Lewis Hamilton",
+    "nationality": "British",
+    "value": 5000,
+    "rank": 1
+   },
+   "behind": {
+    "driverId": "vettel",
+    "name": "Sebastian Vettel",
+    "nationality": "German",
+    "value": 3098,
+    "rank": 3
+   },
+   "top": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 5000,
+     "rank": 1
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 3707.5,
+     "rank": 2
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 3098,
+     "rank": 3
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 2400,
+     "rank": 4
+    },
+    {
+     "driverId": "raikkonen",
+     "name": "Kimi Räikkönen",
+     "nationality": "Finnish",
+     "value": 1873,
+     "rank": 5
+    },
+    {
+     "driverId": "bottas",
+     "name": "Valtteri Bottas",
+     "nationality": "Finnish",
+     "value": 1800,
+     "rank": 6
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 1566,
+     "rank": 7
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 798,
+     "rank": 8
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 614,
+     "rank": 9
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 5000,
+     "rank": 1
+    }
+   ],
+   "source": "computed"
+  },
+  {
+   "key": "winPct",
+   "label": "Win rate",
+   "unit": "percent",
+   "better": "higher",
+   "max": {
+    "value": 29.41,
+    "rank": 5,
+    "tied": false,
+    "display": "29.41%"
+   },
+   "ahead": {
+    "driverId": "michael_schumacher",
+    "name": "Michael Schumacher",
+    "nationality": "German",
+    "value": 29.55,
+    "rank": 4
+   },
+   "behind": {
+    "driverId": "hamilton",
+    "name": "Lewis Hamilton",
+    "nationality": "British",
+    "value": 29.2,
+    "rank": 6
+   },
+   "top": [
+    {
+     "driverId": "fangio",
+     "name": "Juan Manuel Fangio",
+     "nationality": "Argentine",
+     "value": 46.15,
+     "rank": 1
+    },
+    {
+     "driverId": "ascari",
+     "name": "Alberto Ascari",
+     "nationality": "Italian",
+     "value": 40,
+     "rank": 2
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 34.72,
+     "rank": 3
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 29.55,
+     "rank": 4
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 29.41,
+     "rank": 5
+    },
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 29.2,
+     "rank": 6
+    },
+    {
+     "driverId": "stewart",
+     "name": "Jackie Stewart",
+     "nationality": "British",
+     "value": 27.27,
+     "rank": 7
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 25.5,
+     "rank": 8
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 25.5,
+     "rank": 8
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 15.5,
+     "rank": 10
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "fangio",
+     "name": "Juan Manuel Fangio",
+     "nationality": "Argentine",
+     "value": 46.15,
+     "rank": 1
+    }
+   ],
+   "source": "computed",
+   "note": "Min. 50 starts"
+  },
+  {
+   "key": "podiumPct",
+   "label": "Podium rate",
+   "unit": "percent",
+   "better": "higher",
+   "max": {
+    "value": 54.9,
+    "rank": 4,
+    "tied": false,
+    "display": "54.9%"
+   },
+   "ahead": {
+    "driverId": "hamilton",
+    "name": "Lewis Hamilton",
+    "nationality": "British",
+    "value": 56.1,
+    "rank": 3
+   },
+   "behind": {
+    "driverId": "clark",
+    "name": "Jim Clark",
+    "nationality": "British",
+    "value": 54.2,
+    "rank": 5
+   },
+   "top": [
+    {
+     "driverId": "fangio",
+     "name": "Juan Manuel Fangio",
+     "nationality": "Argentine",
+     "value": 68.6,
+     "rank": 1
+    },
+    {
+     "driverId": "ascari",
+     "name": "Alberto Ascari",
+     "nationality": "Italian",
+     "value": 57.1,
+     "rank": 2
+    },
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 56.1,
+     "rank": 3
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 54.9,
+     "rank": 4
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 54.2,
+     "rank": 5
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 50.3,
+     "rank": 6
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 49.7,
+     "rank": 7
+    },
+    {
+     "driverId": "stewart",
+     "name": "Jackie Stewart",
+     "nationality": "British",
+     "value": 46.5,
+     "rank": 8
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "fangio",
+     "name": "Juan Manuel Fangio",
+     "nationality": "Argentine",
+     "value": 68.6,
+     "rank": 1
+    }
+   ],
+   "source": "computed",
+   "note": "Min. 50 starts"
+  },
+  {
+   "key": "lapsLed",
+   "label": "Laps led",
+   "unit": "laps",
+   "better": "higher",
+   "max": {
+    "value": 5600,
+    "rank": 2,
+    "tied": false,
+    "display": "5,600"
+   },
+   "ahead": {
+    "driverId": "hamilton",
+    "name": "Lewis Hamilton",
+    "nationality": "British",
+    "value": 6800,
+    "rank": 1
+   },
+   "behind": {
+    "driverId": "michael_schumacher",
+    "name": "Michael Schumacher",
+    "nationality": "German",
+    "value": 5100,
+    "rank": 3
+   },
+   "top": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 6800,
+     "rank": 1
+    },
+    {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch",
+     "value": 5600,
+     "rank": 2
+    },
+    {
+     "driverId": "michael_schumacher",
+     "name": "Michael Schumacher",
+     "nationality": "German",
+     "value": 5100,
+     "rank": 3
+    },
+    {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German",
+     "value": 3900,
+     "rank": 4
+    },
+    {
+     "driverId": "senna",
+     "name": "Ayrton Senna",
+     "nationality": "Brazilian",
+     "value": 2931,
+     "rank": 5
+    },
+    {
+     "driverId": "clark",
+     "name": "Jim Clark",
+     "nationality": "British",
+     "value": 2800,
+     "rank": 6
+    },
+    {
+     "driverId": "prost",
+     "name": "Alain Prost",
+     "nationality": "French",
+     "value": 2683,
+     "rank": 7
+    },
+    {
+     "driverId": "alonso",
+     "name": "Fernando Alonso",
+     "nationality": "Spanish",
+     "value": 2300,
+     "rank": 8
+    },
+    {
+     "driverId": "mansell",
+     "name": "Nigel Mansell",
+     "nationality": "British",
+     "value": 2100,
+     "rank": 9
+    }
+   ],
+   "holders": [
+    {
+     "driverId": "hamilton",
+     "name": "Lewis Hamilton",
+     "nationality": "British",
+     "value": 6800,
+     "rank": 1
+    }
+   ],
+   "source": "computed+curated",
+   "note": "Computed from 1996, curated before"
+  }
+ ],
+ "streaks": [
+  {
+   "key": "consecutiveWins",
+   "label": "Consecutive wins",
+   "value": 10,
+   "from": {
+    "season": 2023,
+    "round": 5,
+    "name": "Miami Grand Prix",
+    "date": "2023-05-07",
+    "circuitId": "miami",
+    "circuitName": "Miami International Autodrome",
+    "country": "USA"
+   },
+   "to": {
+    "season": 2023,
+    "round": 14,
+    "name": "Italian Grand Prix",
+    "date": "2023-09-03",
+    "circuitId": "monza",
+    "circuitName": "Autodromo Nazionale di Monza",
+    "country": "Italy"
+   },
+   "current": 0,
+   "rank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "value": 10,
+     "from": {
+      "season": 2023,
+      "round": 5,
+      "name": "Miami Grand Prix",
+      "date": "2023-05-07",
+      "circuitId": "miami",
+      "circuitName": "Miami International Autodrome",
+      "country": "USA"
+     },
+     "to": {
+      "season": 2023,
+      "round": 14,
+      "name": "Italian Grand Prix",
+      "date": "2023-09-03",
+      "circuitId": "monza",
+      "circuitName": "Autodromo Nazionale di Monza",
+      "country": "Italy"
+     }
+    }
+   ]
+  },
+  {
+   "key": "consecutivePodiums",
+   "label": "Consecutive podiums",
+   "value": 14,
+   "from": {
+    "season": 2022,
+    "round": 16,
+    "name": "Italian Grand Prix",
+    "date": "2022-09-11",
+    "circuitId": "monza",
+    "circuitName": "Monza",
+    "country": "Italy"
+   },
+   "to": {
+    "season": 2023,
+    "round": 10,
+    "name": "British Grand Prix",
+    "date": "2023-07-09",
+    "circuitId": "silverstone",
+    "circuitName": "Silverstone Circuit",
+    "country": "UK"
+   },
+   "current": 2,
+   "rank": 3,
+   "record": [
+    {
+     "holder": {
+      "driverId": "hamilton",
+      "name": "Lewis Hamilton",
+      "nationality": "British"
+     },
+     "value": 19,
+     "from": {
+      "season": 2016,
+      "round": 1,
+      "name": "Australian Grand Prix",
+      "date": "2016-03-20",
+      "circuitId": "albert_park",
+      "circuitName": "Albert Park",
+      "country": "Australia"
+     },
+     "to": {
+      "season": 2017,
+      "round": 2,
+      "name": "Chinese Grand Prix",
+      "date": "2017-04-09",
+      "circuitId": "shanghai",
+      "circuitName": "Shanghai",
+      "country": "China"
+     }
+    }
+   ]
+  },
+  {
+   "key": "consecutivePoints",
+   "label": "Consecutive points finishes",
+   "value": 43,
+   "from": {
+    "season": 2022,
+    "round": 8,
+    "name": "Azerbaijan Grand Prix",
+    "date": "2022-06-12",
+    "circuitId": "baku",
+    "circuitName": "Baku City Circuit",
+    "country": "Azerbaijan"
+   },
+   "to": {
+    "season": 2024,
+    "round": 22,
+    "name": "Las Vegas Grand Prix",
+    "date": "2024-11-23",
+    "circuitId": "vegas",
+    "circuitName": "Las Vegas Strip Circuit",
+    "country": "USA"
+   },
+   "current": 11,
+   "rank": 2,
+   "record": [
+    {
+     "holder": {
+      "driverId": "hamilton",
+      "name": "Lewis Hamilton",
+      "nationality": "British"
+     },
+     "value": 48,
+     "from": {
+      "season": 2018,
+      "round": 11,
+      "name": "German Grand Prix",
+      "date": "2018-07-22",
+      "circuitId": "hockenheimring",
+      "circuitName": "Hockenheimring",
+      "country": "Germany"
+     },
+     "to": {
+      "season": 2020,
+      "round": 2,
+      "name": "Austrian Grand Prix",
+      "date": "2020-07-12",
+      "circuitId": "red_bull_ring",
+      "circuitName": "Red Bull Ring",
+      "country": "Austria"
+     }
+    }
+   ]
+  },
+  {
+   "key": "consecutiveFrontRows",
+   "label": "Consecutive front rows",
+   "value": 14,
+   "from": {
+    "season": 2022,
+    "round": 17,
+    "name": "Singapore Grand Prix",
+    "date": "2022-10-02",
+    "circuitId": "marina_bay",
+    "circuitName": "Marina Bay",
+    "country": "Singapore"
+   },
+   "to": {
+    "season": 2023,
+    "round": 13,
+    "name": "Dutch Grand Prix",
+    "date": "2023-08-27",
+    "circuitId": "zandvoort",
+    "circuitName": "Zandvoort",
+    "country": "Netherlands"
+   },
+   "current": 3,
+   "rank": 4,
+   "record": [
+    {
+     "holder": {
+      "driverId": "senna",
+      "name": "Ayrton Senna",
+      "nationality": "Brazilian"
+     },
+     "value": 24,
+     "from": {
+      "season": 1988,
+      "round": 1,
+      "name": "Brazilian Grand Prix",
+      "date": "1988-04-03",
+      "circuitId": "jacarepagua",
+      "circuitName": "Jacarepaguá",
+      "country": "Brazil"
+     },
+     "to": {
+      "season": 1989,
+      "round": 8,
+      "name": "British Grand Prix",
+      "date": "1989-07-16",
+      "circuitId": "silverstone",
+      "circuitName": "Silverstone Circuit",
+      "country": "UK"
+     }
+    }
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "season": 2015,
+   "constructorId": "toro_rosso",
+   "team": "Toro Rosso",
+   "starts": 19,
+   "wins": 0,
+   "poles": 0,
+   "podiums": 0,
+   "fastestLaps": 0,
+   "points": 49,
+   "sprintWins": 0,
+   "dnfs": 5,
+   "lapsLed": 24,
+   "winPct": 0,
+   "championshipPosition": 12,
+   "champion": false,
+   "titleMargin": -1,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "sainz",
+     "name": "Carlos Sainz",
+     "nationality": "Spanish"
+    }
+   ],
+   "teamPoints": 67,
+   "shareOfTeamPoints": 73,
+   "aloneConstructorsPosition": 6,
+   "teamsOutscored": 4,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2016,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 21,
+   "wins": 1,
+   "poles": 0,
+   "podiums": 7,
+   "fastestLaps": 1,
+   "points": 204,
+   "sprintWins": 0,
+   "dnfs": 3,
+   "lapsLed": 180,
+   "winPct": 4.76,
+   "championshipPosition": 5,
+   "champion": false,
+   "titleMargin": -47,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "ricciardo",
+     "name": "Daniel Ricciardo",
+     "nationality": "Australian"
+    }
+   ],
+   "teamPoints": 468,
+   "shareOfTeamPoints": 44,
+   "aloneConstructorsPosition": 4,
+   "teamsOutscored": 6,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2017,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 20,
+   "wins": 2,
+   "poles": 0,
+   "podiums": 4,
+   "fastestLaps": 0,
+   "points": 168,
+   "sprintWins": 0,
+   "dnfs": 4,
+   "lapsLed": 170,
+   "winPct": 10,
+   "championshipPosition": 6,
+   "champion": false,
+   "titleMargin": -85,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "ricciardo",
+     "name": "Daniel Ricciardo",
+     "nationality": "Australian"
+    }
+   ],
+   "teamPoints": 368,
+   "shareOfTeamPoints": 46,
+   "aloneConstructorsPosition": 4,
+   "teamsOutscored": 6,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2018,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 21,
+   "wins": 2,
+   "poles": 2,
+   "podiums": 11,
+   "fastestLaps": 2,
+   "points": 249,
+   "sprintWins": 0,
+   "dnfs": 2,
+   "lapsLed": 300,
+   "winPct": 9.52,
+   "championshipPosition": 4,
+   "champion": false,
+   "titleMargin": -175,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "ricciardo",
+     "name": "Daniel Ricciardo",
+     "nationality": "Australian"
+    }
+   ],
+   "teamPoints": 419,
+   "shareOfTeamPoints": 59,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2019,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 21,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 9,
+   "fastestLaps": 2,
+   "points": 278,
+   "sprintWins": 0,
+   "dnfs": 3,
+   "lapsLed": 230,
+   "winPct": 14.29,
+   "championshipPosition": 3,
+   "champion": false,
+   "titleMargin": -150,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "gasly",
+     "name": "Pierre Gasly",
+     "nationality": "French"
+    },
+    {
+     "driverId": "albon",
+     "name": "Alexander Albon",
+     "nationality": "Thai"
+    }
+   ],
+   "teamPoints": 417,
+   "shareOfTeamPoints": 67,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2020,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 17,
+   "wins": 2,
+   "poles": 1,
+   "podiums": 11,
+   "fastestLaps": 3,
+   "points": 214,
+   "sprintWins": 0,
+   "dnfs": 2,
+   "lapsLed": 180,
+   "winPct": 11.76,
+   "championshipPosition": 3,
+   "champion": false,
+   "titleMargin": -200,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "albon",
+     "name": "Alexander Albon",
+     "nationality": "Thai"
+    }
+   ],
+   "teamPoints": 319,
+   "shareOfTeamPoints": 67,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2021,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 22,
+   "wins": 10,
+   "poles": 10,
+   "podiums": 18,
+   "fastestLaps": 6,
+   "points": 395.5,
+   "sprintWins": 3,
+   "dnfs": 1,
+   "lapsLed": 652,
+   "winPct": 45.45,
+   "championshipPosition": 1,
+   "champion": true,
+   "titleMargin": 8,
+   "clinchedWithRacesLeft": 0,
+   "teammates": [
+    {
+     "driverId": "perez",
+     "name": "Sergio Pérez",
+     "nationality": "Mexican"
+    }
+   ],
+   "teamPoints": 585.5,
+   "shareOfTeamPoints": 68,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 8,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2022,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 22,
+   "wins": 15,
+   "poles": 7,
+   "podiums": 17,
+   "fastestLaps": 5,
+   "points": 454,
+   "sprintWins": 2,
+   "dnfs": 1,
+   "lapsLed": 636,
+   "winPct": 68.18,
+   "championshipPosition": 1,
+   "champion": true,
+   "titleMargin": 146,
+   "clinchedWithRacesLeft": 4,
+   "teammates": [
+    {
+     "driverId": "perez",
+     "name": "Sergio Pérez",
+     "nationality": "Mexican"
+    }
+   ],
+   "teamPoints": 759,
+   "shareOfTeamPoints": 60,
+   "aloneConstructorsPosition": 2,
+   "teamsOutscored": 8,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2023,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 22,
+   "wins": 19,
+   "poles": 12,
+   "podiums": 21,
+   "fastestLaps": 9,
+   "points": 575,
+   "sprintWins": 1,
+   "dnfs": 0,
+   "lapsLed": 1003,
+   "winPct": 86.36,
+   "championshipPosition": 1,
+   "champion": true,
+   "titleMargin": 290,
+   "clinchedWithRacesLeft": 6,
+   "teammates": [
+    {
+     "driverId": "perez",
+     "name": "Sergio Pérez",
+     "nationality": "Mexican"
+    }
+   ],
+   "teamPoints": 860,
+   "shareOfTeamPoints": 67,
+   "aloneConstructorsPosition": 2,
+   "teamsOutscored": 8,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2024,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 24,
+   "wins": 9,
+   "poles": 8,
+   "podiums": 14,
+   "fastestLaps": 3,
+   "points": 437,
+   "sprintWins": 2,
+   "dnfs": 2,
+   "lapsLed": 540,
+   "winPct": 37.5,
+   "championshipPosition": 1,
+   "champion": true,
+   "titleMargin": 63,
+   "clinchedWithRacesLeft": 2,
+   "teammates": [
+    {
+     "driverId": "perez",
+     "name": "Sergio Pérez",
+     "nationality": "Mexican"
+    }
+   ],
+   "teamPoints": 589,
+   "shareOfTeamPoints": 74,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2025,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 24,
+   "wins": 8,
+   "poles": 8,
+   "podiums": 15,
+   "fastestLaps": 6,
+   "points": 421,
+   "sprintWins": 2,
+   "dnfs": 1,
+   "lapsLed": 420,
+   "winPct": 33.33,
+   "championshipPosition": 2,
+   "champion": false,
+   "titleMargin": -2,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "tsunoda",
+     "name": "Yuki Tsunoda",
+     "nationality": "Japanese"
+    },
+    {
+     "driverId": "lawson",
+     "name": "Liam Lawson",
+     "nationality": "New Zealander"
+    }
+   ],
+   "teamPoints": 451,
+   "shareOfTeamPoints": 93,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 10
+  },
+  {
+   "season": 2026,
+   "constructorId": "red_bull",
+   "team": "Red Bull",
+   "starts": 22,
+   "wins": 4,
+   "poles": 1,
+   "podiums": 8,
+   "fastestLaps": 2,
+   "points": 263,
+   "sprintWins": 1,
+   "dnfs": 1,
+   "lapsLed": 190,
+   "winPct": 18.18,
+   "championshipPosition": 3,
+   "champion": false,
+   "titleMargin": -40,
+   "clinchedWithRacesLeft": null,
+   "teammates": [
+    {
+     "driverId": "hadjar",
+     "name": "Isack Hadjar",
+     "nationality": "French"
+    }
+   ],
+   "teamPoints": 340,
+   "shareOfTeamPoints": 77,
+   "aloneConstructorsPosition": 3,
+   "teamsOutscored": 7,
+   "constructorsCount": 11
+  }
+ ],
+ "seasonRecords": [
+  {
+   "key": "seasonWins",
+   "label": "Wins in a season",
+   "unit": "count",
+   "maxBest": {
+    "season": 2023,
+    "value": 19,
+    "display": "19"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 19
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 19,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 15,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "michael_schumacher",
+      "name": "Michael Schumacher",
+      "nationality": "German"
+     },
+     "season": 2004,
+     "value": 13,
+     "rank": 3
+    },
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2013,
+     "value": 13,
+     "rank": 3
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2021,
+     "value": 10,
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "key": "seasonPodiums",
+   "label": "Podiums in a season",
+   "unit": "count",
+   "maxBest": {
+    "season": 2023,
+    "value": 21,
+    "display": "21"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 21
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 21,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2021,
+     "value": 18,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 17,
+     "rank": 3
+    },
+    {
+     "holder": {
+      "driverId": "hamilton",
+      "name": "Lewis Hamilton",
+      "nationality": "British"
+     },
+     "season": 2019,
+     "value": 17,
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "key": "seasonPoints",
+   "label": "Points in a season",
+   "unit": "points",
+   "maxBest": {
+    "season": 2023,
+    "value": 575,
+    "display": "575"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 575
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 575,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 454,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2024,
+     "value": 437,
+     "rank": 3
+    },
+    {
+     "holder": {
+      "driverId": "hamilton",
+      "name": "Lewis Hamilton",
+      "nationality": "British"
+     },
+     "season": 2019,
+     "value": 413,
+     "rank": 4
+    },
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2013,
+     "value": 397,
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "key": "seasonWinPct",
+   "label": "Win rate in a season",
+   "unit": "percent",
+   "maxBest": {
+    "season": 2023,
+    "value": 86.36,
+    "display": "86.4%"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 86.36
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 86.36,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 68.2,
+     "rank": 2
+    }
+   ],
+   "note": "Min. 8 races"
+  },
+  {
+   "key": "seasonPoles",
+   "label": "Poles in a season",
+   "unit": "count",
+   "maxBest": {
+    "season": 2023,
+    "value": 12,
+    "display": "12"
+   },
+   "maxRank": 2,
+   "record": [
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2011,
+     "value": 15
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2011,
+     "value": 15,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 12,
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "key": "seasonModernPoints",
+   "label": "Points re-scored on the modern 25-18-15 system",
+   "unit": "points",
+   "maxBest": {
+    "season": 2023,
+    "value": 575,
+    "display": "575"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 575
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 575,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 454,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2024,
+     "value": 437,
+     "rank": 3
+    }
+   ],
+   "note": "All seasons re-scored on the modern points system"
+  },
+  {
+   "key": "titleMargin",
+   "label": "Title margin",
+   "unit": "points",
+   "maxBest": {
+    "season": 2023,
+    "value": 290,
+    "display": "290"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 290
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 290,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 146,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2011,
+     "value": 122,
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "key": "seasonConsecutiveWins",
+   "label": "Consecutive wins in a season",
+   "unit": "count",
+   "maxBest": {
+    "season": 2023,
+    "value": 10,
+    "display": "10"
+   },
+   "maxRank": 1,
+   "record": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 10
+    }
+   ],
+   "top": [
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2023,
+     "value": 10,
+     "rank": 1
+    },
+    {
+     "holder": {
+      "driverId": "vettel",
+      "name": "Sebastian Vettel",
+      "nationality": "German"
+     },
+     "season": 2013,
+     "value": 9,
+     "rank": 2
+    },
+    {
+     "holder": {
+      "driverId": "max_verstappen",
+      "name": "Max Verstappen",
+      "nationality": "Dutch"
+     },
+     "season": 2022,
+     "value": 7,
+     "rank": 3
+    }
+   ]
+  }
+ ],
+ "youngest": [
+  {
+   "key": "firstStart",
+   "label": "Youngest to start a race",
+   "max": {
+    "ageDays": 6000,
+    "display": "17y 166d",
+    "race": {
+     "season": 2015,
+     "round": 1,
+     "name": "Australian Grand Prix",
+     "date": "2015-03-15",
+     "circuitId": "albert_park",
+     "circuitName": "Albert Park",
+     "country": "Australia"
+    }
+   },
+   "rank": 1,
+   "record": {
+    "holder": {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch"
+    },
+    "ageDays": 6000,
+    "display": "17y 166d",
+    "race": {
+     "season": 2015,
+     "round": 1,
+     "name": "Australian Grand Prix",
+     "date": "2015-03-15",
+     "circuitId": "albert_park",
+     "circuitName": "Albert Park",
+     "country": "Australia"
+    }
+   }
+  },
+  {
+   "key": "firstPoints",
+   "label": "Youngest to score points",
+   "max": {
+    "ageDays": 6030,
+    "display": "17y 180d",
+    "race": {
+     "season": 2015,
+     "round": 2,
+     "name": "Malaysian Grand Prix",
+     "date": "2015-03-29",
+     "circuitId": "sepang",
+     "circuitName": "Sepang",
+     "country": "Malaysia"
+    }
+   },
+   "rank": 1,
+   "record": {
+    "holder": {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch"
+    },
+    "ageDays": 6030,
+    "display": "17y 180d",
+    "race": {
+     "season": 2015,
+     "round": 2,
+     "name": "Malaysian Grand Prix",
+     "date": "2015-03-29",
+     "circuitId": "sepang",
+     "circuitName": "Sepang",
+     "country": "Malaysia"
+    }
+   }
+  },
+  {
+   "key": "firstPodium",
+   "label": "Youngest podium",
+   "max": {
+    "ageDays": 6500,
+    "display": "18y 228d",
+    "race": {
+     "season": 2016,
+     "round": 5,
+     "name": "Spanish Grand Prix",
+     "date": "2016-05-15",
+     "circuitId": "catalunya",
+     "circuitName": "Circuit de Barcelona-Catalunya",
+     "country": "Spain"
+    }
+   },
+   "rank": 1,
+   "record": {
+    "holder": {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch"
+    },
+    "ageDays": 6500,
+    "display": "18y 228d",
+    "race": {
+     "season": 2016,
+     "round": 5,
+     "name": "Spanish Grand Prix",
+     "date": "2016-05-15",
+     "circuitId": "catalunya",
+     "circuitName": "Circuit de Barcelona-Catalunya",
+     "country": "Spain"
+    }
+   }
+  },
+  {
+   "key": "firstPole",
+   "label": "Youngest pole-sitter",
+   "max": {
+    "ageDays": 7800,
+    "display": "21y 134d",
+    "race": {
+     "season": 2018,
+     "round": 19,
+     "name": "Mexican Grand Prix",
+     "date": "2018-10-28",
+     "circuitId": "rodriguez",
+     "circuitName": "Autódromo Hermanos Rodríguez",
+     "country": "Mexico"
+    }
+   },
+   "rank": 4,
+   "record": {
+    "holder": {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German"
+    },
+    "ageDays": 7000,
+    "display": "21y 72d",
+    "race": {
+     "season": 2008,
+     "round": 14,
+     "name": "Italian Grand Prix",
+     "date": "2008-09-14",
+     "circuitId": "monza",
+     "circuitName": "Monza",
+     "country": "Italy"
+    }
+   }
+  },
+  {
+   "key": "firstWin",
+   "label": "Youngest winner",
+   "max": {
+    "ageDays": 6500,
+    "display": "18y 228d",
+    "race": {
+     "season": 2016,
+     "round": 5,
+     "name": "Spanish Grand Prix",
+     "date": "2016-05-15",
+     "circuitId": "catalunya",
+     "circuitName": "Circuit de Barcelona-Catalunya",
+     "country": "Spain"
+    }
+   },
+   "rank": 1,
+   "record": {
+    "holder": {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch"
+    },
+    "ageDays": 6500,
+    "display": "18y 228d",
+    "race": {
+     "season": 2016,
+     "round": 5,
+     "name": "Spanish Grand Prix",
+     "date": "2016-05-15",
+     "circuitId": "catalunya",
+     "circuitName": "Circuit de Barcelona-Catalunya",
+     "country": "Spain"
+    }
+   }
+  },
+  {
+   "key": "firstFastestLap",
+   "label": "Youngest fastest lap",
+   "max": {
+    "ageDays": 6600,
+    "display": "18y 260d",
+    "race": {
+     "season": 2016,
+     "round": 8,
+     "name": "Monaco Grand Prix",
+     "date": "2016-05-29",
+     "circuitId": "monaco",
+     "circuitName": "Monaco",
+     "country": "Monaco"
+    }
+   },
+   "rank": 1,
+   "record": {
+    "holder": {
+     "driverId": "max_verstappen",
+     "name": "Max Verstappen",
+     "nationality": "Dutch"
+    },
+    "ageDays": 6600,
+    "display": "18y 260d",
+    "race": {
+     "season": 2016,
+     "round": 8,
+     "name": "Monaco Grand Prix",
+     "date": "2016-05-29",
+     "circuitId": "monaco",
+     "circuitName": "Monaco",
+     "country": "Monaco"
+    }
+   }
+  },
+  {
+   "key": "firstTitle",
+   "label": "Youngest champion",
+   "max": {
+    "ageDays": 8800,
+    "display": "24y 73d",
+    "race": {
+     "season": 2021,
+     "round": 22,
+     "name": "Abu Dhabi Grand Prix",
+     "date": "2021-12-12",
+     "circuitId": "yas_marina",
+     "circuitName": "Yas Marina Circuit",
+     "country": "UAE"
+    }
+   },
+   "rank": 5,
+   "record": {
+    "holder": {
+     "driverId": "vettel",
+     "name": "Sebastian Vettel",
+     "nationality": "German"
+    },
+    "ageDays": 8500,
+    "display": "23y 134d",
+    "race": {
+     "season": 2010,
+     "round": 19,
+     "name": "Abu Dhabi Grand Prix",
+     "date": "2010-11-14",
+     "circuitId": "yas_marina",
+     "circuitName": "Yas Marina Circuit",
+     "country": "UAE"
+    }
+   }
+  }
+ ],
+ "circuits": [
+  {
+   "circuitId": "red_bull_ring",
+   "name": "Red Bull Ring",
+   "country": "Austria",
+   "starts": 10,
+   "wins": 7,
+   "poles": 4,
+   "podiums": 8,
+   "lastWin": {
+    "season": 2024,
+    "round": 11,
+    "name": "Austrian Grand Prix",
+    "date": "2024-06-30",
+    "circuitId": "red_bull_ring",
+    "circuitName": "Red Bull Ring",
+    "country": "Austria"
+   }
+  },
+  {
+   "circuitId": "suzuka",
+   "name": "Suzuka Circuit",
+   "country": "Japan",
+   "starts": 10,
+   "wins": 5,
+   "poles": 3,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2025,
+    "round": 3,
+    "name": "Japanese Grand Prix",
+    "date": "2025-04-06",
+    "circuitId": "suzuka",
+    "circuitName": "Suzuka",
+    "country": "Japan"
+   }
+  },
+  {
+   "circuitId": "catalunya",
+   "name": "Circuit de Barcelona-Catalunya",
+   "country": "Spain",
+   "starts": 11,
+   "wins": 5,
+   "poles": 2,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2023,
+    "round": 8,
+    "name": "Spanish Grand Prix",
+    "date": "2023-06-04",
+    "circuitId": "catalunya",
+    "circuitName": "Catalunya",
+    "country": "Spain"
+   }
+  },
+  {
+   "circuitId": "zandvoort",
+   "name": "Circuit Zandvoort",
+   "country": "Netherlands",
+   "starts": 6,
+   "wins": 4,
+   "poles": 3,
+   "podiums": 5,
+   "lastWin": {
+    "season": 2023,
+    "round": 13,
+    "name": "Dutch Grand Prix",
+    "date": "2023-08-27",
+    "circuitId": "zandvoort",
+    "circuitName": "Zandvoort",
+    "country": "Netherlands"
+   }
+  },
+  {
+   "circuitId": "yas_marina",
+   "name": "Yas Marina Circuit",
+   "country": "UAE",
+   "starts": 11,
+   "wins": 4,
+   "poles": 5,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2025,
+    "round": 24,
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2025-12-07",
+    "circuitId": "yas_marina",
+    "circuitName": "Yas Marina",
+    "country": "UAE"
+   }
+  },
+  {
+   "circuitId": "americas",
+   "name": "Circuit of the Americas",
+   "country": "USA",
+   "starts": 10,
+   "wins": 4,
+   "poles": 2,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2024,
+    "round": 19,
+    "name": "United States Grand Prix",
+    "date": "2024-10-20",
+    "circuitId": "americas",
+    "circuitName": "COTA",
+    "country": "USA"
+   }
+  },
+  {
+   "circuitId": "rodriguez",
+   "name": "Autódromo Hermanos Rodríguez",
+   "country": "Mexico",
+   "starts": 10,
+   "wins": 4,
+   "poles": 3,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2023,
+    "round": 20,
+    "name": "Mexico City Grand Prix",
+    "date": "2023-10-29",
+    "circuitId": "rodriguez",
+    "circuitName": "Rodríguez",
+    "country": "Mexico"
+   }
+  },
+  {
+   "circuitId": "bahrain",
+   "name": "Bahrain International Circuit",
+   "country": "Bahrain",
+   "starts": 11,
+   "wins": 4,
+   "poles": 3,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2024,
+    "round": 1,
+    "name": "Bahrain Grand Prix",
+    "date": "2024-03-02",
+    "circuitId": "bahrain",
+    "circuitName": "Sakhir",
+    "country": "Bahrain"
+   }
+  },
+  {
+   "circuitId": "imola",
+   "name": "Autodromo Enzo e Dino Ferrari",
+   "country": "Italy",
+   "starts": 5,
+   "wins": 4,
+   "poles": 2,
+   "podiums": 4,
+   "lastWin": {
+    "season": 2024,
+    "round": 7,
+    "name": "Emilia Romagna Grand Prix",
+    "date": "2024-05-19",
+    "circuitId": "imola",
+    "circuitName": "Imola",
+    "country": "Italy"
+   }
+  },
+  {
+   "circuitId": "albert_park",
+   "name": "Albert Park Circuit",
+   "country": "Australia",
+   "starts": 9,
+   "wins": 3,
+   "poles": 3,
+   "podiums": 4,
+   "lastWin": {
+    "season": 2024,
+    "round": 3,
+    "name": "Australian Grand Prix",
+    "date": "2024-03-24",
+    "circuitId": "albert_park",
+    "circuitName": "Albert Park",
+    "country": "Australia"
+   }
+  },
+  {
+   "circuitId": "interlagos",
+   "name": "Autódromo José Carlos Pace",
+   "country": "Brazil",
+   "starts": 10,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 5,
+   "lastWin": {
+    "season": 2024,
+    "round": 21,
+    "name": "São Paulo Grand Prix",
+    "date": "2024-11-03",
+    "circuitId": "interlagos",
+    "circuitName": "Interlagos",
+    "country": "Brazil"
+   }
+  },
+  {
+   "circuitId": "monza",
+   "name": "Autodromo Nazionale di Monza",
+   "country": "Italy",
+   "starts": 10,
+   "wins": 3,
+   "poles": 1,
+   "podiums": 5,
+   "lastWin": {
+    "season": 2025,
+    "round": 16,
+    "name": "Italian Grand Prix",
+    "date": "2025-09-07",
+    "circuitId": "monza",
+    "circuitName": "Monza",
+    "country": "Italy"
+   }
+  },
+  {
+   "circuitId": "spa",
+   "name": "Circuit de Spa-Francorchamps",
+   "country": "Belgium",
+   "starts": 10,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 6,
+   "lastWin": {
+    "season": 2023,
+    "round": 12,
+    "name": "Belgian Grand Prix",
+    "date": "2023-07-30",
+    "circuitId": "spa",
+    "circuitName": "Spa-Francorchamps",
+    "country": "Belgium"
+   }
+  },
+  {
+   "circuitId": "villeneuve",
+   "name": "Circuit Gilles Villeneuve",
+   "country": "Canada",
+   "starts": 9,
+   "wins": 3,
+   "poles": 1,
+   "podiums": 5,
+   "lastWin": {
+    "season": 2023,
+    "round": 9,
+    "name": "Canadian Grand Prix",
+    "date": "2023-06-18",
+    "circuitId": "villeneuve",
+    "circuitName": "Montréal",
+    "country": "Canada"
+   }
+  },
+  {
+   "circuitId": "silverstone",
+   "name": "Silverstone Circuit",
+   "country": "UK",
+   "starts": 11,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 7,
+   "lastWin": {
+    "season": 2024,
+    "round": 12,
+    "name": "British Grand Prix",
+    "date": "2024-07-07",
+    "circuitId": "silverstone",
+    "circuitName": "Silverstone",
+    "country": "UK"
+   }
+  },
+  {
+   "circuitId": "shanghai",
+   "name": "Shanghai International Circuit",
+   "country": "China",
+   "starts": 6,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 4,
+   "lastWin": {
+    "season": 2024,
+    "round": 5,
+    "name": "Chinese Grand Prix",
+    "date": "2024-04-21",
+    "circuitId": "shanghai",
+    "circuitName": "Shanghai",
+    "country": "China"
+   }
+  },
+  {
+   "circuitId": "losail",
+   "name": "Losail International Circuit",
+   "country": "Qatar",
+   "starts": 4,
+   "wins": 3,
+   "poles": 2,
+   "podiums": 3,
+   "lastWin": {
+    "season": 2024,
+    "round": 23,
+    "name": "Qatar Grand Prix",
+    "date": "2024-12-01",
+    "circuitId": "losail",
+    "circuitName": "Losail",
+    "country": "Qatar"
+   }
+  },
+  {
+   "circuitId": "jeddah",
+   "name": "Jeddah Corniche Circuit",
+   "country": "Saudi Arabia",
+   "starts": 5,
+   "wins": 2,
+   "poles": 1,
+   "podiums": 3,
+   "lastWin": {
+    "season": 2024,
+    "round": 2,
+    "name": "Saudi Arabian Grand Prix",
+    "date": "2024-03-09",
+    "circuitId": "jeddah",
+    "circuitName": "Jeddah",
+    "country": "Saudi Arabia"
+   }
+  },
+  {
+   "circuitId": "miami",
+   "name": "Miami International Autodrome",
+   "country": "USA",
+   "starts": 4,
+   "wins": 2,
+   "poles": 1,
+   "podiums": 3,
+   "lastWin": {
+    "season": 2023,
+    "round": 5,
+    "name": "Miami Grand Prix",
+    "date": "2023-05-07",
+    "circuitId": "miami",
+    "circuitName": "Miami International Autodrome",
+    "country": "USA"
+   }
+  },
+  {
+   "circuitId": "hungaroring",
+   "name": "Hungaroring",
+   "country": "Hungary",
+   "starts": 10,
+   "wins": 2,
+   "poles": 0,
+   "podiums": 4,
+   "lastWin": {
+    "season": 2022,
+    "round": 13,
+    "name": "Hungarian Grand Prix",
+    "date": "2022-07-31",
+    "circuitId": "hungaroring",
+    "circuitName": "Hungaroring",
+    "country": "Hungary"
+   }
+  },
+  {
+   "circuitId": "monaco",
+   "name": "Circuit de Monaco",
+   "country": "Monaco",
+   "starts": 10,
+   "wins": 1,
+   "poles": 1,
+   "podiums": 2,
+   "lastWin": {
+    "season": 2021,
+    "round": 5,
+    "name": "Monaco Grand Prix",
+    "date": "2021-05-23",
+    "circuitId": "monaco",
+    "circuitName": "Monaco",
+    "country": "Monaco"
+   }
+  },
+  {
+   "circuitId": "marina_bay",
+   "name": "Marina Bay Street Circuit",
+   "country": "Singapore",
+   "starts": 9,
+   "wins": 1,
+   "poles": 0,
+   "podiums": 3,
+   "lastWin": {
+    "season": 2022,
+    "round": 17,
+    "name": "Singapore Grand Prix",
+    "date": "2022-10-02",
+    "circuitId": "marina_bay",
+    "circuitName": "Marina Bay",
+    "country": "Singapore"
+   }
+  },
+  {
+   "circuitId": "vegas",
+   "name": "Las Vegas Strip Circuit",
+   "country": "USA",
+   "starts": 3,
+   "wins": 1,
+   "poles": 0,
+   "podiums": 2,
+   "lastWin": {
+    "season": 2023,
+    "round": 22,
+    "name": "Las Vegas Grand Prix",
+    "date": "2023-11-18",
+    "circuitId": "vegas",
+    "circuitName": "Las Vegas",
+    "country": "USA"
+   }
+  }
+ ],
+ "teammates": [
+  {
+   "teammate": {
+    "driverId": "sainz",
+    "name": "Carlos Sainz",
+    "nationality": "Spanish"
+   },
+   "seasons": [
+    2015
+   ],
+   "races": 12,
+   "raceAhead": {
+    "max": 7,
+    "mate": 5
+   },
+   "qualiAhead": {
+    "max": 6,
+    "mate": 6
+   },
+   "points": {
+    "max": 49,
+    "mate": 18
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "ricciardo",
+    "name": "Daniel Ricciardo",
+    "nationality": "Australian"
+   },
+   "seasons": [
+    2016,
+    2017,
+    2018
+   ],
+   "races": 59,
+   "raceAhead": {
+    "max": 29,
+    "mate": 25
+   },
+   "qualiAhead": {
+    "max": 35,
+    "mate": 28
+   },
+   "points": {
+    "max": 621,
+    "mate": 525
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "gasly",
+    "name": "Pierre Gasly",
+    "nationality": "French"
+   },
+   "seasons": [
+    2019
+   ],
+   "races": 12,
+   "raceAhead": {
+    "max": 10,
+    "mate": 2
+   },
+   "qualiAhead": {
+    "max": 10,
+    "mate": 2
+   },
+   "points": {
+    "max": 181,
+    "mate": 63
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "albon",
+    "name": "Alexander Albon",
+    "nationality": "Thai"
+   },
+   "seasons": [
+    2019,
+    2020
+   ],
+   "races": 26,
+   "raceAhead": {
+    "max": 22,
+    "mate": 3
+   },
+   "qualiAhead": {
+    "max": 24,
+    "mate": 3
+   },
+   "points": {
+    "max": 490,
+    "mate": 180
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "perez",
+    "name": "Sergio Pérez",
+    "nationality": "Mexican"
+   },
+   "seasons": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "races": 90,
+   "raceAhead": {
+    "max": 58,
+    "mate": 26
+   },
+   "qualiAhead": {
+    "max": 75,
+    "mate": 15
+   },
+   "points": {
+    "max": 1862,
+    "mate": 1081
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "lawson",
+    "name": "Liam Lawson",
+    "nationality": "New Zealander"
+   },
+   "seasons": [
+    2025
+   ],
+   "races": 2,
+   "raceAhead": {
+    "max": 2,
+    "mate": 0
+   },
+   "qualiAhead": {
+    "max": 2,
+    "mate": 0
+   },
+   "points": {
+    "max": 8,
+    "mate": 0
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "tsunoda",
+    "name": "Yuki Tsunoda",
+    "nationality": "Japanese"
+   },
+   "seasons": [
+    2025
+   ],
+   "races": 22,
+   "raceAhead": {
+    "max": 18,
+    "mate": 3
+   },
+   "qualiAhead": {
+    "max": 19,
+    "mate": 3
+   },
+   "points": {
+    "max": 413,
+    "mate": 30
+   }
+  },
+  {
+   "teammate": {
+    "driverId": "hadjar",
+    "name": "Isack Hadjar",
+    "nationality": "French"
+   },
+   "seasons": [
+    2026
+   ],
+   "races": 22,
+   "raceAhead": {
+    "max": 16,
+    "mate": 5
+   },
+   "qualiAhead": {
+    "max": 15,
+    "mate": 7
+   },
+   "points": {
+    "max": 263,
+    "mate": 79
+   }
+  }
+ ],
+ "vsConstructors": {
+  "allTime": {
+   "constructorsTotal": 78,
+   "constructorsWithFewerWins": 70,
+   "constructorsWithFewerPodiums": 70,
+   "constructorsWithFewerPoles": 70,
+   "notableBeaten": [
+    {
+     "constructorId": "brabham",
+     "name": "Brabham",
+     "wins": 35,
+     "podiums": 124,
+     "poles": 39,
+     "maxHasMoreWins": true
+    },
+    {
+     "constructorId": "renault",
+     "name": "Renault",
+     "wins": 35,
+     "podiums": 103,
+     "poles": 51,
+     "maxHasMoreWins": true
+    },
+    {
+     "constructorId": "benetton",
+     "name": "Benetton",
+     "wins": 27,
+     "podiums": 102,
+     "poles": 15,
+     "maxHasMoreWins": true
+    },
+    {
+     "constructorId": "tyrrell",
+     "name": "Tyrrell",
+     "wins": 23,
+     "podiums": 93,
+     "poles": 14,
+     "maxHasMoreWins": true
+    },
+    {
+     "constructorId": "brm",
+     "name": "BRM",
+     "wins": 17,
+     "podiums": 57,
+     "poles": 11,
+     "maxHasMoreWins": true
+    },
+    {
+     "constructorId": "jordan",
+     "name": "Jordan",
+     "wins": 4,
+     "podiums": 19,
+     "poles": 2,
+     "maxHasMoreWins": true
+    }
+   ],
+   "stillAhead": [
+    {
+     "constructorId": "ferrari",
+     "name": "Ferrari",
+     "wins": 249,
+     "podiums": 832,
+     "poles": 253,
+     "maxHasMoreWins": false
+    },
+    {
+     "constructorId": "mclaren",
+     "name": "McLaren",
+     "wins": 195,
+     "podiums": 520,
+     "poles": 162,
+     "maxHasMoreWins": false
+    },
+    {
+     "constructorId": "red_bull",
+     "name": "Red Bull",
+     "wins": 133,
+     "podiums": 298,
+     "poles": 111,
+     "maxHasMoreWins": false
+    },
+    {
+     "constructorId": "mercedes",
+     "name": "Mercedes",
+     "wins": 130,
+     "podiums": 330,
+     "poles": 140,
+     "maxHasMoreWins": false
+    },
+    {
+     "constructorId": "williams",
+     "name": "Williams",
+     "wins": 114,
+     "podiums": 313,
+     "poles": 128,
+     "maxHasMoreWins": false
+    },
+    {
+     "constructorId": "lotus",
+     "name": "Team Lotus",
+     "wins": 79,
+     "podiums": 172,
+     "poles": 107,
+     "maxHasMoreWins": false
+    }
+   ]
+  },
+  "seasons": [
+   {
+    "season": 2021,
+    "maxPoints": 395.5,
+    "maxWins": 10,
+    "otherWinsCombined": 12,
+    "aloneConstructorsPosition": 3,
+    "teamsOutscored": 7,
+    "table": [
+     {
+      "constructorId": "mercedes",
+      "name": "Mercedes",
+      "points": 613.5,
+      "wins": 9,
+      "position": 1
+     },
+     {
+      "constructorId": "red_bull",
+      "name": "Red Bull",
+      "points": 585.5,
+      "wins": 11,
+      "position": 2
+     },
+     {
+      "constructorId": "ferrari",
+      "name": "Ferrari",
+      "points": 323.5,
+      "wins": 0,
+      "position": 3
+     },
+     {
+      "constructorId": "mclaren",
+      "name": "McLaren",
+      "points": 275,
+      "wins": 1,
+      "position": 4
+     }
+    ]
+   },
+   {
+    "season": 2022,
+    "maxPoints": 454,
+    "maxWins": 15,
+    "otherWinsCombined": 7,
+    "aloneConstructorsPosition": 2,
+    "teamsOutscored": 8,
+    "table": [
+     {
+      "constructorId": "red_bull",
+      "name": "Red Bull",
+      "points": 759,
+      "wins": 17,
+      "position": 1
+     },
+     {
+      "constructorId": "ferrari",
+      "name": "Ferrari",
+      "points": 554,
+      "wins": 4,
+      "position": 2
+     },
+     {
+      "constructorId": "mercedes",
+      "name": "Mercedes",
+      "points": 515,
+      "wins": 1,
+      "position": 3
+     },
+     {
+      "constructorId": "alpine",
+      "name": "Alpine",
+      "points": 173,
+      "wins": 0,
+      "position": 4
+     }
+    ]
+   },
+   {
+    "season": 2023,
+    "maxPoints": 575,
+    "maxWins": 19,
+    "otherWinsCombined": 3,
+    "aloneConstructorsPosition": 2,
+    "teamsOutscored": 8,
+    "table": [
+     {
+      "constructorId": "red_bull",
+      "name": "Red Bull",
+      "points": 860,
+      "wins": 21,
+      "position": 1
+     },
+     {
+      "constructorId": "mercedes",
+      "name": "Mercedes",
+      "points": 409,
+      "wins": 0,
+      "position": 2
+     },
+     {
+      "constructorId": "ferrari",
+      "name": "Ferrari",
+      "points": 406,
+      "wins": 1,
+      "position": 3
+     },
+     {
+      "constructorId": "mclaren",
+      "name": "McLaren",
+      "points": 302,
+      "wins": 0,
+      "position": 4
+     },
+     {
+      "constructorId": "aston_martin",
+      "name": "Aston Martin",
+      "points": 280,
+      "wins": 0,
+      "position": 5
+     }
+    ]
+   },
+   {
+    "season": 2024,
+    "maxPoints": 437,
+    "maxWins": 9,
+    "otherWinsCombined": 15,
+    "aloneConstructorsPosition": 3,
+    "teamsOutscored": 7,
+    "table": [
+     {
+      "constructorId": "mclaren",
+      "name": "McLaren",
+      "points": 666,
+      "wins": 6,
+      "position": 1
+     },
+     {
+      "constructorId": "ferrari",
+      "name": "Ferrari",
+      "points": 652,
+      "wins": 5,
+      "position": 2
+     },
+     {
+      "constructorId": "red_bull",
+      "name": "Red Bull",
+      "points": 589,
+      "wins": 9,
+      "position": 3
+     },
+     {
+      "constructorId": "mercedes",
+      "name": "Mercedes",
+      "points": 468,
+      "wins": 4,
+      "position": 4
+     }
+    ]
+   }
+  ]
+ },
+ "winsBreakdown": {
+  "fromPole": 34,
+  "fromFrontRow": 60,
+  "fromOutsideTop10": 3,
+  "lowestGridWin": {
+   "grid": 14,
+   "race": {
+    "season": 2023,
+    "round": 12,
+    "name": "Belgian Grand Prix",
+    "date": "2023-07-30",
+    "circuitId": "spa",
+    "circuitName": "Spa-Francorchamps",
+    "country": "Belgium"
+   }
+  },
+  "lightsToFlag": 19,
+  "hatTricks": 20,
+  "grandSlams": 7,
+  "comebackWins": [
+   {
+    "grid": 14,
+    "race": {
+     "season": 2023,
+     "round": 12,
+     "name": "Belgian Grand Prix",
+     "date": "2023-07-30",
+     "circuitId": "spa",
+     "circuitName": "Spa-Francorchamps",
+     "country": "Belgium"
+    }
+   },
+   {
+    "grid": 10,
+    "race": {
+     "season": 2022,
+     "round": 14,
+     "name": "Dutch Grand Prix",
+     "date": "2022-09-04",
+     "circuitId": "zandvoort",
+     "circuitName": "Zandvoort",
+     "country": "Netherlands"
+    }
+   },
+   {
+    "grid": 7,
+    "race": {
+     "season": 2023,
+     "round": 14,
+     "name": "Italian Grand Prix",
+     "date": "2023-09-03",
+     "circuitId": "monza",
+     "circuitName": "Monza",
+     "country": "Italy"
+    }
+   },
+   {
+    "grid": 6,
+    "race": {
+     "season": 2022,
+     "round": 12,
+     "name": "Belgian Grand Prix",
+     "date": "2022-08-28",
+     "circuitId": "spa",
+     "circuitName": "Spa-Francorchamps",
+     "country": "Belgium"
+    }
+   }
+  ]
+ },
+ "recordsHeld": [
+  {
+   "key": "seasonWins",
+   "label": "Most wins in a season",
+   "value": 19,
+   "display": "19",
+   "kind": "season",
+   "tied": false
+  },
+  {
+   "key": "seasonPodiums",
+   "label": "Most podiums in a season",
+   "value": 21,
+   "display": "21",
+   "kind": "season",
+   "tied": false
+  },
+  {
+   "key": "seasonPoints",
+   "label": "Most points in a season",
+   "value": 575,
+   "display": "575",
+   "kind": "season",
+   "tied": false
+  },
+  {
+   "key": "seasonWinPct",
+   "label": "Highest season win rate",
+   "value": 86.36,
+   "display": "86.4%",
+   "kind": "season",
+   "tied": false
+  },
+  {
+   "key": "titleMargin",
+   "label": "Biggest title margin",
+   "value": 290,
+   "display": "290 pts",
+   "kind": "season",
+   "tied": false
+  },
+  {
+   "key": "consecutiveWins",
+   "label": "Most consecutive wins in a season",
+   "value": 10,
+   "display": "10",
+   "kind": "streak",
+   "tied": false
+  },
+  {
+   "key": "youngestStart",
+   "label": "Youngest ever to start an F1 race",
+   "value": 6000,
+   "display": "17y 166d",
+   "kind": "youngest",
+   "tied": false
+  },
+  {
+   "key": "youngestWin",
+   "label": "Youngest ever race winner",
+   "value": 6500,
+   "display": "18y 228d",
+   "kind": "youngest",
+   "tied": false
+  },
+  {
+   "key": "youngestPoints",
+   "label": "Youngest ever points scorer",
+   "value": 6030,
+   "display": "17y 180d",
+   "kind": "youngest",
+   "tied": false
+  },
+  {
+   "key": "sprintWins",
+   "label": "Most sprint wins",
+   "value": 11,
+   "display": "11",
+   "kind": "career",
+   "tied": false
+  }
+ ],
+ "headlines": [
+  "Max alone would have finished P2 in the 2023 Constructors' Championship.",
+  "In 2023 he won 19 of 22 races. Every other team combined won 3.",
+  "He has more wins than Benetton, Brabham and Renault as constructors.",
+  "Youngest driver ever to start, score points and win in Formula 1."
+ ],
+ "nextRace": {
+  "season": 2026,
+  "round": 23,
+  "name": "Qatar Grand Prix",
+  "date": "2026-11-29",
+  "circuitId": "losail",
+  "circuitName": "Losail International Circuit",
+  "country": "Qatar",
+  "time": "16:00:00Z"
+ },
+ "currentSeason": {
+  "season": 2026,
+  "roundsCompleted": 22,
+  "roundsTotal": 24,
+  "position": 3,
+  "points": 263
+ }
+}

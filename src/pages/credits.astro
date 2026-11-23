@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Pic from '../components/Pic.astro';
+import { photos } from '../lib/photos';
+import { dateFmt, snapshot } from '../lib/data';
+const fonts = [
+  ['Instrument Serif', 'Rodrigo Fuenzalida & Jordan Egstad', 'https://github.com/Instrument/instrument-serif'],
+  ['Inter', 'Rasmus Andersson', 'https://github.com/rsms/inter'],
+  ['JetBrains Mono', 'JetBrains', 'https://github.com/JetBrains/JetBrainsMono'],
+  ['Caveat', 'Impallari Type', 'https://github.com/googlefonts/caveat'],
+];
+---
+<Base title="Credits | max/glaze" description="Photo, data and font credits for max/glaze, an unofficial Max Verstappen stats fan site.">
+  <Header />
+  <main id="main" class="credits surface-dark">
+    <div class="wrap">
+      <p class="label"><a href="/">max/glaze</a> / credits</p>
+      <h1>Credits</h1>
+      <p class="lead">Everything here is either our own code or freely licensed, with attribution below.</p>
+
+      <h2>Photographs</h2>
+      <p class="note">All photographs come from Wikimedia Commons under CC0, CC BY or CC BY-SA licences. We resized and recompressed every image (and the hero is a crop), so ShareAlike images are shared here under the same licence.</p>
+      <ul class="plist">
+        {photos.map((p) => (
+          <li>
+            <div class="plist__img"><Pic id={p.id} sizes="160px" widths={[160, 320]} alt={p.alt} /></div>
+            <div>
+              <p class="plist__t"><a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.title}</a></p>
+              <p class="plist__m">By {p.author} · <a href={p.licenseUrl} rel="noopener noreferrer license" target="_blank">{p.license}</a> · {p.modified ? 'Resized/cropped by max/glaze' : 'Unmodified'}</p>
+              <p class="plist__a label">{p.alt}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {photos.length === 0 && <p>No photographs are currently used.</p>}
+
+      <h2>Data</h2>
+      <p class="note">Race results, qualifying, standings and lap data come from <a href="https://github.com/jolpica/jolpica-f1" rel="noopener noreferrer" target="_blank">Jolpica-F1</a>, the community-run successor to the Ergast API. Some all-time totals that pre-date lap data are curated from public sources and marked as such in the stats. {snapshot?.generatedAt ? `Data last generated ${dateFmt(snapshot.generatedAt)}.` : ''}</p>
+
+      <h2>Fonts</h2>
+      <p class="note">Self-hosted via Fontsource, all licensed under the SIL Open Font License 1.1.</p>
+      <ul class="flist">
+        {fonts.map(([n, a, u]) => <li><a href={u} rel="noopener noreferrer" target="_blank">{n}</a> <span>by {a}</span></li>)}
+      </ul>
+
+      <h2>Disclaimer</h2>
+      <p class="note">max/glaze is an unofficial fan project. It is not affiliated with, endorsed by or connected to Formula 1, Red Bull Racing or Max Verstappen. Names, numbers and liveries visible in photographs belong to their respective owners.</p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .credits { padding: 9rem var(--px-section) 8rem; min-height: 100vh; }
+  .credits h1 { margin: 1rem 0; font-size: var(--step-h1); }
+  .credits h2 { font-size: var(--step-h3); margin: 3.5rem 0 1rem; }
+  .credits a { color: var(--color-coral); }
+  .note { color: var(--fg2); max-width: 46em; }
+  .plist { display: grid; gap: 1px; margin-top: 1.5rem; background: var(--rule); border-radius: var(--r-4); overflow: hidden; }
+  .plist li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1rem; background: var(--noche); align-items: center; }
+  .plist__img { aspect-ratio: 4/3; border-radius: var(--r-2); overflow: hidden; }
+  .plist__t { font-weight: 600; word-break: break-word; }
+  .plist__m { font-size: .85rem; color: var(--fg2); }
+  .plist__a { text-transform: none; letter-spacing: 0; margin-top: .2rem; font-size: .7rem; }
+  .flist { display: grid; gap: .5rem; margin-top: 1rem; }
+  .flist span { color: var(--fg2); }
+  @media (min-width: 48em) { .plist li { grid-template-columns: 10rem 1fr; } }
+</style>

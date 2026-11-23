@@ -1,0 +1,40 @@
+---
+import { c, nf, s } from '../lib/data';
+const lights = s.wb.lightsToFlag;
+const pairs: [string, string][] = [
+  ['The car is fast.', 'The driver is faster.'],
+  [`${nf(c('wins'))} wins is a pattern.`, 'Not a coincidence.'],
+  ['Some drivers chase records.', 'Max keeps rewriting them.'],
+  lights ? [`${nf(lights)} times he led every lap.`, 'The rest were chasing.'] : ['Pole is a start.', 'The flag is the point.'],
+];
+---
+<section class="statement surface-light section" id="statement" data-sube data-surface="light" aria-label="Statement">
+  <div class="wrap">
+    <p class="label statement__label">The case in one line</p>
+    <div class="rot" id="rotator" aria-live="polite">
+      {pairs.map(([a, b], i) => (
+        <p class={`rot__pair ${i === 0 ? 'on' : ''}`} data-i={i}>
+          <span class="rot__a display">{a}</span>
+          <span class="rot__b display">{b}</span>
+        </p>
+      ))}
+    </div>
+    <div class="statement__dots" aria-hidden="true">{pairs.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+  </div>
+</section>
+
+<style>
+  .statement { padding-block: calc(var(--py-section) * 1.15); }
+  .statement__label { margin-bottom: 2rem; }
+  .rot { display: grid; }
+  .rot__pair { grid-area: 1 / 1; display: grid; gap: .15em; font-size: clamp(2.6rem, 1rem + 6.6vw, 7.2rem); line-height: .98; opacity: 0; visibility: hidden; transition: opacity .7s var(--ease-suave), visibility .7s; }
+  .rot__pair.on { opacity: 1; visibility: visible; }
+  .rot__a { color: var(--fg2); }
+  .rot__b { color: var(--fg); font-style: italic; }
+  .rot__pair.on .rot__a { animation: up .9s var(--ease-out-expo) both; }
+  .rot__pair.on .rot__b { animation: up .9s .12s var(--ease-out-expo) both; }
+  @keyframes up { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+  .statement__dots { display: flex; gap: .5rem; margin-top: 2.5rem; }
+  .statement__dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--rule); transition: background-color .4s, transform .4s; }
+  .statement__dots i.on { background: var(--accent); transform: scale(1.4); }
+</style>

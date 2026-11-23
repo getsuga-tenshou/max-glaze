@@ -1,0 +1,184 @@
+---
+import Pic from './Pic.astro';
+import { events, snapshot, dateFmt, nf } from '../lib/data';
+import { photos, bySeason } from '../lib/photos';
+import type { GlazeEvent } from '../lib/types';
+
+const typeLabel: Record<string, string> = {
+  NEW_RECORD: 'New record', EQUALS_RECORD: 'Equals record', EXTENDS_RECORD: 'Extends record', RANK_UP: 'Rank up',
+  SEASON_RECORD: 'Season record', MILESTONE: 'Milestone', RACE_FEAT: 'Race feat',
+};
+const ratios = ['545/610', '545/515', '545/420', '545/420', '545/515', '545/610'];
+const accents = ['var(--color-coral)', 'var(--color-salvia)', 'var(--color-niebla)'];
+const humanize = (k: string) => k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase();
+
+const next = snapshot?.nextRace ?? null;
+const sorted = events
+  .filter((e) => e.importance >= 2)
+  .map((e, n) => ({ e, n }))
+  .sort((a, b) => (b.e.race?.date ?? '').localeCompare(a.e.race?.date ?? '') || a.n - b.n)
+  .map((x) => x.e);
+
+const pool = photos.map((p) => p.id);
+const used = new Set<string>();
+const pickPhoto = (season: number): string | null => {
+  if (!pool.length) return null;
+  const seasonal = bySeason(season);
+  let id = seasonal && !used.has(seasonal.id) ? seasonal.id : undefined;
+  id ??= photos.find((p) => p.season === season && !used.has(p.id))?.id;
+  id ??= pool.find((p) => !used.has(p));
+  if (!id) { used.clear(); id = pool[0]; }
+  used.add(id);
+  return id;
+};
+
+let h = 0, poster = 0;
+const items = sorted.map((e) => {
+  let kind: 'poster' | 'photo' = 'poster';
+  let photoId: string | null = null;
+  let accent = '';
+  if (e.importance === 3) {
+    const hi = h++;
+    if (hi % 3 !== 1) { photoId = pickPhoto(e.race?.season ?? 0); if (photoId) kind = 'photo'; }
+  }
+  if (kind === 'poster') accent = accents[poster++ % accents.length];
+  return { e, kind, photoId, accent };
+});
+let hs = 0;
+const view = items.map((it, i) => ({ ...it, ar: ratios[(it.e.importance === 3 ? hs++ : i) % 6] }));
+const headRank = new Map<unknown, number>();
+view.filter((v) => v.e.importance === 3).forEach((v, i) => headRank.set(v, i));
+const visible = (min: number) => view.filter((v) => v.e.importance >= min);
+const raceName = (e: GlazeEvent) => `${(e.race?.name ?? '').replace(' Grand Prix', ' GP')} ${e.race?.season ?? ''}`.trim();
+const initialCount = visible(3).length;
+---
+<section class="records surface-dark section" id="records" data-sube data-surface="dark" aria-labelledby="rec-title">
+  <div class="wrap">
+    <div class="rec__head">
+      <p class="label"><span class="dot"></span> Records</p>
+      <h2 id="rec-title">Qualify. Lead. <em>Win.</em></h2>
+      <p class="lead">After every race the pipeline replays the record book and flags what changed. These are the entries it found, newest first.</p>
+    </div>
+
+    <p class="rec__next">
+      {next ? (
+        <span class="next" data-date={`${next.date}T${next.time ?? '12:00:00Z'}`}>
+          <span class="next__k label">Next up</span>
+          <span class="next__n">{next.name}</span>
+          <span class="next__v">{next.circuitName}, {next.country}</span>
+          <span class="next__v">{dateFmt(next.date)}</span>
+          <span class="next__c mono" id="countdown" aria-label="Countdown"></span>
+        </span>
+      ) : <span class="next__v">The season is complete. See you at the next one.</span>}
+    </p>
+
+    <div class="rec__filter">
+      <button type="button" class="rec__fbtn" id="rec-fbtn" aria-expanded="false" aria-controls="rec-menu" aria-haspopup="true">
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Showing: <span id="rec-flabel">Headlines</span></span>
+      </button>
+      <ul class="rec__menu" id="rec-menu" hidden>
+        <li><button type="button" data-min="3" aria-pressed="true">Headlines</button></li>
+        <li><button type="button" data-min="2" aria-pressed="false">All notable</button></li>
+      </ul>
+    </div>
+
+    <div class="rec__list" id="rec-list" data-initial={initialCount}>
+      {view.map((v) => {
+        const { e } = v;
+        const initial = e.importance === 3;
+        const shown = initial && (headRank.get(v) ?? 99) < 9;
+        return (
+          <article class="rrow" data-imp={e.importance} hidden={!shown} data-ssr={initial ? '1' : '0'}>
+            <div class={`rrow__media rrow__media--${v.kind}`} style={`--ar:${v.ar};${v.kind === 'poster' ? `--acc:${v.accent}` : ''}`}>
+              {v.kind === 'photo' && v.photoId ? (
+                <Pic id={v.photoId} sizes="(min-width: 48em) 30vw, 92vw" widths={[480, 800, 1280]} class="rrow__img" alt="" />
+              ) : (
+                <div class="poster">
+                  {e.value != null ? (
+                    <>
+                      <span class="poster__n">{nf(e.value, Number.isInteger(e.value) ? 0 : 1)}</span>
+                      <span class="poster__c">{typeLabel[e.type] ?? humanize(e.statKey)}</span>
+                    </>
+                  ) : <span class="poster__t">{typeLabel[e.type] ?? humanize(e.statKey)}</span>}
+                </div>
+              )}
+              <div class="rrow__ov" aria-hidden="true">
+                <p class="rrow__ovr">{raceName(e)}</p>
+                {e.passed && e.passed.length > 0 && (
+                  <ul>
+                    {e.passed.slice(0, 3).map((p) => <li>Passed: {p.name} {nf(p.value, Number.isInteger(p.value) ? 0 : 1)}</li>)}
+                  </ul>
+                )}
+              </div>
+            </div>
+            <div class="rrow__meta">
+              <span class="rrow__tag">{typeLabel[e.type] ?? e.type}</span>
+              <time class="rrow__date" datetime={e.race?.date}>{dateFmt(e.race?.date)}</time>
+            </div>
+            <h3 class="rrow__t">{e.title}</h3>
+            <p class="rrow__d">{e.detail}</p>
+          </article>
+        );
+      })}
+    </div>
+    <p class="rec__empty" id="rec-empty" hidden={initialCount > 0}>No new records. Still the benchmark.</p>
+    <button type="button" class="pill pill--ghost pill--sm rec__more" id="rec-more" hidden={initialCount <= 9}><span class="roll"><span>Show more</span><span aria-hidden="true">Show more</span></span></button>
+  </div>
+</section>
+
+<style>
+  .records { background: var(--noche-honda); --bg: var(--noche-honda); }
+  .rec__head { display: grid; gap: 1.2rem; justify-items: start; margin-bottom: 2rem; }
+  .rec__head .label { display: flex; align-items: center; gap: .6rem; }
+  .rec__head h2 em { color: var(--color-coral); }
+  .rec__next { margin: 0 0 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; }
+  .next { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.1rem; }
+  .next__k { color: var(--color-coral); }
+  .next__n { font-weight: 500; }
+  .next__v { color: var(--fg2); }
+  .next__c { color: var(--color-coral); letter-spacing: .02em; }
+
+  .rec__filter { position: relative; margin-bottom: 2.2rem; width: max-content; max-width: 100%; }
+  .rec__fbtn { display: inline-flex; align-items: center; gap: .55rem; color: var(--color-coral); font-family: var(--font-body); font-size: .95rem; font-weight: 500; padding: .3rem 0; }
+  .rec__fbtn svg { transition: transform .35s var(--ease-out-expo, cubic-bezier(.19,1,.22,1)); }
+  .rec__fbtn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .rec__fbtn:focus-visible, .rec__menu button:focus-visible { outline: 2px solid var(--color-coral); outline-offset: 3px; border-radius: .4rem; }
+  .rec__menu { position: absolute; z-index: 5; top: 100%; left: 0; margin-top: .4rem; min-width: 12rem; padding: .4rem; border-radius: .8rem; border: 1px solid var(--rule); background: var(--noche-honda); box-shadow: 0 1rem 2.4rem rgba(0,0,0,.45); display: grid; }
+  .rec__menu[hidden] { display: none; }
+  .rec__menu button { width: 100%; text-align: left; padding: .55rem .8rem; border-radius: .5rem; font-size: .9rem; color: var(--fg2); }
+  .rec__menu button:hover, .rec__menu button[aria-pressed='true'] { color: var(--fg); background: color-mix(in srgb, var(--tinta) 8%, transparent); }
+
+  .rec__list { display: grid; grid-template-columns: 1fr; column-gap: 2.2rem; row-gap: 4.7rem; align-items: start; }
+  .rrow[hidden] { display: none; }
+  .rrow__media { position: relative; aspect-ratio: var(--ar, 545/515); border-radius: 1rem; overflow: hidden; background: #2a2a2e; isolation: isolate; }
+  .rrow__media :global(picture), .rrow__media :global(.rrow__img) { display: block; width: 100%; height: 100%; }
+  .rrow__media :global(.rrow__img) { object-fit: cover; transform: scale(1.02); transition: transform .75s cubic-bezier(.19,1,.22,1); }
+  .poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1.5rem; text-align: center; background: var(--acc, var(--color-coral)); color: var(--color-cacao); }
+  .poster__n { font-family: var(--font-display); font-size: clamp(5rem, 3rem + 6vw, 9rem); line-height: .9; letter-spacing: -.02em; }
+  .poster__c { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+  .poster__t { font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); line-height: 1; }
+  .rrow__ov { position: absolute; inset: 0; display: grid; align-content: end; gap: .6rem; padding: 1.4rem; background: rgba(0,0,0,.5); color: #fff; clip-path: inset(50% round 1rem); pointer-events: none; font-size: .85rem; }
+  .rrow__ovr { font-weight: 500; font-size: .95rem; }
+  .rrow__ov ul { display: grid; gap: .2rem; opacity: .85; }
+  .rrow__meta { display: flex; align-items: center; gap: .95rem; margin: 1.25rem 0; }
+  .rrow__tag { border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: var(--r-pill, 999px); padding: .35rem .85rem; font-size: .75rem; font-weight: 500; line-height: 1; }
+  .rrow__date { font-size: .8rem; color: var(--fg2); }
+  .rrow__t { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.15rem, 1rem + .35vw, 1.3rem); line-height: 1.2; letter-spacing: -.01em; }
+  .rrow__d { margin-top: .9rem; font-size: .875rem; line-height: 1.5; color: var(--fg2); max-width: 34em; }
+  .rec__empty { color: var(--fg2); }
+  .rec__empty[hidden], .rec__more[hidden] { display: none; }
+  .rec__more { margin-top: 4rem; }
+
+  @media (min-width: 48em) {
+    .rec__list { grid-template-columns: repeat(3, 1fr); row-gap: 7.2rem; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rrow__ov { transition: clip-path .75s cubic-bezier(.19,1,.22,1); }
+    .rrow:hover .rrow__ov, .rrow:focus-within .rrow__ov { clip-path: inset(0% round 1rem); }
+    .rrow:hover .rrow__media :global(.rrow__img) { transform: scale(1.04); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rrow__ov, .rrow__media :global(.rrow__img), .rec__fbtn svg { transition: none !important; }
+  }
+</style>

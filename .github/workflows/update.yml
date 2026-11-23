@@ -1,0 +1,77 @@
+name: update-data
+
+on:
+  schedule:
+    - cron: '0 */3 * * 0,1'
+    - cron: '0 22 * * 6'
+    - cron: '0 12 1 * *' # monthly heartbeat
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATA_COMMIT_NAME: ${{ secrets.DATA_COMMIT_NAME }}
+      DATA_COMMIT_EMAIL: ${{ secrets.DATA_COMMIT_EMAIL }}
+      VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run pipeline
+        run: npm run pipeline
+      - name: Monthly heartbeat
+        if: github.event.schedule == '0 12 1 * *'
+        run: |
+          last=$(git log -1 --format=%ct)
+          age_days=$(( ( $(date +%s) - last ) / 86400 ))
+          if [ "$age_days" -gt 45 ]; then
+            npm run pipeline -- --heartbeat
+          else
+            echo "Last commit is $age_days days old; heartbeat not needed."
+          fi
+      - name: Detect data changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No data changes."
+          fi
+      - name: Test
+        if: steps.changes.outputs.changed == 'true'
+        run: npm test
+      - name: Build (smoke check)
+        if: steps.changes.outputs.changed == 'true'
+        run: npm run build
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          if [ -z "$DATA_COMMIT_NAME" ] || [ -z "$DATA_COMMIT_EMAIL" ]; then
+            echo "::error::Secrets DATA_COMMIT_NAME and DATA_COMMIT_EMAIL must both be set; refusing to commit without the repo owner identity."
+            exit 1
+          fi
+          race=$(node -e "const s=require('./data/snapshot.json').asOf;console.log(s.name+' '+s.season)")
+          git add data
+          git -c user.name="$DATA_COMMIT_NAME" -c user.email="$DATA_COMMIT_EMAIL" commit -m "data: update after $race"
+          git push
+      - name: Trigger Vercel deploy hook
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          if [ -n "$VERCEL_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$VERCEL_DEPLOY_HOOK"
+          fi

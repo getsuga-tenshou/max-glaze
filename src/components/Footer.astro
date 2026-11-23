@@ -1,0 +1,67 @@
+---
+import Pill from './Pill.astro';
+import { photos } from '../lib/photos';
+import { snapshot, snapshotIsSample, dateFmt, c, nf } from '../lib/data';
+import { SUGGEST_URL } from '../lib/site';
+const asOf = snapshot?.asOf;
+const updated = dateFmt(snapshot?.generatedAt);
+---
+<footer class="foot surface-dark" id="footer" data-sube data-surface="dark">
+  <div class="wrap foot__in">
+    <div class="foot__top">
+      <h2>The stats behind <em>the legend.</em></h2>
+      <div class="foot__cta">
+        <Pill href="#top" label="Back to top" variant="light" />
+        <Pill href={SUGGEST_URL} label="Suggest a stat" variant="ghost" external />
+      </div>
+    </div>
+
+    <dl class="foot__meta">
+      <div><dt class="label">Last updated</dt><dd class="mono">{updated || 'n/a'}</dd></div>
+      <div><dt class="label">Latest race processed</dt><dd>{asOf ? `${asOf.name} ${asOf.season}, ${dateFmt(asOf.date)}` : 'n/a'}</dd></div>
+      <div><dt class="label">Career wins</dt><dd class="mono">{nf(c('wins'))}</dd></div>
+      <div><dt class="label">Data</dt><dd>{snapshotIsSample ? 'Sample fixtures (pipeline data not yet present)' : 'Jolpica-F1, refreshed after every race'}</dd></div>
+    </dl>
+
+    <div class="foot__cols">
+      <div>
+        <h3 class="label">Data</h3>
+        <p>Race data from the <a href="https://github.com/jolpica/jolpica-f1" rel="noopener noreferrer" target="_blank">Jolpica-F1</a> API, an open Ergast-compatible dataset. Records computed and curated by this project.</p>
+      </div>
+      <div>
+        <h3 class="label">Photos</h3>
+        {photos.length === 0 && <p>No photos.</p>}
+        <ul class="credits-c">
+          {photos.map((p) => (
+            <li><a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.title.replace(/^File:/, '')}</a>, {p.author}, <a href={p.licenseUrl} rel="noopener noreferrer license" target="_blank">{p.license}</a>{p.modified ? ', resized' : ''}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="label">Fonts</h3>
+        <p>Instrument Serif, Inter, JetBrains Mono and Caveat, all under the SIL Open Font License 1.1.</p>
+        <p><a href="/credits">Full credits</a></p>
+      </div>
+    </div>
+
+    <p class="foot__disc">max/glaze is an unofficial fan project. It is not affiliated with, endorsed by or connected to Formula 1, Red Bull Racing or Max Verstappen. All trademarks belong to their owners.</p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--noche-honda); --bg: var(--noche-honda); padding: var(--py-section) var(--px-section) calc(var(--spacing) * 10); }
+  .foot__top { display: grid; gap: 2rem; justify-items: start; margin-bottom: 3.5rem; }
+  .foot h2 { font-size: clamp(2.6rem, 1.4rem + 4.6vw, 6rem); max-width: 14ch; }
+  .foot h2 em { color: var(--color-coral); }
+  .foot__cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .foot__meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; margin: 0 0 3rem; padding: 1.5rem 0; border-block: 1px solid var(--rule); }
+  .foot__meta dd { margin: .25rem 0 0; font-size: .95rem; }
+  .foot__cols { display: grid; gap: 2rem; font-size: .85rem; color: var(--fg2); }
+  .foot__cols h3 { margin-bottom: .7rem; font-family: var(--font-mono); font-size: var(--step-label); line-height: 1.5; letter-spacing: .08em; }
+  .foot__cols p + p { margin-top: .6rem; }
+  .foot a { color: var(--fg); }
+  .credits-c { display: grid; gap: .35rem; font-size: .72rem; line-height: 1.4; }
+  .foot__disc { margin-top: 3rem; font-size: .8rem; color: var(--fg2); max-width: 48em; }
+  @media (min-width: 48em) { .foot__meta { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 64em) { .foot__cols { grid-template-columns: 1fr 1.6fr 1fr; gap: 3rem; } .credits-c { columns: 1; } }
+</style>

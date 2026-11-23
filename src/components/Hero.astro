@@ -1,0 +1,79 @@
+---
+import Pic from './Pic.astro';
+import Pill from './Pill.astro';
+import { c, nf, snapshot } from '../lib/data';
+const wins = c('wins');
+const lead = 'Every win, pole and record, ranked against all of Formula 1 history and refreshed after every race.';
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-surface="hero">
+  <div class="hero__media" aria-hidden="false">
+    <div class="hero__img"><Pic id="rb19-hero" eager sizes="100vw" widths={[640, 1024, 1600, 2400]} /></div>
+    <div class="hero__shade"></div>
+  </div>
+  <canvas class="hero__canvas" id="donut-canvas" aria-hidden="true"></canvas>
+  <div class="hero__content">
+    <p class="label hero__kicker"><span class="dot"></span> Unofficial fan site · Formula 1</p>
+    <h1 id="hero-title">The greatest.<br /><em>Statistically.</em></h1>
+    <p class="lead">{lead}</p>
+    <div class="hero__cta">
+      <Pill href="#library" label="Explore the stats" variant="light" />
+      <Pill href="#records" label="Latest records" variant="ghost" />
+    </div>
+  </div>
+  <div class="donut" id="donut" data-wins={wins}>
+    <div class="donut__zone" id="donut-zone" role="img" aria-label="Interactive area: click and draw a circle without letting go to trigger a tyre smoke burst">
+      <p class="donut__prompt"><span class="hand">Do a donut</span><span class="label">Click and draw a circle without letting go</span></p>
+    </div>
+    <button class="donut__skip pill pill--sm pill--ghost" id="donut-skip" type="button"><span class="roll"><span>Skip</span><span aria-hidden="true">Skip</span></span></button>
+  </div>
+  <div class="hero__chip" id="hero-chip">
+    <span class="dot"></span>
+    <span class="label">Wins</span>
+    <b class="mono" id="chip-wins">{nf(wins)}</b>
+    <span class="chip__asof label">{snapshot?.asOf ? `as of ${snapshot.asOf.name.replace(' Grand Prix', ' GP')} ${snapshot.asOf.season}` : ''}</span>
+  </div>
+  <a class="hero__scroll label" href="#seasons"><span>Scroll</span><i></i></a>
+</section>
+
+<style>
+  .hero { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; min-height: 36rem; overflow: hidden; color: var(--hero-ink); display: grid; align-items: end; padding: 0 var(--px-section) calc(var(--spacing) * 26); background: var(--noche-honda); isolation: isolate; }
+  .hero__media, .hero__img { position: absolute; inset: 0; }
+  .hero__img { transform: scale(1.06); transform-origin: 60% 50%; will-change: transform; }
+  .hero__shade { position: absolute; inset: 0; background:
+    linear-gradient(180deg, rgba(10,15,34,0.62) 0%, rgba(10,15,34,0.12) 28%, rgba(10,15,34,0.28) 55%, rgba(10,15,34,0.92) 100%),
+    linear-gradient(90deg, rgba(10,15,34,0.7) 0%, rgba(10,15,34,0.1) 60%); }
+  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  .hero__content { position: relative; z-index: 2; max-width: var(--contenido); width: 100%; margin-inline: auto; display: grid; gap: 1.4rem; justify-items: start; }
+  .hero__kicker { display: flex; gap: 0.6rem; align-items: center; color: rgba(245,245,247,0.78); }
+  .hero h1 { font-size: clamp(3.1rem, 1.2rem + 7.6vw, 8.4rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 12ch; }
+  .hero h1 em { color: var(--color-coral); font-weight: 400; font-style: italic; }
+  .hero .lead { color: rgba(245,245,247,0.82); max-width: 30em; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem); }
+  .hero__cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  .donut { position: absolute; z-index: 4; right: var(--px-section); bottom: calc(var(--spacing) * 26); display: none; flex-direction: column; align-items: flex-end; gap: 0.8rem; }
+  .donut__zone { width: min(26rem, 38vw); aspect-ratio: 1.2; border: 1px dashed rgba(245,245,247,0.38); border-radius: var(--r-6); display: grid; place-items: center; cursor: crosshair; touch-action: none; user-select: none; background: rgba(10,15,34,0.18); backdrop-filter: blur(3px); transition: border-color .4s var(--btn-ease), background-color .4s; }
+  .donut__zone:hover { border-color: var(--color-coral); background: rgba(10,15,34,0.3); }
+  .donut__skip { align-self: flex-end; }
+  .donut__prompt { display: grid; gap: 0.35rem; text-align: center; padding: 1rem; pointer-events: none; }
+  .donut__prompt .hand { color: #fff; font-size: 2.2rem; }
+  .donut__prompt .label { color: rgba(245,245,247,0.7); }
+  .donut.done .donut__zone { border-style: solid; border-color: transparent; background: transparent; }
+  .donut.done .donut__prompt { opacity: 0; }
+  :global(.js) .donut { display: flex; }
+  .hero__chip { position: absolute; z-index: 4; left: var(--px-section); bottom: calc(var(--spacing) * 8); display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem; border-radius: var(--r-pill); background: rgba(245,245,247,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(245,245,247,0.24); }
+  .hero__chip b { font-size: 1.05rem; }
+  .hero__chip .label { color: rgba(245,245,247,0.78); }
+  .chip__asof { display: none; }
+  .hero__scroll { position: absolute; z-index: 4; right: var(--px-section); bottom: calc(var(--spacing) * 8); display: inline-flex; gap: 0.7rem; align-items: center; text-decoration: none; color: rgba(245,245,247,0.82); }
+  .hero__scroll i { width: 1px; height: 2.2rem; background: currentColor; transform-origin: top; animation: drip 2.2s var(--ease-suave) infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (max-width: 47.99em) {
+    .donut { position: relative; right: auto; bottom: auto; grid-row: 1; align-self: center; align-items: stretch; margin-top: 4.5rem; }
+    .donut__zone { width: 100%; aspect-ratio: 1.6; }
+    .hero { grid-template-rows: auto 1fr auto; align-items: stretch; padding-bottom: 5.5rem; }
+    .hero__content { grid-row: 3; }
+    .hero__chip { bottom: 1.25rem; }
+    .hero__scroll { display: none; }
+  }
+  @media (min-width: 48em) { .chip__asof { display: inline; } }
+  @media (min-width: 64em) { .donut__zone { width: 24rem; } }
+</style>

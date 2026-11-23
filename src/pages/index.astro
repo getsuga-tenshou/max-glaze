@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Loader from '../components/Loader.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Seasons from '../components/Seasons.astro';
+import Statement from '../components/Statement.astro';
+import Library from '../components/Library.astro';
+import Records from '../components/Records.astro';
+import Marquee from '../components/Marquee.astro';
+import VsTeams from '../components/VsTeams.astro';
+import Numbers from '../components/Numbers.astro';
+import ThreeWays from '../components/ThreeWays.astro';
+import Driver from '../components/Driver.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <Loader />
+  <Header />
+  <div class="bg-car" aria-hidden="true"><div class="bg-car__inner" id="bg-car"><Pic id="rb19-side" sizes="100vw" widths={[800, 1600, 2400]} alt="" /></div></div>
+  <main id="main">
+    <Hero />
+    <Seasons />
+    <Statement />
+    <Library />
+    <Records />
+    <Marquee />
+    <VsTeams />
+    <Numbers />
+    <ThreeWays />
+    <Driver />
+    <Faq />
+  </main>
+  <Footer />
+</Base>

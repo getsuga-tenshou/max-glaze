@@ -1,0 +1,26 @@
+---
+import { s } from '../lib/data';
+const names = s.circuits.filter((x) => x.wins > 0).sort((a, b) => b.wins - a.wins).map((x) => x.name);
+---
+{names.length > 0 && (
+  <section class="marquee surface-light" data-sube data-surface="light" aria-label="Circuits Max has won at">
+    <p class="sr-only">Circuits Max has won at: {names.join(', ')}.</p>
+    <div class="marquee__track" aria-hidden="true">
+      {[0, 1].map(() => (
+        <ul class="marquee__row">
+          {names.map((n) => <li class="display">{n}<span>✦</span></li>)}
+        </ul>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .marquee { padding: 2.6rem 0 calc(2.6rem + var(--r-6) * 1.4); overflow: hidden; border-top: 1px solid var(--rule); }
+  .marquee__track { display: flex; width: max-content; animation: slide 70s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__row { display: flex; flex: none; }
+  .marquee li { font-size: clamp(2rem, 1.2rem + 3vw, 4.2rem); white-space: nowrap; display: flex; align-items: center; gap: 2rem; padding-right: 2rem; line-height: 1; }
+  .marquee li span { font-family: var(--font-body); color: var(--accent); font-size: .5em; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } .marquee { overflow-x: auto; } }
+</style>

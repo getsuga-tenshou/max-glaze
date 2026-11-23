@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+# pipeline scratch (raw API page cache, dumps); normalized data/raw/*.json IS committed
+.cache/
+data/.checkpoint/
+# test/screenshot artefacts
+test-results/
+playwright-report/
+.factory/

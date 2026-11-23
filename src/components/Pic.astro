@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props {
+  id: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+  alt?: string;
+}
+const { id, sizes = '100vw', widths = [480, 800, 1280, 1920, 2560], eager = false, class: cls = '', alt } = Astro.props;
+const p = photo(id);
+---
+{p && (
+  <Picture
+    src={p.image}
+    alt={alt ?? p.alt}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    widths={widths.filter((w) => w <= p.image.width + 200)}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class={cls}
+    style={`object-fit:cover;object-position:${p.focus ?? '50% 50%'};width:100%;height:100%`}
+    pictureAttributes={{ class: 'pic ' + cls, style: 'display:block;width:100%;height:100%' }}
+    quality={72}
+  />
+)}

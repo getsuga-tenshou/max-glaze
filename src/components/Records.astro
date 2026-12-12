@@ -52,12 +52,12 @@ const visible = (min: number) => view.filter((v) => v.e.importance >= min);
 const raceName = (e: GlazeEvent) => `${(e.race?.name ?? '').replace(' Grand Prix', ' GP')} ${e.race?.season ?? ''}`.trim();
 const initialCount = visible(3).length;
 ---
-<section class="records surface-dark section" id="records" data-sube data-surface="dark" aria-labelledby="rec-title">
+<section class="records surface-dark section" id="records" aria-labelledby="rec-title">
   <div class="wrap">
     <div class="rec__head">
       <p class="label"><span class="dot"></span> Records</p>
-      <h2 id="rec-title">Qualify. Lead. <em>Win.</em></h2>
-      <p class="lead">After every race the pipeline replays the record book and flags what changed. These are the entries it found, newest first.</p>
+      <h2 id="rec-title">Records &amp; <em>milestones.</em></h2>
+      <p class="lead">Follow the changes in Max’s all-time rankings, newest first.</p>
     </div>
 
     <p class="rec__next">
@@ -151,11 +151,11 @@ const initialCount = visible(3).length;
 
   .rec__list { display: grid; grid-template-columns: 1fr; column-gap: 2.2rem; row-gap: 4.7rem; align-items: start; }
   .rrow[hidden] { display: none; }
-  .rrow__media { position: relative; aspect-ratio: var(--ar, 545/515); border-radius: 1rem; overflow: hidden; background: #2a2a2e; isolation: isolate; }
+  .rrow__media { container-type: inline-size; position: relative; aspect-ratio: var(--ar, 545/515); border-radius: var(--r-5); overflow: hidden; background: #2a2a2e; isolation: isolate; }
   .rrow__media :global(picture), .rrow__media :global(.rrow__img) { display: block; width: 100%; height: 100%; }
   .rrow__media :global(.rrow__img) { object-fit: cover; transform: scale(1.02); transition: transform .75s cubic-bezier(.19,1,.22,1); }
-  .poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1.5rem; text-align: center; background: var(--acc, var(--color-coral)); color: var(--color-cacao); }
-  .poster__n { font-family: var(--font-display); font-size: clamp(5rem, 3rem + 6vw, 9rem); line-height: .9; letter-spacing: -.02em; }
+  .poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1.5rem; text-align: center; background: repeating-linear-gradient(125deg,#00000009 0 1px,transparent 1px 5px),var(--acc, var(--color-coral)); color: var(--noche-honda); }
+  .poster__n { font-family: var(--font-display); font-size: clamp(3rem, 28cqw, 9rem); line-height: .9; letter-spacing: -.02em; }
   .poster__c { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
   .poster__t { font-family: var(--font-display); font-style: italic; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); line-height: 1; }
   .rrow__ov { position: absolute; inset: 0; display: grid; align-content: end; gap: .6rem; padding: 1.4rem; background: rgba(0,0,0,.5); color: #fff; clip-path: inset(50% round 1rem); pointer-events: none; font-size: .85rem; }
@@ -171,7 +171,7 @@ const initialCount = visible(3).length;
   .rec__more { margin-top: 4rem; }
 
   @media (min-width: 48em) {
-    .rec__list { grid-template-columns: repeat(3, 1fr); row-gap: 7.2rem; }
+    .rec__list { grid-template-columns: repeat(3, 1fr); row-gap: 4rem; }
   }
   @media (hover: hover) and (pointer: fine) {
     .rrow__ov { transition: clip-path .75s cubic-bezier(.19,1,.22,1); }

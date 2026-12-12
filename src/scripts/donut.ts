@@ -7,24 +7,40 @@ interface Pt { x: number; y: number }
 export function initDonut(): void {
   const canvas = document.getElementById('donut-canvas') as HTMLCanvasElement | null;
   const zone = document.getElementById('donut-zone');
-  const wrap = document.getElementById('donut');
+  const wrap = document.querySelector<HTMLDialogElement>('#donut');
   const skip = document.getElementById('donut-skip');
-  const hero = document.getElementById('top');
+  const opener = document.getElementById('donut-open');
   const chipWins = document.getElementById('chip-wins');
-  if (!canvas || !zone || !wrap || !hero) return;
+  if (!canvas || !zone || !wrap || !opener) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const wins = Number(wrap.dataset.wins ?? 0);
   let w = 0, h = 0, dpr = 1;
   const resize = () => {
-    const r = hero.getBoundingClientRect();
+    const r = wrap.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = r.width; h = r.height;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  resize();
+  opener.addEventListener('click', () => {
+    wrap.showModal();
+    resize();
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('donut-close')?.addEventListener('click', () => wrap.close());
+  wrap.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    cancelAnimationFrame(raf);
+    raf = 0;
+    drawing = finished = false;
+    particles = [];
+    pts = [];
+    wrap.classList.remove('done');
+    zone.querySelector('.donut__result')?.remove();
+    if (skip) skip.textContent = 'Show me the smoke';
+  });
   window.addEventListener('resize', resize);
 
   let pts: Pt[] = [];
@@ -34,7 +50,7 @@ export function initDonut(): void {
   let trailAlpha = 1;
   let raf = 0;
 
-  const rel = (e: PointerEvent): Pt => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const rel = (e: PointerEvent): Pt => { const r = wrap.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
   const render = () => {
     ctx.clearRect(0, 0, w, h);
@@ -44,7 +60,7 @@ export function initDonut(): void {
       ctx.globalAlpha = trailAlpha;
       ctx.strokeStyle = 'rgba(20,20,26,0.55)'; ctx.lineWidth = 16;
       ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
-      ctx.strokeStyle = '#ff4d5a'; ctx.lineWidth = 3;
+      ctx.strokeStyle = getComputedStyle(wrap).getPropertyValue('--accent'); ctx.lineWidth = 3;
       ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
       ctx.restore();
     }
@@ -84,12 +100,11 @@ export function initDonut(): void {
     wrap.classList.add('done');
     const msg = document.createElement('p');
     msg.className = 'donut__result';
-    msg.innerHTML = `<span class="hand">Smoke!</span><span class="label">${wins.toLocaleString('en-US')} career wins and counting</span>`;
+    msg.innerHTML = `<span class="display">Smoke!</span><span class="label">${wins.toLocaleString('en-US')} career wins and counting</span>`;
     msg.style.cssText = 'position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.3rem;pointer-events:none;color:#fff';
     zone.appendChild(msg);
     chipWins && rollTo(chipWins, wins, 1.4);
-    document.getElementById('hero-chip')?.classList.add('pop');
-    if (skip) skip.hidden = true;
+    if (skip) skip.textContent = 'Back to the stats';
     kick();
   };
 
@@ -128,7 +143,8 @@ export function initDonut(): void {
   zone.addEventListener('pointercancel', up);
 
   skip?.addEventListener('click', () => {
-    const zr = zone.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    if (finished) { wrap.close(); return; }
+    const zr = zone.getBoundingClientRect(), hr = wrap.getBoundingClientRect();
     complete(zr.left - hr.left + zr.width / 2, zr.top - hr.top + zr.height / 2, Math.min(zr.width, zr.height) / 2);
   });
 }

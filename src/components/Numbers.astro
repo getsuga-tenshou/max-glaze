@@ -1,54 +1,41 @@
 ---
 import { s, c, nf, ordinal, snapshot } from '../lib/data';
-import { photo } from '../lib/photos';
 import Pic from './Pic.astro';
-
-interface Q { text: string; src: string }
-const quotes: Q[] = [];
-for (const r of s.rankings) {
-  if (r.max.rank <= 3) quotes.push({ text: `${r.max.display} ${r.label.toLowerCase()}, ${r.max.rank === 1 ? 'more than anyone in history' : `${ordinal(r.max.rank)} all time`}.`, src: 'All-time rankings' });
-}
-for (const r of s.seasonRecords) if (r.maxRank === 1) quotes.push({ text: `${r.maxBest.display} ${r.label.toLowerCase()} in ${r.maxBest.season}, the best any driver has produced.`, src: 'Season records' });
-for (const h of s.headlines.slice(0, 3)) quotes.push({ text: h, src: 'Generated headline' });
-const y = s.youngest.find((x) => x.key === 'firstWin');
-if (y?.max) quotes.push({ text: `Youngest ever grand prix winner: ${y.max.display}.`, src: 'Youngest-ever records' });
-const cards = quotes.slice(0, 6);
-const bg = photo('rb19-sparks');
+const best = s.rankings.filter(r => r.max.rank <= 3).slice(0, 6);
 ---
-<section class="nums surface-dark section" id="numbers" data-sube data-surface="dark" aria-labelledby="nums-title">
-  {bg && <div class="nums__bg" aria-hidden="true"><Pic id="rb19-sparks" sizes="100vw" widths={[800, 1600, 2400]} alt="" /></div>}
-  <div class="wrap nums__in">
-    <p class="label"><span class="dot"></span> What the numbers say</p>
-    <h2 id="nums-title">Quoted from the <em>record book.</em></h2>
-    <p class="lead">No pundits, no opinions. Only what the data says, attributed to where it came from.</p>
-    {cards.length === 0 && <p class="lead">Numbers arrive after the first data run.</p>}
+<section class="nums section" id="numbers" aria-labelledby="nums-title">
+  <div class="wrap">
+    <h2 id="nums-title">The <em>record book.</em></h2>
     <div class="nums__grid">
-      {cards.map((q, i) => (
-        <figure class="qcard" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-          <span class="qcard__mark display" aria-hidden="true">“</span>
-          <blockquote>{q.text}</blockquote>
-          <figcaption class="label"><span class="qcard__av" aria-hidden="true">{q.src.slice(0, 1)}</span> {q.src}</figcaption>
-        </figure>
+      <div class="nums__photo"><Pic id="rb19-sparks" sizes="(min-width: 64em) 45vw, 92vw" widths={[640, 1024, 1600]} /></div>
+      {best.map(({label, max}, i) => (
+        <article data-reveal style={`--d:${(i % 3) * .08}s`}>
+          <span class="label">{max.tied ? 'Joint ' : ''}{ordinal(max.rank)} all time</span>
+          <strong class="display">{nf(max.value, 2)}{max.display.endsWith('%') ? '%' : ''}</strong>
+          <h3>{label}</h3>
+        </article>
       ))}
     </div>
-    {snapshot?.asOf && <p class="label nums__as">Figures through the {snapshot.asOf.name} {snapshot.asOf.season}. Total starts {nf(c('starts'))}.</p>}
+    {best.length === 0 && <p class="lead">Numbers arrive after the first data run.</p>}
+    {snapshot?.asOf && <p class="label nums__as">{nf(c('starts'))} starts through the {snapshot.asOf.name} {snapshot.asOf.season}</p>}
   </div>
 </section>
 
 <style>
-  .nums { background: var(--noche-honda); overflow: hidden; }
-  .nums__bg { position: absolute; inset: 0; opacity: .3; }
-  .nums__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche-honda), transparent 30%, transparent 60%, var(--noche-honda)); }
-  .nums__in { position: relative; display: grid; gap: 1.2rem; justify-items: start; }
-  .nums .label { display: flex; align-items: center; gap: .6rem; }
-  .nums h2 em { color: var(--color-coral); }
-  .nums__grid { display: grid; gap: 1rem; margin-top: 2rem; width: 100%; }
-  .qcard { background: rgba(245,245,247,.07); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--rule); border-radius: var(--r-5); padding: 1.6rem; display: grid; gap: 1.2rem; align-content: space-between; position: relative; }
-  .qcard__mark { font-size: 4rem; line-height: .6; color: var(--color-coral); height: 1.5rem; }
-  .qcard blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .6vw, 1.75rem); line-height: 1.2; letter-spacing: -.015em; }
-  .qcard figcaption { display: flex; align-items: center; gap: .7rem; }
-  .qcard__av { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-coral); color: var(--noche-honda); font-weight: 800; font-family: var(--font-body); }
+  .nums { background: var(--noche-honda); }
+  .nums__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-top: 2.5rem; }
+  .nums__photo { grid-column: span 2; position: relative; border-radius: var(--r-5); overflow: hidden; min-height: 14rem; }
+  .nums__photo :global(picture) { position: absolute; inset: 0; }
+  article { display: flex; flex-direction: column; padding: clamp(.95rem,1.8vw,2rem); border-radius: var(--r-5); background: var(--panel); border: 1px solid var(--rule); }
+  article:nth-of-type(3) { background: var(--accent); color: var(--btn-fg); }
+  article:nth-of-type(3) .label { color: inherit; }
+  article:last-of-type { background: repeating-linear-gradient(125deg,#ffffff05 0 1px,transparent 1px 6px),var(--panel); }
+  article .label { font-size: clamp(.6rem,.88vw,.85rem); }
+  strong { font-size: clamp(2rem,6.4vw,5.5rem); margin: 2.4rem 0 .7rem; font-style: italic; }
+  h3 { font: 550 clamp(.84rem,1.2vw,1.15rem)/1.3 var(--font-body); }
   .nums__as { margin-top: 1.5rem; }
-  @media (min-width: 40em) { .nums__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64em) { .nums__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 64em) {
+    .nums__grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    strong { font-size: clamp(3rem,4.6vw,5.5rem); }
+  }
 </style>

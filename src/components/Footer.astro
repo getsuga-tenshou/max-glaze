@@ -1,17 +1,16 @@
 ---
 import Pill from './Pill.astro';
-import { photos } from '../lib/photos';
 import { snapshot, snapshotIsSample, dateFmt, c, nf } from '../lib/data';
 import { SUGGEST_URL } from '../lib/site';
 const asOf = snapshot?.asOf;
 const updated = dateFmt(snapshot?.generatedAt);
 ---
-<footer class="foot surface-dark" id="footer" data-sube data-surface="dark">
+<footer class="foot surface-dark" id="footer">
   <div class="wrap foot__in">
     <div class="foot__top">
       <h2>The stats behind <em>the legend.</em></h2>
       <div class="foot__cta">
-        <Pill href="#top" label="Back to top" variant="light" />
+        <Pill href="/#top" label="Back to top" variant="light" />
         <Pill href={SUGGEST_URL} label="Suggest a stat" variant="ghost" external />
       </div>
     </div>
@@ -29,17 +28,12 @@ const updated = dateFmt(snapshot?.generatedAt);
         <p>Race data from the <a href="https://github.com/jolpica/jolpica-f1" rel="noopener noreferrer" target="_blank">Jolpica-F1</a> API, an open Ergast-compatible dataset. Records computed and curated by this project.</p>
       </div>
       <div>
-        <h3 class="label">Photos</h3>
-        {photos.length === 0 && <p>No photos.</p>}
-        <ul class="credits-c">
-          {photos.map((p) => (
-            <li><a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.title.replace(/^File:/, '')}</a>, {p.author}, <a href={p.licenseUrl} rel="noopener noreferrer license" target="_blank">{p.license}</a>{p.modified ? ', resized' : ''}</li>
-          ))}
-        </ul>
+        <h3 class="label">Imagery</h3>
+        <p>Track and driver photography from Wikimedia Commons. The opening helmet artwork is AI-generated.</p>
       </div>
       <div>
         <h3 class="label">Fonts</h3>
-        <p>Instrument Serif, Inter, JetBrains Mono and Caveat, all under the SIL Open Font License 1.1.</p>
+        <p>Anton, Archivo and JetBrains Mono, all under the SIL Open Font License 1.1.</p>
         <p><a href="/credits">Full credits</a></p>
       </div>
     </div>
@@ -59,9 +53,8 @@ const updated = dateFmt(snapshot?.generatedAt);
   .foot__cols { display: grid; gap: 2rem; font-size: .85rem; color: var(--fg2); }
   .foot__cols h3 { margin-bottom: .7rem; font-family: var(--font-mono); font-size: var(--step-label); line-height: 1.5; letter-spacing: .08em; }
   .foot__cols p + p { margin-top: .6rem; }
-  .foot a { color: var(--fg); }
-  .credits-c { display: grid; gap: .35rem; font-size: .72rem; line-height: 1.4; }
+  .foot a:not(.pill) { color: var(--fg); }
   .foot__disc { margin-top: 3rem; font-size: .8rem; color: var(--fg2); max-width: 48em; }
   @media (min-width: 48em) { .foot__meta { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 64em) { .foot__cols { grid-template-columns: 1fr 1.6fr 1fr; gap: 3rem; } .credits-c { columns: 1; } }
+  @media (min-width: 64em) { .foot__cols { grid-template-columns: 1fr 1.6fr 1fr; gap: 3rem; } }
 </style>

@@ -1,75 +1,110 @@
 ---
 import { s, c, nf } from '../lib/data';
-const maxWins = c('wins'), maxPods = c('podiums'), maxPoles = c('poles');
-const all = [...s.vs.allTime.stillAhead, ...s.vs.allTime.notableBeaten].sort((a, b) => b.wins - a.wins);
-const scale = Math.max(1, maxWins, ...all.map((x) => x.wins));
-const w = (v: number) => `${Math.max(1.5, (v / scale) * 100)}%`;
-const s23 = s.vs.seasons.find((x) => x.season === 2023) ?? s.vs.seasons[s.vs.seasons.length - 1];
+const totals = s.vs.allTime;
+const teams = [...totals.stillAhead, ...totals.notableBeaten];
+const max = { name: 'Max Verstappen', wins: c('wins'), podiums: c('podiums'), poles: c('poles') };
+const entries = [max, ...teams].sort((a, b) => b.wins - a.wins);
+const metrics = [
+  ['wins', 'Wins', totals.constructorsWithFewerWins],
+  ['podiums', 'Podiums', totals.constructorsWithFewerPodiums],
+  ['poles', 'Poles', totals.constructorsWithFewerPoles],
+] as const;
+const season = s.vs.seasons.find(x => x.season === 2023) ?? s.vs.seasons.at(-1);
+const gap = (n: number) => n === 0 ? '0' : (n > 0 ? '+' : '') + nf(n);
 ---
-<section class="vst surface-dark glass section" id="vs-teams" data-sube data-surface="dark" aria-labelledby="vst-title">
-  <div class="wrap">
-    <div class="vst__head">
+<section class="vst surface-dark section" id="vs-teams" aria-labelledby="vst-title">
+  <div class="wrap comparison">
+    <div class="intro">
       <p class="label"><span class="dot"></span> Vs Teams</p>
-      <h2 id="vst-title">One driver. <em>Whole teams.</em></h2>
-      <p class="lead">
-        {s.vs.allTime.constructorsTotal > 0
-          ? `Max alone has more wins than ${s.vs.allTime.constructorsWithFewerWins} of the ${s.vs.allTime.constructorsTotal} constructors in Formula 1 history.`
-          : 'How Max stacks up against every constructor in Formula 1 history.'}
-      </p>
-      {s23 && <p class="vst__fact">In {s23.season}, his points alone were worth <b>P{s23.aloneConstructorsPosition}</b> in the constructors' table, ahead of <b>{s23.teamsOutscored}</b> teams. He won <b>{s23.maxWins}</b> races; every other team combined won <b>{s23.otherWinsCombined}</b>.</p>}
+      <h2 id="vst-title">One driver.<br /><em>Whole teams.</em></h2>
+      {totals.constructorsTotal > 0 && (
+        <p class="lead" aria-live="polite">Max alone has more <b id="metric">wins</b> than <b id="beaten">{totals.constructorsWithFewerWins}</b> of the {totals.constructorsTotal} constructors in Formula 1 history.</p>
+      )}
+      {season && <p class="fact">In {season.season}, his points alone were worth <b>P{season.aloneConstructorsPosition}</b> in the constructors' standings, ahead of <b>{season.teamsOutscored} teams</b>. Max won <b>{season.maxWins} races</b>. All other teams combined won <b>{season.otherWinsCombined}</b>.</p>}
     </div>
-    {all.length === 0 && <p class="lead">No constructor comparisons yet.</p>}
-    <div class="vst__grid">
-      {all.map((k, i) => {
-        const beaten = maxWins > k.wins;
-        return (
-          <article class={`vcard ${beaten ? 'beaten' : ''}`} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-            <header>
-              <span class="vcard__no mono">{String(i + 1).padStart(2, '0')}</span>
-              <span class={`vcard__tag mono ${beaten ? 'yes' : ''}`}>{beaten ? 'Beaten' : 'Chasing'}</span>
-            </header>
-            <h3>{k.name}</h3>
-            <svg class="vcard__chart" viewBox="0 0 300 70" role="img" aria-label={`${k.name} ${k.wins} wins versus Max ${maxWins} wins`} preserveAspectRatio="none">
-              <rect x="0" y="6" width="300" height="20" rx="10" class="track"></rect>
-              <rect x="0" y="6" width={(parseFloat(w(k.wins)) / 100) * 300} height="20" rx="10" class="team"></rect>
-              <rect x="0" y="44" width="300" height="20" rx="10" class="track"></rect>
-              <rect x="0" y="44" width={(parseFloat(w(maxWins)) / 100) * 300} height="20" rx="10" class="max"></rect>
-            </svg>
-            <dl class="vcard__nums">
-              <div><dt class="label">{k.name}</dt><dd class="mono">{nf(k.wins)}</dd></div>
-              <div><dt class="label">Max</dt><dd class="mono">{nf(maxWins)}</dd></div>
-              <div><dt class="label">Gap</dt><dd class="mono">{beaten ? '+' : '-'}{nf(Math.abs(maxWins - k.wins))}</dd></div>
-            </dl>
-            <p class="vcard__sub label">Podiums {nf(maxPods)} vs {nf(k.podiums)} · Poles {nf(maxPoles)} vs {nf(k.poles)}</p>
-          </article>
-        );
-      })}
-    </div>
+    {teams.length ? (
+      <div class="board">
+        <div class="switch js-only" role="group" aria-label="Compare career totals by">
+          {metrics.map(([key, label, count]) => <button type="button" data-metric={key} data-count={count} aria-pressed={key === 'wins' ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <div class="row label"><span>Selected teams</span><span id="total-label">Wins</span><span>vs Max</span></div>
+        <ol id="standings">
+          {entries.map(team => (
+            <li class:list={['row', { driver: team === max }]} data-wins={team.wins} data-podiums={team.podiums} data-poles={team.poles} style={`--share:${team.wins / Math.max(1,entries[0].wins)}`}>
+              <span>{team.name}</span>
+              <i aria-hidden="true"></i>
+              <b class="mono">{nf(team.wins)}</b>
+              <small class="mono">{team === max ? 'MAX' : gap(team.wins - max.wins)}</small>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ) : <p class="lead">No constructor comparisons yet.</p>}
   </div>
 </section>
 
+<script>
+  import { $, $$, reduced } from '../scripts/util';
+  const standings = $('#standings');
+  if (standings) {
+    const buttons = $$('[data-metric]');
+    const rows = $$('li', standings);
+    for (const button of buttons) button.addEventListener('click', () => {
+      const key = button.dataset.metric!;
+      const value = (row: HTMLElement) => Number(row.dataset[key]);
+      const driver = $('.driver', standings)!;
+      const start = new Map(rows.map(row => [row, row.getBoundingClientRect().top]));
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      $('#metric')!.textContent = key;
+      $('#beaten')!.textContent = button.dataset.count!;
+      $('#total-label')!.textContent = button.textContent;
+
+      rows.sort((a,b) => value(b) - value(a) || a.textContent!.localeCompare(b.textContent!));
+      const highest = Math.max(1,value(rows[0]));
+      for (const row of rows) {
+        row.getAnimations().forEach(animation => animation.cancel());
+        row.style.setProperty('--share', String(value(row) / highest));
+        $('b',row)!.textContent = value(row).toLocaleString('en-US');
+        const gap = value(row) - value(driver);
+        if (row !== driver) $('small',row)!.textContent = (gap > 0 ? '+' : '') + gap.toLocaleString('en-US');
+        standings.append(row);
+      }
+      if (!reduced()) for (const row of rows) {
+        const dy = start.get(row)! - row.getBoundingClientRect().top;
+        if (dy) row.animate([{transform: `translateY(${dy}px)`}, {transform:'none'}], {duration: 580, easing:'cubic-bezier(.2,.8,.2,1)'});
+      }
+    });
+  }
+</script>
+
 <style>
-  .vst__head { display: grid; gap: 1.2rem; justify-items: start; margin-bottom: 3rem; }
-  .vst__head .label { display: flex; gap: .6rem; align-items: center; }
-  .vst__head h2 em { color: var(--color-coral); }
-  .vst__fact { max-width: 40em; padding: 1rem 1.2rem; border-radius: var(--r-4); border: 1px solid var(--rule); background: color-mix(in srgb, var(--tinta) 5%, transparent); color: var(--fg2); }
-  .vst__fact b { color: var(--fg); }
-  .vst__grid { display: grid; gap: 1rem; }
-  .vcard { border-radius: var(--r-5); padding: 1.3rem; display: grid; gap: .9rem; background: color-mix(in srgb, var(--tinta) 6%, transparent); border: 1px solid var(--rule); transition: transform .6s var(--ease-out-expo), background-color .5s; }
-  .vcard:hover { transform: translateY(-6px); background: color-mix(in srgb, var(--tinta) 10%, transparent); }
-  .vcard header { display: flex; justify-content: space-between; align-items: center; }
-  .vcard__no { color: var(--fg2); font-size: .75rem; }
-  .vcard__tag { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .7rem; border-radius: var(--r-pill); border: 1px solid var(--rule); color: var(--fg2); }
-  .vcard__tag.yes { background: var(--color-coral); color: var(--noche-honda); border-color: transparent; font-weight: 700; }
-  .vcard h3 { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); }
-  .vcard__chart { width: 100%; height: 3.6rem; }
-  .vcard__chart .track { fill: color-mix(in srgb, var(--tinta) 10%, transparent); }
-  .vcard__chart .team { fill: color-mix(in srgb, var(--tinta) 50%, transparent); }
-  .vcard__chart .max { fill: var(--color-coral); }
-  .vcard__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 0; }
-  .vcard__nums dd { margin: 0; font-size: 1.6rem; font-weight: 600; }
-  .vcard__nums dt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vcard__sub { text-transform: none; letter-spacing: 0; font-size: .72rem; }
-  @media (min-width: 40em) { .vst__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64em) { .vst__grid { grid-template-columns: repeat(3, 1fr); } }
+  .comparison { display: grid; gap: 2.5rem; align-items: start; }
+  .intro { display: grid; gap: 1.5rem; }
+  .intro .label { display: flex; align-items: center; gap: .6rem; }
+  .fact { padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--fg2); }
+  .intro b { color: var(--fg); }
+  .board { padding: clamp(.75rem, 2vw, 2rem); background: var(--panel); border-radius: var(--r-5); border: 1px solid var(--rule); }
+  .switch { display: grid; grid-template-columns: repeat(3,1fr); gap: .25rem; padding: .25rem; background: var(--noche-honda); border-radius: var(--r-2); }
+  .switch button { font-size: .95rem; font-weight: 650; padding: .65rem 0; border-radius: var(--r-pill); transition: color .25s, background .25s; }
+  .switch button:hover { color: var(--accent); }
+  .switch button[aria-pressed=true] { color: var(--btn-fg); background: var(--accent); }
+  .row { display: grid; align-items: center; grid-template-columns: minmax(7.2rem,1fr) 1.8fr 3.6rem 4.2rem; gap: .6rem; padding: .65rem .6rem; text-align: right; }
+  .row.label { padding-block: 1.4rem .6rem; font-size: .7rem; }
+  .row.label span:first-child { grid-column: span 2; }
+  .row > span:first-child { text-align: left; }
+  li { font-size: .95rem; }
+  li:nth-child(odd) { background: #ffffff04; }
+  li i { background: #888b93; height: .55rem; transform-origin: left; transform: skew(-15deg) scaleX(var(--share)); transition: transform .6s var(--btn-ease); }
+  li small { color: var(--fg2); }
+  li.driver { position: relative; background: color-mix(in srgb,var(--accent) 12%,var(--panel)); color: var(--accent); z-index: 1; font-weight: 750; border-radius: var(--r-pill); }
+  .driver small { color: inherit; }
+  .driver i { background: currentColor; }
+  @media (min-width: 64em) {
+    .comparison { grid-template-columns: .72fr 1.28fr; gap: 6vw; }
+    .intro { position: sticky; top: calc(var(--header-h) + 3rem); }
+  }
+  @media (max-width: 39.99em) {
+    .row { padding-inline: .25rem; grid-template-columns: 7rem 1fr 2.5rem 3rem; gap: .4rem; font-size: .8rem; }
+    .row.label { font-size: .59rem; }
+  }
 </style>

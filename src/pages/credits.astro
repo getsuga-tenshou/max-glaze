@@ -6,10 +6,9 @@ import Pic from '../components/Pic.astro';
 import { photos } from '../lib/photos';
 import { dateFmt, snapshot } from '../lib/data';
 const fonts = [
-  ['Instrument Serif', 'Rodrigo Fuenzalida & Jordan Egstad', 'https://github.com/Instrument/instrument-serif'],
-  ['Inter', 'Rasmus Andersson', 'https://github.com/rsms/inter'],
+  ['Anton', 'Vernon Adams', 'https://fonts.google.com/specimen/Anton'],
+  ['Archivo', 'Omnibus-Type', 'https://fonts.google.com/specimen/Archivo'],
   ['JetBrains Mono', 'JetBrains', 'https://github.com/JetBrains/JetBrainsMono'],
-  ['Caveat', 'Impallari Type', 'https://github.com/googlefonts/caveat'],
 ];
 ---
 <Base title="Credits | max/glaze" description="Photo, data and font credits for max/glaze, an unofficial Max Verstappen stats fan site.">
@@ -18,10 +17,10 @@ const fonts = [
     <div class="wrap">
       <p class="label"><a href="/">max/glaze</a> / credits</p>
       <h1>Credits</h1>
-      <p class="lead">Everything here is either our own code or freely licensed, with attribution below.</p>
+      <p class="lead">The opening helmet artwork was generated with OpenAI. The archive photographs, race results and typefaces are credited below.</p>
 
       <h2>Photographs</h2>
-      <p class="note">All photographs come from Wikimedia Commons under CC0, CC BY or CC BY-SA licences. We resized and recompressed every image (and the hero is a crop), so ShareAlike images are shared here under the same licence.</p>
+      <p class="note">All photographs come from Wikimedia Commons under CC0, CC BY or CC BY-SA licences. We resized and recompressed every image, so ShareAlike images are shared here under the same licence.</p>
       <ul class="plist">
         {photos.map((p) => (
           <li>
@@ -45,6 +44,9 @@ const fonts = [
         {fonts.map(([n, a, u]) => <li><a href={u} rel="noopener noreferrer" target="_blank">{n}</a> <span>by {a}</span></li>)}
       </ul>
 
+      <h2>Icons</h2>
+      <p class="note"><a href="https://tabler.io/icons">Tabler Icons</a> by Paweł Kuna, under the <a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">MIT license</a>.</p>
+
       <h2>Disclaimer</h2>
       <p class="note">max/glaze is an unofficial fan project. It is not affiliated with, endorsed by or connected to Formula 1, Red Bull Racing or Max Verstappen. Names, numbers and liveries visible in photographs belong to their respective owners.</p>
     </div>
@@ -59,10 +61,10 @@ const fonts = [
   .credits a { color: var(--color-coral); }
   .note { color: var(--fg2); max-width: 46em; }
   .plist { display: grid; gap: 1px; margin-top: 1.5rem; background: var(--rule); border-radius: var(--r-4); overflow: hidden; }
-  .plist li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1rem; background: var(--noche); align-items: center; }
+  .plist li { display: grid; grid-template-columns: 6rem minmax(0,1fr); gap: 1rem; padding: 1rem; background: var(--noche); align-items: center; }
   .plist__img { aspect-ratio: 4/3; border-radius: var(--r-2); overflow: hidden; }
   .plist__t { font-weight: 600; word-break: break-word; }
-  .plist__m { font-size: .85rem; color: var(--fg2); }
+  .plist__m { overflow-wrap: anywhere; font-size: .85rem; color: var(--fg2); }
   .plist__a { text-transform: none; letter-spacing: 0; margin-top: .2rem; font-size: .7rem; }
   .flist { display: grid; gap: .5rem; margin-top: 1rem; }
   .flist span { color: var(--fg2); }

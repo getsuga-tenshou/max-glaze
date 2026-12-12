@@ -4,8 +4,9 @@ import { $, $$ } from './util';
 function wireTabs(list: HTMLElement, panelFor: (btn: HTMLElement) => HTMLElement | null, scope: ParentNode, panelSel: string, onShow?: (btn: HTMLElement, panel: HTMLElement | null) => void): void {
   const tabs = $$('[role="tab"]', list);
   const pill = $('.liquid__pill', list);
-  const vertical = () => list.getAttribute('aria-orientation') === 'vertical' && window.matchMedia('(min-width: 64em)').matches;
+  const vertical = () => getComputedStyle(list).flexDirection === 'column';
   const place = () => {
+    list.setAttribute('aria-orientation', vertical() ? 'vertical' : 'horizontal');
     const cur = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
     if (!cur || !pill) return;
     if (vertical()) {
@@ -38,21 +39,24 @@ function wireTabs(list: HTMLElement, panelFor: (btn: HTMLElement) => HTMLElement
   });
   place();
   window.addEventListener('resize', place);
+  new ResizeObserver(place).observe(list);
   if ('fonts' in document) void document.fonts.ready.then(place);
 }
 
 export function initLibrary(): void {
   const doc = document.getElementById('doc');
   if (!doc) return;
-  const crumb = document.getElementById('crumb');
   const reveal = (panel: HTMLElement | null) => {
     if (!panel) return;
     panel.classList.remove('vis');
     requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('vis')));
   };
   const main = $('.doc__tabs', doc)!;
-  wireTabs(main, (b) => document.getElementById(`pane-${b.dataset.tab}`), doc, '.pane', (b, p) => {
-    if (crumb) crumb.textContent = b.textContent ?? '';
+  wireTabs(main, (b) => document.getElementById(`pane-${b.dataset.tab}`), doc, '.pane', (_, p) => {
+    const header = document.getElementById('site-header');
+    const offset = header?.offsetHeight ?? 0;
+    // A sticky tab can be selected from deep inside a long rankings panel.
+    if (doc.getBoundingClientRect().top < offset) window.scrollBy(0, doc.getBoundingClientRect().top - offset);
     reveal(p);
   });
   reveal(document.getElementById('pane-intro'));

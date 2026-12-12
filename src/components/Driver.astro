@@ -1,23 +1,22 @@
 ---
 import Pic from './Pic.astro';
+import flag from '@tabler/icons/outline/flag.svg?raw';
+import trophy from '@tabler/icons/outline/trophy.svg?raw';
+import pie from '@tabler/icons/outline/chart-pie.svg?raw';
+import lap from '@tabler/icons/outline/rotate-clockwise.svg?raw';
 import { snapshot, s, c, nf, dateFmt, ageOn } from '../lib/data';
 const d = snapshot?.driver;
 const age = d && snapshot?.asOf ? ageOn(d.dob, snapshot.asOf.date) : null;
 const s23 = s.seasons.find((x) => x.season === 2023);
 const car = [
-  { t: 'Seasons with the team', v: s.seasons.filter((x) => x.constructorId === 'red_bull').length || '-', sub: 'Red Bull seasons since his 2016 promotion', icon: 'flag' },
-  { t: 'Best car season', v: s23 ? `${s23.wins} / ${s23.starts}` : '-', sub: s23 ? `${s23.season} wins from starts` : '', icon: 'wing' },
-  { t: 'Share of team points', v: s23 ? `${nf(s23.shareOfTeamPoints, 0)}%` : '-', sub: s23 ? `${s23.season}, Max's slice of ${nf(s23.teamPoints, 0)}` : '', icon: 'pie' },
-  { t: 'Laps led', v: nf(c('lapsLed')), sub: `across ${nf(c('racesLed'))} races`, icon: 'loop' },
+  { t: 'Seasons with the team', v: s.seasons.filter((x) => x.constructorId === 'red_bull').length || '-', sub: 'Red Bull seasons since his 2016 promotion', icon: flag },
+  { t: 'Wins in 2023', v: s23 ? `${s23.wins} / ${s23.starts}` : '-', sub: s23 ? 'Grand Prix wins from starts' : '', icon: trophy },
+  { t: 'Share of team points', v: s23 ? `${nf(s23.shareOfTeamPoints, 0)}%` : '-', sub: s23 ? `${s23.season}, Max's slice of ${nf(s23.teamPoints, 0)}` : '', icon: pie },
+  { t: 'Laps led', v: nf(c('lapsLed')), sub: `across ${nf(c('racesLed'))} races`, icon: lap },
 ];
-const icons: Record<string, string> = {
-  flag: 'M5 21V4m0 0h11l-2 4 2 4H5',
-  wing: 'M3 9h18M6 9l2 8m10-8l-2 8M9 17h6',
-  pie: 'M12 3a9 9 0 1 0 9 9h-9V3z',
-  loop: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
-};
+
 ---
-<section class="drv surface-dark section" id="driver" data-sube data-surface="dark" aria-labelledby="drv-title">
+<section class="drv surface-dark section" id="driver" aria-labelledby="drv-title">
   <div class="wrap drv__grid">
     <div class="drv__photo" data-reveal>
       <Pic id="portrait-melbourne" sizes="(min-width: 64em) 45vw, 92vw" widths={[480, 800, 1200, 1800]} />
@@ -25,8 +24,8 @@ const icons: Record<string, string> = {
     </div>
     <div class="drv__text">
       <p class="label"><span class="dot"></span> The driver</p>
-      <h2 id="drv-title">The driver that <em>orchestrates</em> the car.</h2>
-      <p class="lead">{d?.name ?? 'Max Verstappen'}{age ? `, ${age},` : ''} {d?.nationality ?? ''}, racing for {d?.currentTeam ?? 'Red Bull'}.</p>
+      <h2 id="drv-title">Max <em>Verstappen.</em></h2>
+      <p class="lead">{d?.nationality ?? 'Dutch'} driver for {d?.currentTeam ?? 'Red Bull'}{age ? `, age ${age}` : ''}.</p>
       <dl class="facts">
         {d && <div><dt class="label">Born</dt><dd>{dateFmt(d.dob)}</dd></div>}
         {d && <div><dt class="label">Number</dt><dd class="mono">{d.permanentNumber}</dd></div>}
@@ -37,7 +36,7 @@ const icons: Record<string, string> = {
       <div class="car">
         {car.map((x) => (
           <article class="fact">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[x.icon]}></path></svg>
+            <span aria-hidden="true" set:html={x.icon} />
             <p class="fact__v mono">{x.v}</p>
             <p class="fact__t">{x.t}</p>
             <p class="fact__s label">{x.sub}</p>
@@ -61,8 +60,8 @@ const icons: Record<string, string> = {
   .facts dd { margin: .15rem 0 0; font-size: 1.05rem; }
   .car { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; width: 100%; }
   .fact { border: 1px solid var(--rule); border-radius: var(--r-4); padding: 1rem; display: grid; gap: .25rem; background: color-mix(in srgb, var(--tinta) 5%, transparent); }
-  .fact svg { color: var(--color-coral); margin-bottom: .3rem; }
-  .fact__v { font-size: 1.7rem; font-weight: 600; line-height: 1; }
+  .fact :global(svg) { color: var(--color-coral); margin-bottom: .3rem; }
+  .fact__v { font-size: clamp(1.2rem,4vw,1.7rem); font-weight: 600; line-height: 1; }
   .fact__t { font-size: .85rem; }
   .fact__s { text-transform: none; letter-spacing: 0; font-size: .7rem; }
   @media (min-width: 64em) { .drv__grid { grid-template-columns: .9fr 1.1fr; gap: 5rem; } .drv__photo { aspect-ratio: 4/5; } }

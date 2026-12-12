@@ -14,7 +14,7 @@ const tiers = [
   },
   {
     n: '02', title: 'From the back', photo: 'british-corner',
-    lead: 'Lose the grid, keep the result.',
+    lead: 'Climb through the field.',
     stats: [['Wins from outside the top 10', nf(wb.fromOutsideTop10)], ['Lowest grid slot won from', wb.lowestGridWin ? `P${wb.lowestGridWin.grid}` : '-'], ['Wins from P6 or lower', nf(wb.comebackWins.length)]],
     foot: wb.comebackWins.slice(0, 2).map((w) => `P${w.grid} at ${rn(w.race)}`).join(' · '),
   },
@@ -26,16 +26,16 @@ const tiers = [
   },
 ];
 ---
-<section class="ways surface-warm section" id="ways" data-sube data-surface="warm" aria-labelledby="ways-title">
+<section class="ways surface-warm section" id="ways" aria-labelledby="ways-title">
   <div class="wrap">
     <div class="ways__head">
-      <p class="label"><span class="dot"></span> Services, so to speak</p>
-      <h2 id="ways-title">He wins in three ways. <em>Depending on the grid.</em></h2>
+      <p class="label"><span class="dot"></span> Race wins</p>
+      <h2 id="ways-title">How Max <em>wins.</em></h2>
     </div>
     <div class="ways__grid">
       {tiers.map((t, i) => (
         <article class="tier" data-reveal style={`--d:${i * 0.1}s`}>
-          <div class="tier__img"><Pic id={t.photo} sizes="(min-width: 64em) 33vw, 92vw" widths={[480, 800, 1200]} /><span class="tier__n mono">{t.n}</span></div>
+          <div class="tier__img"><Pic id={t.photo} sizes="(min-width: 64em) 33vw, 92vw" widths={[480, 800, 1200]} /></div>
           <div class="tier__body">
             <h3>{t.title}</h3>
             <p class="tier__lead">{t.lead}</p>
@@ -53,14 +53,13 @@ const tiers = [
 <style>
   .ways__head { display: grid; gap: 1.2rem; justify-items: start; margin-bottom: 3rem; max-width: 46rem; }
   .ways__head .label { display: flex; gap: .6rem; align-items: center; }
-  .ways__head em { font-style: italic; opacity: .72; }
+  .ways__head em { color: var(--accent); }
   .ways__grid { display: grid; gap: 1rem; }
-  .tier { background: color-mix(in srgb, #fff 50%, transparent); border-radius: var(--r-5); overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--rule); transition: transform .6s var(--ease-out-expo); }
+  .tier { background: var(--panel); border-radius: var(--r-5); overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--rule); transition: transform .6s var(--ease-out-expo); }
   .tier:hover { transform: translateY(-6px); }
   .tier__img { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--noche); }
   .tier__img :global(img) { transition: transform 1.4s var(--ease-out-expo); }
   .tier:hover .tier__img :global(img) { transform: scale(1.05); }
-  .tier__n { position: absolute; left: 1rem; top: 1rem; font-size: .78rem; background: var(--tinta); color: var(--noche-honda); padding: .25rem .7rem; border-radius: var(--r-pill); }
   .tier__body { padding: 1.4rem; display: grid; gap: .9rem; align-content: start; }
   .tier__lead { color: var(--fg2); }
   .tier dl { display: grid; gap: 0; margin: 0; }

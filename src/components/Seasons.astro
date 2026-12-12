@@ -1,102 +1,81 @@
 ---
 import Pic from './Pic.astro';
-import { s, nf, snapshot } from '../lib/data';
-import { bySeason, photos } from '../lib/photos';
-const champs = s.seasons.filter((x) => x.champion);
-const current = snapshot?.currentSeason?.season;
-const slides = [...champs];
-const fallbackIds = photos.filter((p) => p.slot === 'season').map((p) => p.id);
-const generic = photos.filter((p) => p.slot === 'atmosphere').map((p) => p.id);
-const photoFor = (season: number, i: number) => bySeason(season)?.id ?? generic[i % Math.max(generic.length, 1)] ?? fallbackIds[0];
-const altFor = (season: number) => (bySeason(season) ? undefined : `Max Verstappen's Red Bull on track, ${season} season`);
+import { s, nf } from '../lib/data';
+import { bySeason } from '../lib/photos';
+import arrow from '@tabler/icons/outline/arrow-up-right.svg?raw';
+const slides = s.seasons.filter(x => x.champion);
 ---
-<section class="seasons surface-dark glass section" id="seasons" data-sube data-surface="dark" aria-labelledby="seasons-title">
+<section class="seasons surface-dark section" id="seasons" aria-labelledby="seasons-title">
   <div class="wrap seasons__grid">
     <div class="seasons__intro">
-      <p class="label"><span class="dot"></span> Seasons</p>
-      <h2 id="seasons-title">Scroll inside to see the season.</h2>
-      <p class="lead">Four titles, one car at a time. Each frame is a season, straight from the record book.</p>
-      <p class="hand seasons__hint">psst, keep scrolling</p>
-      <ol class="seasons__index" id="seasons-index" aria-label="Seasons">
-        {slides.map((x, i) => <li><button type="button" data-goto={i} class={i === 0 ? 'on' : ''}>{x.season}</button></li>)}
+      <h2 id="seasons-title">Championship <em>seasons.</em></h2>
+      <ol class="seasons__index js-only" id="seasons-index" aria-label="Championship seasons">
+        {slides.map((x, i) => (
+          <li><button type="button" aria-controls={'title-'+x.season} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span>{x.season}</span><small class="mono">{x.wins} wins</small>
+            <Fragment set:html={arrow} />
+          </button></li>
+        ))}
       </ol>
     </div>
-    <div class="frame" id="season-frame">
-      <div class="frame__bar" aria-hidden="true">
-        <i></i><i></i><i></i>
-        <span class="frame__url mono">max/glaze/seasons/<b id="frame-year">{slides[0]?.season ?? ''}</b></span>
-      </div>
-      <div class="frame__viewport" id="frame-viewport">
-        <div class="frame__track" id="frame-track">
-          {slides.length === 0 && <p class="lead" style="padding:2rem">No season data yet.</p>}
-          {slides.map((x, i) => (
-            <article class="slide" data-season={x.season} aria-label={`${x.season} season`}>
-              <div class="slide__photo"><Pic id={photoFor(x.season, i)} alt={altFor(x.season)} sizes="(min-width: 64em) 52vw, 92vw" widths={[480, 800, 1200, 1600]} /></div>
-              <div class="slide__body">
-                <div class="slide__head">
-                  <span class="slide__year display">{x.season}</span>
-                  <span class="badge">{x.champion ? 'World Champion' : current === x.season ? 'Current season' : `P${x.championshipPosition}`}</span>
-                </div>
-                <p class="label">{x.team} · {x.starts} starts</p>
-                <dl class="slide__stats">
-                  <div><dt class="label">Wins</dt><dd class="mono" data-roll={x.wins}>{x.wins}</dd></div>
-                  <div><dt class="label">Podiums</dt><dd class="mono" data-roll={x.podiums}>{x.podiums}</dd></div>
-                  <div><dt class="label">Poles</dt><dd class="mono" data-roll={x.poles}>{x.poles}</dd></div>
-                  <div><dt class="label">Points</dt><dd class="mono">{nf(x.points, 1)}</dd></div>
-                </dl>
-                <p class="slide__note">
-                  {x.champion && x.titleMargin > 0 ? `Won the title by ${x.titleMargin} points` : `Finished P${x.championshipPosition}`}
-                  {x.clinchedWithRacesLeft != null ? `, clinched with ${x.clinchedWithRacesLeft} ${x.clinchedWithRacesLeft === 1 ? 'race' : 'races'} to spare` : ''}.
-                  {' '}Win rate {nf(x.winPct, 1)}%.
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+    <div class="season-cards">
+      {slides.length === 0 && <p class="lead">No season data yet.</p>}
+      {slides.map((x, i) => (
+        <article class="slide" id={'title-'+x.season} hidden={i !== 0} aria-label={`${x.season} season`}>
+          <div class="slide__photo">
+            <Pic id={bySeason(x.season)?.id ?? 'orange-army-2021'} sizes="(min-width: 64em) 55vw, 92vw" widths={[480, 800, 1200, 1600]} />
+          </div>
+          <div class="slide__body">
+            <div class="slide__head">
+              <h3>{x.season}</h3>
+              <p class="label">{x.team} / {x.starts} starts</p>
+            </div>
+            <dl class="slide__stats">
+              <div><dt>Wins</dt><dd data-roll={x.wins}>{x.wins}</dd></div>
+              <div><dt>Podiums</dt><dd data-roll={x.podiums}>{x.podiums}</dd></div>
+              <div><dt>Poles</dt><dd data-roll={x.poles}>{x.poles}</dd></div>
+              <div><dt>Points</dt><dd>{nf(x.points, 1)}</dd></div>
+            </dl>
+            <p class="slide__note">
+              Won by {x.titleMargin} points{x.clinchedWithRacesLeft ? ` with ${x.clinchedWithRacesLeft} ${x.clinchedWithRacesLeft === 1 ? 'race' : 'races'} to spare` : ''}.
+              Win rate {nf(x.winPct, 1)}%.
+            </p>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .seasons { padding-bottom: calc(var(--py-section) * 0.8); }
-  .seasons.pinned { min-height: var(--pin-h, auto); padding-block: 0; }
-  .seasons.pinned .seasons__grid { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; align-content: center; padding-block: 5rem 3rem; }
-  .seasons__grid { display: grid; gap: 2.5rem; align-items: center; }
-  .seasons__intro { display: grid; gap: 1.4rem; justify-items: start; }
-  .seasons__intro .label { display: flex; gap: .6rem; align-items: center; }
-  .seasons__hint { transform: rotate(-3deg); }
-  .seasons__index { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .seasons__index button { height: 2.25rem; padding: 0 .9rem; border-radius: var(--r-pill); border: 1px solid var(--rule); font-family: var(--font-mono); font-size: .8rem; transition: background-color .4s var(--btn-ease), color .4s; }
-  .seasons__index button.on, .seasons__index button:hover { background: var(--fg); color: var(--bg); }
-  .frame { border-radius: var(--r-5); background: #fbfbfd; color: #10162f; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
-  .frame__bar { display: flex; align-items: center; gap: 6px; padding: .75rem 1rem; background: #ececf1; border-bottom: 1px solid #d8d8e0; }
-  .frame__bar i { width: 10px; height: 10px; border-radius: 50%; background: #c6c6d0; }
-  .frame__bar i:first-child { background: #ff6b6b; } .frame__bar i:nth-child(2) { background: #ffd166; } .frame__bar i:nth-child(3) { background: #7bd35f; }
-  .frame__url { margin-left: .8rem; font-size: .72rem; color: #5a5f78; background: #fff; border-radius: var(--r-pill); padding: .25rem .9rem; flex: 1; max-width: 22rem; }
-  .frame__url b { color: #d4313b; font-weight: 600; }
-  .frame__viewport { height: min(34rem, 70vh); overflow-y: auto; overscroll-behavior: contain; }
-  .seasons.pinned .frame__viewport { overflow: hidden; }
-  .frame__track { will-change: transform; }
-  .slide { min-height: min(34rem, 70vh); height: min(34rem, 70vh); display: grid; grid-template-rows: 46% 1fr; }
-  .slide__photo { overflow: hidden; background: #10162f; }
-  .slide__body { padding: 1.1rem 1.4rem 1.2rem; display: grid; gap: .5rem; align-content: start; }
-  .slide__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .slide__year { font-size: clamp(2.6rem, 1.6rem + 3vw, 4.2rem); line-height: .9; }
-  .badge { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border-radius: var(--r-pill); background: #10162f; color: #fff; white-space: nowrap; }
-  .slide .label { color: #5a5f78; }
-  .slide__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: .2rem 0; }
-  .slide__stats dd { font-size: clamp(1.4rem, 1rem + 1vw, 2rem); font-family: var(--font-display); margin: 0; line-height: 1.05; }
-  .slide__note { font-size: .85rem; color: #4a4f68; line-height: 1.4; }
-  @media (max-width: 63.99em) {
-    .seasons.pinned .seasons__grid { padding-block: 4.5rem 1rem; gap: 1rem; }
-    .seasons.pinned .seasons__intro { gap: .7rem; }
-    .seasons.pinned .seasons__intro .lead, .seasons.pinned .seasons__hint { display: none; }
-    .seasons.pinned h2 { font-size: 1.9rem; }
-    .frame__viewport, .slide { height: min(29rem, 58vh); min-height: 0; }
-  }
+  .seasons { background: radial-gradient(ellipse at 90% 60%, #222225, var(--noche-honda) 65%); }
+  .seasons__grid { display: grid; gap: 1.5rem; align-items: center; }
+  .seasons__index { display: flex; gap: .5rem; margin-top: 1.6rem; flex-wrap: wrap; }
+  .seasons__index button { display: flex; align-items: center; gap: 1.5rem; height: 2.7rem; padding-inline: clamp(.6rem,3vw,1rem); border-radius: var(--r-pill); border: 1px solid var(--rule); font-weight: 650; transition: background-color .35s, color .35s; }
+  .seasons__index button[aria-pressed="true"], .seasons__index button:hover { background: var(--accent); color: var(--btn-fg); }
+  .seasons__index :global(svg), .seasons__index small { display: none; }
+  .slide { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-5); overflow: hidden; }
+  :global(html:not(.js)) .slide { display: block; margin-bottom: 1rem; }
+  .slide__photo { height: clamp(12rem, 42vw, 25rem); overflow: hidden; }
+  .slide__photo :global(picture) { animation: settle .9s var(--ease-out-expo); }
+  @keyframes settle { from { transform: scale(1.08); opacity: .4; } }
+  .slide__body { display: grid; gap: 1.25rem; padding: clamp(1rem,2vw,2rem); }
+  .slide__head { display: flex; justify-content: space-between; align-items: center; }
+  .slide__head h3 { color: var(--accent); font-size: clamp(2.5rem,4vw,4rem); line-height: 1; transform: skew(-9deg); }
+  .slide__head .label { font-size: clamp(.6rem,1vw,.8rem); }
+  .slide__stats { display: grid; grid-template-columns: repeat(4,1fr); gap: .5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .slide__stats dt { color: var(--fg2); font-size: clamp(.78rem,1.1vw,1rem); }
+  .slide__stats dd { font-size: clamp(1.35rem,3vw,2.6rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -.04em; }
+  .slide__note { color: var(--fg2); font-size: .93rem; }
   @media (min-width: 64em) {
-    .seasons__grid { grid-template-columns: 0.8fr 1.4fr; gap: 4rem; }
-    .frame__viewport, .slide { height: min(36rem, 72vh); min-height: 0; }
+    .seasons.pinned { min-height: var(--pin-h); padding-block: 0; }
+    .seasons.pinned .seasons__grid { position: sticky; top: 0; height: 100svh; padding-block: var(--header-h) 1rem; }
+    .seasons__grid { grid-template-columns: .7fr 1.3fr; gap: 6vw; }
+    .seasons__intro h2 { font-size: clamp(3rem,4.8vw,5.1rem); }
+    .seasons__index { display: grid; gap: .35rem; }
+    .seasons__index button { width: 100%; height: clamp(3.6rem,8vh,5rem); font-size: 1.65rem; padding: 0 1.25rem; }
+    .seasons__index :global(svg), .seasons__index small { display: block; }
+    .seasons__index small { font-size: .8rem; margin-left: auto; text-transform: uppercase; }
+    .slide__photo { height: clamp(12rem,37svh,28rem); }
   }
 </style>

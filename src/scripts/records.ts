@@ -63,7 +63,7 @@ export function initRecords(): void {
     const upd = () => {
       const ms = target - Date.now();
       if (Number.isNaN(ms)) { cd.textContent = ''; return; }
-      if (ms <= 0) { cd.textContent = 'Lights out!'; return; }
+      if (ms <= 0) { next.closest<HTMLElement>('.rec__next')!.hidden = true; return; }
       const dd = Math.floor(ms / 864e5), hh = Math.floor((ms % 864e5) / 36e5), mm = Math.floor((ms % 36e5) / 6e4);
       cd.textContent = `${dd}d ${String(hh).padStart(2, '0')}h ${String(mm).padStart(2, '0')}m`;
     };

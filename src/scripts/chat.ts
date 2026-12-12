@@ -96,11 +96,11 @@ export function initChat(): void {
   // Show the floating button after the hero, hide while the inline chat is on screen
   const update = () => {
     if (!fab) return;
-    const past = window.scrollY > window.innerHeight * 1.2;
+    const past = (document.getElementById('top')?.getBoundingClientRect().bottom ?? 1) <= 0;
     let overlap = false;
     if (faqSection) { const r = faqSection.getBoundingClientRect(); overlap = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.3; }
     fab.hidden = !past || overlap;
-    if (fab.hidden && panel && !panel.hidden && overlap) toggle(false);
+    if (fab.hidden && panel && !panel.hidden) toggle(false);
   };
   window.addEventListener('scroll', update, { passive: true });
   update();

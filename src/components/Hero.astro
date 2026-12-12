@@ -1,79 +1,184 @@
 ---
+import { Image } from 'astro:assets';
+import helmet from '../assets/helmet.png';
 import Pic from './Pic.astro';
 import Pill from './Pill.astro';
 import { c, nf, snapshot } from '../lib/data';
-const wins = c('wins');
-const lead = 'Every win, pole and record, ranked against all of Formula 1 history and refreshed after every race.';
+import trophy from '@tabler/icons/outline/trophy.svg?raw';
+import flag from '@tabler/icons/outline/flag-3.svg?raw';
+import podium from '@tabler/icons/outline/podium.svg?raw';
+import stopwatch from '@tabler/icons/outline/stopwatch.svg?raw';
+import gauge from '@tabler/icons/outline/gauge.svg?raw';
+import wheel from '@tabler/icons/outline/steering-wheel.svg?raw';
+import arrow from '@tabler/icons/outline/arrow-down-right.svg?raw';
+import left from '@tabler/icons/outline/arrow-left.svg?raw';
+import right from '@tabler/icons/outline/arrow-right.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+
+const stats = [
+  ['titles', 'World titles', trophy], ['wins', 'Race wins', flag],
+  ['podiums', 'Podiums', podium], ['poles', 'Pole positions', stopwatch],
+  ['fastestLaps', 'Fastest laps', gauge],
+];
+const gallery = ['rb19-hero', 'orange-army-2021'];
+const race = snapshot?.asOf;
 ---
-<section class="hero" id="top" aria-labelledby="hero-title" data-surface="hero">
-  <div class="hero__media" aria-hidden="false">
-    <div class="hero__img"><Pic id="rb19-hero" eager sizes="100vw" widths={[640, 1024, 1600, 2400]} /></div>
-    <div class="hero__shade"></div>
-  </div>
-  <canvas class="hero__canvas" id="donut-canvas" aria-hidden="true"></canvas>
-  <div class="hero__content">
-    <p class="label hero__kicker"><span class="dot"></span> Unofficial fan site · Formula 1</p>
-    <h1 id="hero-title">The greatest.<br /><em>Statistically.</em></h1>
-    <p class="lead">{lead}</p>
-    <div class="hero__cta">
-      <Pill href="#library" label="Explore the stats" variant="light" />
-      <Pill href="#records" label="Latest records" variant="ghost" />
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="gallery" id="gallery">
+      <div class="shot shot--helmet" aria-hidden="false">
+        <Image src={helmet} width={helmet.width} widths={[800,1200,helmet.width]} sizes="(max-width: 767px) 160vw, 100vw" format="webp" quality={88} priority alt="Illustration of a Red Bull racing helmet in orange smoke" />
+      </div>
+      {gallery.map(id => <div class="shot shot--track" aria-hidden="true"><Pic id={id} widths={[640,1024,1600]} sizes="(max-width: 767px) 100vw, 65vw" /></div>)}
+    </div>
+    <div class="hero__content">
+      <p class="hero__kicker"><i aria-hidden="true"></i> Netherlands <span>/</span> {snapshot?.driver?.currentTeam === 'Red Bull' ? 'Red Bull Racing' : snapshot?.driver?.currentTeam ?? 'Red Bull Racing'}</p>
+      <h1 id="hero-title"><span>Max</span> <span>Verstappen</span></h1>
+      <p class="summary">Every win, pole and podium in Max’s Formula&nbsp;1 career, ranked against the all-time greats.</p>
+      <div class="hero__cta">
+        <Pill href="#library" label="Explore stats"><Fragment set:html={arrow} /></Pill>
+        <button class="pill pill--ghost js-only" type="button" id="donut-open" aria-haspopup="dialog"><Fragment set:html={wheel} />Do a donut</button>
+      </div>
+    </div>
+    <div class="gallery-controls js-only" role="group" aria-label="Photo gallery">
+      <span class="position mono" aria-live="polite"><b id="current-photo">01</b><i></i>0{gallery.length+1}</span>
+      <button aria-label="Previous image" type="button" data-step="-1"><Fragment set:html={left} /></button>
+      <button aria-label="Next image" type="button" data-step="1"><Fragment set:html={right} /></button>
     </div>
   </div>
-  <div class="donut" id="donut" data-wins={wins}>
-    <div class="donut__zone" id="donut-zone" role="img" aria-label="Interactive area: click and draw a circle without letting go to trigger a tyre smoke burst">
-      <p class="donut__prompt"><span class="hand">Do a donut</span><span class="label">Click and draw a circle without letting go</span></p>
-    </div>
-    <button class="donut__skip pill pill--sm pill--ghost" id="donut-skip" type="button"><span class="roll"><span>Skip</span><span aria-hidden="true">Skip</span></span></button>
-  </div>
-  <div class="hero__chip" id="hero-chip">
-    <span class="dot"></span>
-    <span class="label">Wins</span>
-    <b class="mono" id="chip-wins">{nf(wins)}</b>
-    <span class="chip__asof label">{snapshot?.asOf ? `as of ${snapshot.asOf.name.replace(' Grand Prix', ' GP')} ${snapshot.asOf.season}` : ''}</span>
-  </div>
-  <a class="hero__scroll label" href="#seasons"><span>Scroll</span><i></i></a>
+  <dl class="stats" aria-label={race ? `Career totals through the ${race.name} ${race.season}` : 'Career totals'}>
+    {stats.map(([key, label, icon], i) => (
+      <div style={`--i:${i}`}>
+        <dt><span aria-hidden="true" set:html={icon} /><small>{label}</small></dt>
+        <dd id={key === 'wins' ? 'chip-wins' : undefined}>{nf(c(key))}</dd>
+      </div>
+    ))}
+  </dl>
 </section>
+<dialog class="donut" id="donut" data-wins={c('wins')} aria-labelledby="donut-title" data-lenis-prevent>
+  <canvas id="donut-canvas" aria-hidden="true"></canvas>
+  <button type="button" aria-label="Close donut" id="donut-close"><Fragment set:html={close} /></button>
+  <h2 id="donut-title">Do a donut</h2>
+  <p>Draw a circle in one go to kick up tyre smoke.</p>
+  <div class="donut__zone" id="donut-zone" aria-live="polite"><Fragment set:html={wheel} /></div>
+  <button class="pill pill--sm" id="donut-skip" type="button">Show me the smoke</button>
+</dialog>
 
 <style>
-  .hero { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; min-height: 36rem; overflow: hidden; color: var(--hero-ink); display: grid; align-items: end; padding: 0 var(--px-section) calc(var(--spacing) * 26); background: var(--noche-honda); isolation: isolate; }
-  .hero__media, .hero__img { position: absolute; inset: 0; }
-  .hero__img { transform: scale(1.06); transform-origin: 60% 50%; will-change: transform; }
-  .hero__shade { position: absolute; inset: 0; background:
-    linear-gradient(180deg, rgba(10,15,34,0.62) 0%, rgba(10,15,34,0.12) 28%, rgba(10,15,34,0.28) 55%, rgba(10,15,34,0.92) 100%),
-    linear-gradient(90deg, rgba(10,15,34,0.7) 0%, rgba(10,15,34,0.1) 60%); }
-  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-  .hero__content { position: relative; z-index: 2; max-width: var(--contenido); width: 100%; margin-inline: auto; display: grid; gap: 1.4rem; justify-items: start; }
-  .hero__kicker { display: flex; gap: 0.6rem; align-items: center; color: rgba(245,245,247,0.78); }
-  .hero h1 { font-size: clamp(3.1rem, 1.2rem + 7.6vw, 8.4rem); line-height: 0.92; letter-spacing: -0.035em; max-width: 12ch; }
-  .hero h1 em { color: var(--color-coral); font-weight: 400; font-style: italic; }
-  .hero .lead { color: rgba(245,245,247,0.82); max-width: 30em; font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem); }
-  .hero__cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.4rem; }
-  .donut { position: absolute; z-index: 4; right: var(--px-section); bottom: calc(var(--spacing) * 26); display: none; flex-direction: column; align-items: flex-end; gap: 0.8rem; }
-  .donut__zone { width: min(26rem, 38vw); aspect-ratio: 1.2; border: 1px dashed rgba(245,245,247,0.38); border-radius: var(--r-6); display: grid; place-items: center; cursor: crosshair; touch-action: none; user-select: none; background: rgba(10,15,34,0.18); backdrop-filter: blur(3px); transition: border-color .4s var(--btn-ease), background-color .4s; }
-  .donut__zone:hover { border-color: var(--color-coral); background: rgba(10,15,34,0.3); }
-  .donut__skip { align-self: flex-end; }
-  .donut__prompt { display: grid; gap: 0.35rem; text-align: center; padding: 1rem; pointer-events: none; }
-  .donut__prompt .hand { color: #fff; font-size: 2.2rem; }
-  .donut__prompt .label { color: rgba(245,245,247,0.7); }
-  .donut.done .donut__zone { border-style: solid; border-color: transparent; background: transparent; }
-  .donut.done .donut__prompt { opacity: 0; }
-  :global(.js) .donut { display: flex; }
-  .hero__chip { position: absolute; z-index: 4; left: var(--px-section); bottom: calc(var(--spacing) * 8); display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem; border-radius: var(--r-pill); background: rgba(245,245,247,0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(245,245,247,0.24); }
-  .hero__chip b { font-size: 1.05rem; }
-  .hero__chip .label { color: rgba(245,245,247,0.78); }
-  .chip__asof { display: none; }
-  .hero__scroll { position: absolute; z-index: 4; right: var(--px-section); bottom: calc(var(--spacing) * 8); display: inline-flex; gap: 0.7rem; align-items: center; text-decoration: none; color: rgba(245,245,247,0.82); }
-  .hero__scroll i { width: 1px; height: 2.2rem; background: currentColor; transform-origin: top; animation: drip 2.2s var(--ease-suave) infinite; }
-  @keyframes drip { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
-  @media (max-width: 47.99em) {
-    .donut { position: relative; right: auto; bottom: auto; grid-row: 1; align-self: center; align-items: stretch; margin-top: 4.5rem; }
-    .donut__zone { width: 100%; aspect-ratio: 1.6; }
-    .hero { grid-template-rows: auto 1fr auto; align-items: stretch; padding-bottom: 5.5rem; }
-    .hero__content { grid-row: 3; }
-    .hero__chip { bottom: 1.25rem; }
-    .hero__scroll { display: none; }
+  .hero {
+    display: grid; grid-template-rows: 1fr auto; padding-top: var(--header-h);
+    min-height: min(100svh, 70vw); background: #080809; isolation: isolate;
   }
-  @media (min-width: 48em) { .chip__asof { display: inline; } }
-  @media (min-width: 64em) { .donut__zone { width: 24rem; } }
+  .stage {
+    position: relative; display: grid; align-items: center; padding: clamp(3rem,6svh,6rem) var(--header-px);
+    overflow: hidden;
+  }
+  .gallery, .shot, .gallery::after { position: absolute; inset: 0; }
+  .gallery { z-index: -1; }
+  .shot { transition: opacity .65s var(--ease-suave); }
+  .shot[aria-hidden=true] { opacity: 0; }
+  .shot--helmet { left: 12%; right: -1%; }
+  .shot--helmet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+  .shot--track { left: 35%; mask-image: linear-gradient(90deg, transparent, black 42%); }
+  .gallery::after {
+    content: ''; background: linear-gradient(90deg, #080809 0%, #080809b3 27%, transparent 61%),
+      linear-gradient(0deg, #080809 0%, #08080975 12%, transparent 36%, transparent 84%, #08080942);
+  }
+  .hero__content { min-width: 0; }
+  .hero__kicker, .stats dt {
+    display: flex; align-items: center; gap: .85rem; text-transform: uppercase;
+    font: 600 clamp(.7rem,.86vw,.94rem) var(--font-mono); letter-spacing: .13em;
+  }
+  .hero__kicker i { width: 1.55rem; height: 1rem; background: linear-gradient(#e33b3e 33%, white 33% 66%, #2254b4 66%); transform: skew(-10deg); }
+  .hero__kicker span { color: var(--accent); font-size: 1.2em; }
+  h1 { font-size: clamp(4.6rem, min(9.85vw,17svh), 12rem); line-height: 1; letter-spacing: -.012em; margin: .19em 0 .16em; }
+  h1 span { display: block; width: max-content; transform: skewX(-9deg); margin-left: .045em; }
+  h1 span + span { color: var(--accent); }
+  .summary { color: #cacacf; font-size: clamp(1rem,1.31vw,1.42rem); line-height: 1.5; max-width: min(24em,40vw); text-wrap: balance; }
+  .hero__cta { display: flex; gap: .9rem; margin-top: clamp(1.6rem,3.8svh,2.6rem); }
+  .hero__cta :global(.pill) { gap: .8rem; font-size: .97rem; font-weight: 650; padding-inline: 1.5rem; height: 3.35rem; }
+  .hero__cta :global(svg) { width: 1.35rem; height: 1.35rem; stroke-width: 2; transition: transform .5s var(--btn-ease); }
+  .hero__cta :global(a:hover) { background: white; }
+  .hero__cta :global(a:hover svg) { transform: translate(3px,3px); }
+  .hero__cta button { background: #14141685; }
+  .hero__cta button:hover { border-color: var(--accent); }
+  .hero__cta button:hover :global(svg) { transform: rotate(135deg); }
+  .gallery-controls { position: absolute; bottom: 7%; right: var(--header-px); display: flex; gap: .65rem; align-items: center; }
+  .position { display: flex; align-items: center; gap: .8rem; color: #b9b9bf; font-size: .8rem; margin-right: .8rem; }
+  .position b { color: white; }
+  .position i { width: 5rem; height: 2px; background: #ffffff52; }
+  .position i::before { content: ''; display: block; height: 100%; width: 33.333%; background: var(--accent); transform: translateX(var(--progress,0%)); transition: transform .5s var(--btn-ease); }
+  .gallery-controls button, #donut-close {
+    border-radius: 50%; width: 2.85rem; height: 2.85rem; display: grid; place-items: center;
+    background: #14141666; border: 1px solid #ffffff52; backdrop-filter: blur(12px); transition: background .3s, color .3s;
+  }
+  .gallery-controls button:hover, #donut-close:hover { background: white; color: #09090a; }
+  .gallery-controls :global(svg) { width: 21px; }
+  .stats { padding-inline: var(--header-px); border-top: 1px solid #ffffff30; display: grid; grid-template-columns: repeat(5,1fr); background: linear-gradient(180deg,#131315,#0d0d0f); padding-block: clamp(1.8rem,4.4svh,3.7rem); }
+  .stats div { position: relative; display: grid; width: 100%; justify-content: center; row-gap: .5rem; column-gap: clamp(.85rem,1.5vw,1.8rem); grid-template-columns: auto auto; }
+  .stats div + div { border-left: 1px solid #ffffff29; }
+  .stats dt { display: contents; font-weight: 500; color: #bdbdc2; letter-spacing: .09em; font-size: clamp(.64rem,.83vw,.88rem); }
+  .stats dt small { grid-area: 2/2; font: inherit; }
+  .stats dt span { grid-row: 1 / 3; color: var(--accent); align-self: center; }
+  .stats :global(svg) { width: clamp(1.9rem,2.65vw,3rem); height: auto; stroke-width: 1.5; }
+  .stats dd { grid-row: 1; grid-column: 2; font-family: var(--font-display); font-size: clamp(2.6rem,3.5vw,4rem); line-height: 1.05; }
+  .donut { width: min(29rem,94vw); border-radius: var(--r-5); border: 1px solid var(--rule); background: var(--panel); color: white; text-align: center; padding: 2.5rem 1rem; }
+  .donut::backdrop { background: #050506c9; backdrop-filter: blur(10px); }
+  .donut[open] { animation: enter .35s var(--btn-ease); }
+  .donut h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+  .donut p { font-size: .96rem; color: var(--fg2); }
+  #donut-close { position: absolute; right: .7rem; top: .7rem; width: 2rem; height: 2rem; }
+  #donut-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .donut__zone { position: relative; width: min(17rem,70vw,46svh); aspect-ratio: 1; margin: 1.8rem auto; border-radius: 50%; border: 2px dashed #ffffff47; display: grid; place-items: center; touch-action: none; user-select: none; cursor: crosshair; }
+  .donut__zone :global(svg) { width: 25%; height: auto; color: var(--accent); }
+  .done .donut__zone :global(svg) { display: none; }
+  .done .donut__zone { border-color: var(--accent); background: #09090a99; }
+  .donut__zone :global(.display) { font-size: 2.5rem; }
+  @keyframes enter { from { opacity: 0; translate: 0 1.5rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__kicker, h1 span, .summary, .hero__cta, .stats div { animation: enter .8s var(--ease-out-expo) backwards; }
+    h1 span { animation-delay: .06s; }
+    h1 span + span { animation-delay: .12s; }
+    .summary, .hero__cta { animation-delay: .2s; }
+    .stats div { animation-delay: calc(.25s + var(--i) * .055s); }
+  }
+  @media (min-width: 48em) {
+    .shot--helmet { mask-image: linear-gradient(90deg,transparent,#000 20%); }
+    .shot--helmet img { object-position: 44% 36%; }
+  }
+  @media (min-width: 48em) and (min-aspect-ratio: 2/1) {
+    .shot--helmet img { object-position: 46% 42%; }
+  }
+  @media (min-width: 48em) and (max-aspect-ratio: 4/3) {
+    .hero { min-height: min(100svh, 84vw); }
+    .shot--helmet img { object-position: 36% 50%; }
+    .gallery::after { background: linear-gradient(90deg,#080809 0%,#080809c9 32%,transparent 75%), linear-gradient(0deg,#080809,transparent 40%); }
+    .hero__cta :global(.pill) { padding-inline: 1rem; font-size: .88rem; }
+    .stats div { column-gap: .6rem; }
+  }
+  @media (max-width: 47.99em) {
+    .hero { min-height: min(100svh,62rem); }
+    .stage { align-items: end; padding-block: clamp(13rem,33svh,24rem) 2rem; }
+    .shot { inset: 0 0 auto; height: calc(100% - 13rem); }
+    .shot--helmet img { object-position: 81% 40%; }
+    .shot--track { mask-image: none; }
+    .gallery::after { background: linear-gradient(0deg,#080809 13.1rem, transparent 65%), linear-gradient(90deg,#08080995,transparent 75%); }
+    .gallery-controls { bottom: auto; top: 1.25rem; left: var(--header-px); right: auto; gap: .5rem; }
+    .gallery-controls button { width: 2.5rem; height: 2.5rem; }
+    .position { display: none; }
+    h1 { font-size: min(18.5vw, 6rem); }
+    .hero__kicker { font-size: clamp(.61rem, 2.7vw, .74rem); gap: .6rem; }
+    .hero__kicker i { width: 1.25rem; height: .8rem; }
+    .summary { max-width: 25em; text-wrap: pretty; font-size: .96rem; }
+    .hero__cta { margin-top: 1.2rem; gap: .65rem; }
+    .hero__cta :global(.pill) { font-size: clamp(.75rem,3.6vw,.95rem); gap: .45rem; padding-inline: clamp(.7rem,4vw,1.3rem); height: 3rem; }
+    .stats { padding: 1.45rem .4rem; }
+    .stats div { grid-template-columns: 1fr; text-align: center; row-gap: .4rem; }
+    .stats dt small { max-width: 6em; margin: 0 auto; text-wrap: balance; }
+    .stats dt { font-size: clamp(.54rem,2.28vw,.72rem); letter-spacing: .035em; text-wrap: balance; }
+    .stats dt span { grid-row: 1; margin: 0 auto; }
+    .stats :global(svg) { width: 1.4rem; }
+    .stats dt small { grid-area: 3/1; }
+    .stats dd { grid-area: 2/1; font-size: 1.9rem; }
+  }
 </style>

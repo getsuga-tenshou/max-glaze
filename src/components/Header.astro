@@ -1,80 +1,83 @@
 ---
 const links = [
-  { href: '/#records', label: 'Records' },
-  { href: '/#seasons', label: 'Seasons' },
-  { href: '/#vs-teams', label: 'Vs Teams' },
-  { href: '/#library', label: 'Library' },
-  { href: '/#faq', label: 'FAQ' },
+  ['top', 'Overview'], ['seasons', 'Seasons'], ['library', 'Library'],
+  ['records', 'Records'], ['vs-teams', 'Vs Teams'], ['faq', 'FAQ'],
 ];
 ---
-<div class="navblur" aria-hidden="true"></div>
-<div class="bottomblur" aria-hidden="true"></div>
 <header class="site-header" id="site-header">
-  <a class="wordmark" href="/" aria-label="max/glaze, home">max<span>/</span>glaze</a>
+  <a class="wordmark" href="/#top" aria-label="max/glaze home">max<i>/</i>glaze</a>
   <nav class="nav" aria-label="Primary">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {links.map(([id, label]) => <a href={'/#' + id}>{label}</a>)}
   </nav>
-  <div class="tools">
-    <button class="tool engine" id="engine-toggle" type="button" aria-pressed="false" aria-label="Engine sound">
-      <span class="dot" aria-hidden="true"></span>
-      <span class="engine__txt">Engine <b id="engine-state">Off</b></span>
+  <div class="tools js-only">
+    <button class="engine" id="engine-toggle" type="button" aria-pressed="false" aria-label="Engine sound" title="Toggle engine sound">
+      <span class="wave" aria-hidden="true">{[8,15,22,12,17,8].map((h,i) => <i style={`height:${h}px;animation-delay:-${i*0.22}s`}></i>)}</span>
+      <span>Sound <b id="engine-state">Off</b></span>
     </button>
-    <button class="tool tyre" id="compound-toggle" type="button" aria-label="Tyre compound theme: soft. Click to change.">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="12" cy="12" r="6.2" fill="none" stroke="var(--color-coral)" stroke-width="2.6"></circle><circle cx="12" cy="12" r="1.8" fill="currentColor"></circle></svg>
-      <span class="tyre__txt" id="compound-name">Soft</span>
+    <button class="tyre" id="compound-toggle" type="button" aria-label="Change tyre compound theme" title="Change tyre compound theme">
+      <span id="compound-name">Soft</span>
     </button>
-    <button class="tool menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Menu</span><i></i><i></i></button>
+    <button class="menu" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i></i><i></i></button>
   </div>
 </header>
-<div class="mobile-menu" id="mobile-menu" hidden>
+<div class="mobile-menu" id="mobile-menu" hidden data-lenis-prevent>
   <nav aria-label="Mobile">
-    {links.map((l) => <a href={l.href} class="display">{l.label}</a>)}
+    {links.map(([id, label]) => <a href={'/#' + id} class="display">{label}</a>)}
     <a href="/credits" class="display">Credits</a>
   </nav>
 </div>
 
 <style>
   .site-header {
-    position: fixed; inset: 0 0 auto 0; z-index: var(--header-z); pointer-events: none;
-    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-    padding: var(--header-py) var(--header-px);
-    color: var(--header-ink, var(--hero-ink));
-    transition: color 0.5s var(--ease-suave), transform 0.6s var(--ease-suave);
+    position: fixed; inset: 0 0 auto; z-index: var(--header-z); height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-inline: var(--header-px); border-bottom: 1px solid var(--rule);
+    background: rgb(9 9 10 / .82); backdrop-filter: blur(18px);
   }
-  .site-header > * { pointer-events: auto; }
-  :global(html[data-ink='dark']) .site-header { --header-ink: var(--color-cacao); }
-  :global(html.nav-hidden) .site-header { transform: translateY(-120%); }
-  .wordmark { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.01em; text-decoration: none; }
-  .wordmark span { color: var(--color-coral); }
-  .nav { display: none; gap: 2rem; font-size: 0.95rem; font-weight: 500; }
-  .nav a { text-decoration: none; opacity: 0.86; position: relative; }
-  .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--btn-ease); }
-  .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
-  .tools { display: flex; align-items: center; gap: 0.5rem; }
-  .tool {
-    display: inline-flex; align-items: center; gap: 0.55rem; height: 2.5rem; padding: 0 0.9rem; border-radius: var(--r-pill);
-    font-size: 0.82rem; font-weight: 600; border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-    background: color-mix(in srgb, var(--noche-honda) 35%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    transition: background-color 0.4s var(--btn-ease), border-color 0.4s var(--btn-ease);
+  .wordmark {
+    display: flex; align-items: center; transform: skewX(-12deg);
+    font-size: clamp(1.15rem, 1.65vw, 1.75rem); font-weight: 900; font-stretch: 114%;
+    letter-spacing: -.066em; text-decoration: none; text-transform: uppercase;
   }
-  :global(html[data-ink='dark']) .tool { background: color-mix(in srgb, #fff 55%, transparent); }
-  .tool:hover { border-color: currentColor; }
-  .engine .dot { background: currentColor; opacity: 0.5; }
-  .engine .dot::after { animation: none; display: none; }
-  .engine[aria-pressed='true'] .dot { background: var(--color-coral); opacity: 1; }
-  .engine[aria-pressed='true'] .dot::after { display: block; animation: pulse 1.4s var(--ease-out-expo) infinite; }
-  .engine__txt b { font-weight: 700; font-family: var(--font-mono); font-size: 0.72rem; }
-  .tyre { padding: 0 0.8rem; }
-  .tyre__txt { display: none; }
-  .menu { width: 2.5rem; padding: 0; justify-content: center; flex-direction: column; gap: 5px; }
-  .menu i { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform 0.4s var(--btn-ease); }
-  .menu[aria-expanded='true'] i:first-of-type { transform: translateY(3.25px) rotate(45deg); }
-  .menu[aria-expanded='true'] i:last-of-type { transform: translateY(-3.25px) rotate(-45deg); }
-  .engine__txt { display: none; }
-  .mobile-menu { position: fixed; inset: 0; z-index: calc(var(--header-z) - 2); background: var(--noche-honda); color: #f5f5f7; display: grid; align-content: center; padding: 6rem 2rem 2rem; }
-  .mobile-menu[hidden] { display: none; }
-  .mobile-menu nav { display: grid; gap: 0.6rem; }
-  .mobile-menu a { font-size: 2.75rem; text-decoration: none; }
-  @media (min-width: 48em) { .engine__txt, .tyre__txt { display: inline; } }
-  @media (min-width: 64em) { .nav { display: flex; } .menu { display: none; } }
+  .wordmark i { width: .23em; height: .86em; margin-inline: .17em; background: var(--accent); transform: skewX(-14deg); font-size: 1em; overflow: hidden; color: transparent; }
+  .nav { display: none; gap: clamp(1.2rem,2.5vw,3rem); height: 100%; font-size: .935rem; font-weight: 550; }
+  .nav a { text-decoration: none; color: #c2c2c5; position: relative; display: grid; align-items: center; transition: color .25s; }
+  .nav a::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform .4s var(--btn-ease); }
+  .nav a:is(:hover,:focus-visible,[aria-current]) { color: white; }
+  .nav a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); }
+  .tools, .tools button, .wave { display: flex; align-items: center; }
+  .tools { gap: 1.5rem; }
+  .tools button { gap: .7rem; min-height: 2.75rem; font-size: .85rem; font-weight: 550; }
+  .tools button:hover { color: var(--accent); }
+  .wave { gap: 2px; height: 24px; color: var(--accent); }
+  .wave i { width: 2px; border-radius: 2px; background: currentColor; }
+  [aria-pressed="true"] .wave i { animation: eq .54s ease-in-out infinite alternate; }
+  @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1.35); } }
+  .engine b { font-weight: inherit; }
+  .tyre::before {
+    content: ''; width: 1.45rem; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #151515 30%, #666 32% 36%, #141414 38% 48%, var(--accent) 50% 60%, #191919 62%);
+    box-shadow: 0 0 0 1px #555; transition: transform .4s;
+  }
+  .tyre:hover::before { transform: scale(1.12); }
+  .tools .menu { width: 2rem; justify-content: center; flex-direction: column; gap: 6px; }
+  .menu i { width: 22px; height: 2px; background: currentColor; transition: transform .4s var(--btn-ease); }
+  .menu[aria-expanded='true'] i:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu[aria-expanded='true'] i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .mobile-menu { position: fixed; inset: var(--header-h) 0 0; z-index: calc(var(--header-z) - 1); background: var(--noche-honda); padding: 2rem; overflow: auto; animation: slide .4s var(--btn-ease); }
+  @keyframes slide { from { opacity: 0; transform: translateX(20%); } }
+  .mobile-menu nav { display: grid; gap: 1.2rem; }
+  .mobile-menu a { font-size: clamp(2rem, 6svh, 4rem); text-decoration: none; }
+  .mobile-menu a:hover { color: var(--accent); }
+  @media (min-width: 64em) {
+    .nav { display: flex; }
+    .tools .menu { display: none; }
+    .tools .tyre { padding-left: 1.5rem; background: linear-gradient(#444,#444) left center / 1px 1.4rem no-repeat; }
+  }
+  @media (max-width: 47.99em) {
+    .tools { gap: .5rem; }
+    .tools button { justify-content: center; width: 2.4rem; }
+    .engine > span:last-child, .tyre span { display: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--noche-honda); } }
 </style>

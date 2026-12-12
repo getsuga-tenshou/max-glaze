@@ -1,31 +1,23 @@
-/* max/glaze design tokens.
-   Roles mirror a restrained editorial system: dark navy, light "niebla", warm "salvia".
-   Four tyre-compound themes swap the accent roles via html[data-compound]. */
-
 :root {
-  /* Theme roles (default: soft) */
-  --noche: #10162f;
-  --noche-honda: #0a0f22;
-  --arbol: #d4313b;
-  --tinta: #f5f5f7;
-  --tinta-inv: #10162f;
-  --color-coral: #ff4d5a;
-  --color-cacao: #10162f;
-  --color-salvia: #f1c9a5;
-  --color-niebla: #f5f5f7;
-  --color-nogal: #5a5f78;
-
-  /* Type */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Inter Variable', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
-  --font-hand: 'Caveat', cursive;
+  --noche: #101113;
+  --noche-honda: #09090a;
+  --tinta: #fafafa;
+  --color-coral: #ff641f;
+  --arbol: var(--color-coral);
+  --color-salvia: #d6d6d6;
+  --color-niebla: #f3f3f3;
+  --color-cacao: var(--tinta);
+  --color-nogal: #b5b6bb;
+  --panel: #17181b;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo Variable', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --font-lib: var(--font-body);
 
   --step-h1: clamp(2.75rem, 1.2rem + 4.6vw, 5.5rem);
-  --step-h2: clamp(2.25rem, 1.4rem + 2.2vw, 3.75rem);
+  --step-h2: clamp(2.25rem, 1.4rem + 3vw, 5rem);
   --step-h3: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  --step-lead: clamp(1.25rem, 1rem + 0.7vw, 1.625rem);
+  --step-lead: clamp(1rem, .85rem + 0.5vw, 1.32rem);
   --step-body: 1.0625rem;
   --step-small: 0.875rem;
   --step-label: 0.75rem;
@@ -39,23 +31,20 @@
 
   /* Spacing */
   --spacing: 0.25rem;
-  --contenido: 75rem;
-  --py-section: calc(var(--spacing) * 12);
+  --contenido: 84rem;
+  --py-section: 5rem;
   --px-section: calc(var(--spacing) * 5);
 
   /* Radii */
   --r-1: 4px;
   --r-2: 8px;
   --r-3: 12px;
-  --r-4: 16px;
-  --r-5: 24px;
-  --r-6: 32px;
-  --r-pill: 9999px;
-
-  /* Header geometry */
-  --header-h: 4.5rem;
-  --header-px: calc(var(--spacing) * 5);
-  --header-py: calc(var(--spacing) * 4);
+  --r-4: 10px;
+  --r-5: 14px;
+  --r-6: 16px;
+  --r-pill: 6px;
+  --header-h: 4.25rem;
+  --header-px: max(var(--px-section), (100% - 106rem) / 2);
   --header-z: 55;
 
   /* Surface defaults (overridden by .surface-*) */
@@ -64,90 +53,26 @@
   --fg2: color-mix(in srgb, var(--tinta) 60%, transparent);
   --rule: color-mix(in srgb, var(--tinta) 14%, transparent);
   --accent: var(--color-coral);
-  --btn-bg: color-mix(in srgb, var(--arbol), #000 40%);
-  --btn-fg: #fff;
-
-  --hero-ink: #f5f5f7;
-  --grain-opacity: 0.09;
+  --btn-bg: var(--accent);
+  --btn-fg: var(--noche-honda);
 }
 
 @media (min-width: 48em) {
   :root {
-    --header-px: calc(var(--spacing) * 8);
-    --py-section: calc(var(--spacing) * 16);
-    --px-section: calc(var(--spacing) * 10);
-  }
-}
-@media (min-width: 64em) {
-  :root {
-    --header-px: max(calc(var(--spacing) * 12), calc((100% - var(--contenido)) / 2));
-    --header-py: calc(var(--spacing) * 6);
-    --py-section: calc(var(--spacing) * 28);
-    --px-section: calc(var(--spacing) * 10);
+    --px-section: 5.6vw;
+    --py-section: clamp(5rem, 7vw, 8rem);
+    --header-h: 5rem;
   }
 }
 
-/* Tyre compounds */
-html[data-compound='medium'] {
-  --arbol: #d9a400;
-  --color-coral: #ffd12e;
-  --color-salvia: #f6e3a1;
-}
-html[data-compound='inter'] {
-  --noche: #0f2419;
-  --noche-honda: #08170f;
-  --arbol: #3f8f3a;
-  --color-coral: #7bd35f;
-  --color-salvia: #cfe6a4;
-  --color-cacao: #0f2419;
-  --tinta-inv: #0f2419;
-}
-html[data-compound='wet'] {
-  --noche: #f5f5f7;
-  --noche-honda: #14213d;
-  --tinta: #14213d;
-  --tinta-inv: #f5f5f7;
-  --arbol: #2f6db5;
-  --color-coral: #3d8be0;
-  --color-salvia: #cadcee;
-  --color-cacao: #14213d;
-  --color-niebla: #ffffff;
-  --color-nogal: #4a5877;
-  --grain-opacity: 0.05;
-}
+html[data-compound='medium'] { --color-coral: #ffd12e; }
+html[data-compound='inter'] { --color-coral: #78de76; }
+html[data-compound='wet'] { --color-coral: #57b7ff; }
 
-/* Surfaces */
-.surface-dark {
-  --bg: var(--noche);
-  --fg: var(--tinta);
-  --fg2: color-mix(in srgb, var(--tinta) 60%, transparent);
-  --rule: color-mix(in srgb, var(--tinta) 14%, transparent);
-  --accent: var(--color-coral);
-  background: var(--bg);
-  color: var(--fg);
-}
-.surface-light {
-  --bg: var(--color-niebla);
-  --fg: var(--color-cacao);
+.surface-dark, .surface-light, .surface-warm {
   --fg2: var(--color-nogal);
-  --rule: color-mix(in srgb, var(--color-cacao) 15%, transparent);
-  --accent: var(--arbol);
   background: var(--bg);
   color: var(--fg);
 }
-.surface-warm {
-  --bg: var(--color-salvia);
-  --fg: var(--color-cacao);
-  --fg2: color-mix(in srgb, var(--color-cacao) 66%, transparent);
-  --rule: color-mix(in srgb, var(--color-cacao) 18%, transparent);
-  --accent: var(--arbol);
-  background: var(--bg);
-  color: var(--fg);
-}
-/* In the wet theme the "dark" surface is a pale one, so keep a true dark for photo-led surfaces */
-html[data-compound='wet'] .surface-dark {
-  --bg: #14213d;
-  --fg: #f5f5f7;
-  --fg2: rgba(245, 245, 247, 0.62);
-  --rule: rgba(245, 245, 247, 0.16);
-}
+.surface-light { --bg: #0c0d0f; }
+.surface-warm { --bg: #141416; }

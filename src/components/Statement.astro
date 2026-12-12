@@ -1,17 +1,18 @@
 ---
+import Pic from './Pic.astro';
 import { c, nf, s } from '../lib/data';
 const lights = s.wb.lightsToFlag;
 const pairs: [string, string][] = [
   ['The car is fast.', 'The driver is faster.'],
-  [`${nf(c('wins'))} wins is a pattern.`, 'Not a coincidence.'],
+  [`${nf(c('wins'))} wins.`, 'And counting.'],
   ['Some drivers chase records.', 'Max keeps rewriting them.'],
   lights ? [`${nf(lights)} times he led every lap.`, 'The rest were chasing.'] : ['Pole is a start.', 'The flag is the point.'],
 ];
 ---
-<section class="statement surface-light section" id="statement" data-sube data-surface="light" aria-label="Statement">
+<section class="statement surface-light section" id="statement" aria-label="Statement">
+  <div class="statement__bg" aria-hidden="true"><Pic id="rb19-side" sizes="100vw" widths={[800, 1600, 2400]} alt="" /></div>
   <div class="wrap">
-    <p class="label statement__label">The case in one line</p>
-    <div class="rot" id="rotator" aria-live="polite">
+    <div class="rot" id="rotator" aria-live="off">
       {pairs.map(([a, b], i) => (
         <p class={`rot__pair ${i === 0 ? 'on' : ''}`} data-i={i}>
           <span class="rot__a display">{a}</span>
@@ -19,22 +20,26 @@ const pairs: [string, string][] = [
         </p>
       ))}
     </div>
-    <div class="statement__dots" aria-hidden="true">{pairs.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+    <div class="statement__dots js-only">{pairs.map((_, i) => (
+      <button type="button" aria-label={`Show line ${i+1}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+    ))}</div>
   </div>
 </section>
 
 <style>
-  .statement { padding-block: calc(var(--py-section) * 1.15); }
-  .statement__label { margin-bottom: 2rem; }
+  .statement { isolation: isolate; overflow: hidden; padding-block: calc(var(--py-section) * 1.15); }
+  .statement__bg { position: absolute; inset: -15% 0; z-index: -1; }
+  .statement__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#070709f5,#070709bb 42%,#07070940),radial-gradient(#0006 1px,transparent 1px) 0 0 / 4px 4px; }
   .rot { display: grid; }
-  .rot__pair { grid-area: 1 / 1; display: grid; gap: .15em; font-size: clamp(2.6rem, 1rem + 6.6vw, 7.2rem); line-height: .98; opacity: 0; visibility: hidden; transition: opacity .7s var(--ease-suave), visibility .7s; }
+  .rot__pair { grid-area: 1 / 1; display: grid; align-content: center; gap: .15em; font-size: clamp(2rem, 1rem + 3.5vw, 5rem); line-height: .98; opacity: 0; visibility: hidden; transition: opacity .7s var(--ease-suave), visibility .7s; }
   .rot__pair.on { opacity: 1; visibility: visible; }
-  .rot__a { color: var(--fg2); }
-  .rot__b { color: var(--fg); font-style: italic; }
+  .rot__a { color: white; }
+  .rot__b { color: var(--accent); }
   .rot__pair.on .rot__a { animation: up .9s var(--ease-out-expo) both; }
   .rot__pair.on .rot__b { animation: up .9s .12s var(--ease-out-expo) both; }
   @keyframes up { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
-  .statement__dots { display: flex; gap: .5rem; margin-top: 2.5rem; }
-  .statement__dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--rule); transition: background-color .4s, transform .4s; }
-  .statement__dots i.on { background: var(--accent); transform: scale(1.4); }
+  .statement__dots { display: flex; gap: .4rem; margin-top: 1.6rem; }
+  .statement__dots button { width: 2.6rem; height: 2.5rem; }
+  .statement__dots button::before { content: ''; display: block; height: 3px; background: #ffffff66; transition: background .3s; }
+  .statement__dots button:is(:hover,[aria-pressed=true])::before { background: var(--accent); }
 </style>

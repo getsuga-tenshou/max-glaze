@@ -10,7 +10,6 @@ import { initLibrary } from './library';
 import { initRecords } from './records';
 
 gsap.registerPlugin(ScrollTrigger);
-const root = document.documentElement;
 const noMotion = reduced();
 let lenis: Lenis | null = null;
 
@@ -40,9 +39,9 @@ function initAnchors(): void {
     const target = document.querySelector(url.hash);
     if (!target) return;
     e.preventDefault();
-    scrollToEl(target, url.hash === '#top' ? 0 : 0);
-    history.replaceState(null, '', url.hash);
     closeMenu();
+    scrollToEl(target);
+    history.replaceState(null, '', url.hash);
   });
 }
 
@@ -51,6 +50,7 @@ function closeMenu(): void {
   const btn = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (!btn || !menu || menu.hidden) return;
+  for (const el of $$('main, footer, #chat-fab, #chat-float')) el.inert = false;
   menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); lenis?.start(); document.body.style.overflow = '';
 }
 function initMenu(): void {
@@ -58,128 +58,86 @@ function initMenu(): void {
   const menu = document.getElementById('mobile-menu');
   btn?.addEventListener('click', () => {
     if (!menu) return;
-    const open = menu.hidden;
-    menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-    if (open) { lenis?.stop(); document.body.style.overflow = 'hidden'; } else { lenis?.start(); document.body.style.overflow = ''; }
+    if (!menu.hidden) return closeMenu();
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    lenis?.stop();
+    document.body.style.overflow = 'hidden';
+    for (const el of $$('main, footer, #chat-fab, #chat-float')) el.inert = true;
   });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-}
-
-/* ---------- Loader curtain with rolling number ---------- */
-function initLoader(): Promise<void> {
-  return new Promise((resolve) => {
-    const loader = document.getElementById('loader');
-    const num = document.getElementById('loader-num');
-    if (!loader || !num) { root.classList.add('loaded', 'done'); return resolve(); }
-    const total = Number(loader.dataset.total ?? 0);
-    const finish = () => {
-      if (root.classList.contains('loaded')) return;
-      root.classList.add('loaded');
-      window.setTimeout(() => root.classList.add('done'), 1300);
-      resolve();
-    };
-    if (noMotion) { num.textContent = String(total); finish(); return; }
-    const o = { v: 0 };
-    let ready = document.readyState === 'complete';
-    let counted = false;
-    const go = () => { if (ready && counted) finish(); };
-    window.addEventListener('load', () => { ready = true; go(); });
-    gsap.to(o, { v: total, duration: 1.5, ease: 'power3.inOut', onUpdate: () => { num.textContent = String(Math.round(o.v)); }, onComplete: () => { counted = true; window.setTimeout(go, 250); } });
-    window.setTimeout(finish, 4500);
+  window.matchMedia('(min-width: 64em)').addEventListener('change', closeMenu);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) { closeMenu(); btn?.focus(); }
   });
 }
 
-/* ---------- Header ink follows the surface beneath it ---------- */
-function initInk(): void {
-  const set = (dark: boolean) => { if (dark) root.setAttribute('data-ink', 'dark'); else root.removeAttribute('data-ink'); };
-  const secs = $$('[data-surface]');
-  const update = () => {
-    const y = 40;
-    let cur: HTMLElement | null = null;
-    for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = s; }
-    const surf = cur?.dataset.surface;
-    set(surf === 'light' || surf === 'warm');
+function initOverview(): void {
+  const photos = $$('.shot');
+  const counter = $('#current-photo');
+  const controls = $('.gallery-controls');
+  let current = 0;
+  $$('[data-step]').forEach((button) => button.addEventListener('click', () => {
+    current = (current + Number(button.dataset.step) + photos.length) % photos.length;
+    photos.forEach((photo, i) => photo.setAttribute('aria-hidden', String(i !== current)));
+    if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+    controls?.style.setProperty('--progress', current * 100 + '%');
+  }));
+
+  const links = $$<HTMLAnchorElement>('.nav a');
+  const sections = links.map(link => $(link.hash));
+  const boundary = () => Math.round(innerHeight * .35);
+  const highlight = () => {
+    let active = -1;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top <= boundary()) active = i;
+    });
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  let observer: IntersectionObserver;
+  const watch = () => {
+    observer?.disconnect();
+    observer = new IntersectionObserver(highlight, { rootMargin: '0px 0px -' + (innerHeight - boundary()) + 'px 0px' });
+    sections.forEach(section => section && observer.observe(section));
+    highlight();
+  };
+  window.addEventListener('resize', watch);
+  watch();
 }
 
-/* ---------- Panels, parallax, hero ---------- */
-function initPanels(): void {
-  const hero = $('.hero');
-  const onScroll = () => root.classList.toggle('hero-gone', window.scrollY > window.innerHeight * 1.02);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (noMotion) return;
-
-  const car = document.getElementById('bg-car');
-  if (car) gsap.fromTo(car, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1.2 } });
-
-  if (hero) {
-    const img = $('.hero__img', hero);
-    if (img) gsap.to(img, { scale: 1.16, yPercent: 6, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: '+=900', scrub: true } });
-    const content = $('.hero__content', hero);
-    if (content) gsap.to(content, { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: '+=700', scrub: true } });
-  }
-
-  // Each rising panel settles the one before it
-  $$('[data-sube]').forEach((el) => {
-    const prev = el.previousElementSibling as HTMLElement | null;
-    const target = prev && prev.matches('section') && !prev.classList.contains('hero') && !prev.classList.contains('seasons') ? $('.wrap', prev) : null;
-    if (!target) return;
-    gsap.to(target, { scale: 0.965, opacity: 0.5, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 15%', scrub: true } });
-  });
-}
-
-/* ---------- Seasons: pinned browser-frame showcase ---------- */
+/* Pin the title years only when there is room for a complete season card. */
 function initSeasons(): void {
-  const section = document.getElementById('seasons');
-  const viewport = document.getElementById('frame-viewport');
-  const track = document.getElementById('frame-track');
-  if (!section || !viewport || !track) return;
-  const slides = $$('.slide', track);
-  const btns = $$('#seasons-index button');
-  const yearEl = document.getElementById('frame-year');
-  let active = -1;
-  const activate = (n: number) => {
-    if (n === active || !slides[n]) return;
-    active = n;
-    btns.forEach((b, k) => b.classList.toggle('on', k === n));
-    if (yearEl) yearEl.textContent = slides[n].dataset.season ?? '';
-    $$('[data-roll]', slides[n]).forEach((el) => rollTo(el, Number(el.dataset.roll ?? 0), 1.0));
-  };
-  activate(0);
-  if (slides.length < 2) return;
-
-  if (noMotion) {
-    btns.forEach((b, k) => b.addEventListener('click', () => { viewport.scrollTo({ top: slides[k].offsetTop, behavior: 'auto' }); activate(k); }));
-    viewport.addEventListener('scroll', () => activate(Math.round(viewport.scrollTop / Math.max(1, slides[0].offsetHeight))), { passive: true });
-    return;
+  const section = $('#seasons');
+  if (!section) return;
+  const slides = $$('.slide', section);
+  const buttons = $$('#seasons-index button', section);
+  let active = 0;
+  function activate(index: number) {
+    if (active === index || !slides[index]) return;
+    active = index;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    slides.forEach((slide, i) => slide.hidden = i !== index);
+    $$('[data-roll]', slides[index]).forEach(el => rollTo(el, Number(el.dataset.roll), .65));
   }
-  section.classList.add('pinned');
-  const stepVh = 0.7;
-  const setH = () => { section.style.setProperty('--pin-h', `${Math.round(window.innerHeight * (1 + slides.length * stepVh))}px`); };
-  setH();
-  window.addEventListener('resize', () => { setH(); ScrollTrigger.refresh(); });
-  const st = ScrollTrigger.create({
-    trigger: section, start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: (self) => {
-      const h = slides[0].offsetHeight;
-      const p = self.progress;
-      const f = Math.min(slides.length - 1, p * slides.length * 1.0);
-      const idx = Math.min(slides.length - 1, Math.floor(f + 0.0001));
-      // ease between slides: hold at each slide, then move
-      const frac = f - Math.floor(f);
-      const eased = frac < 0.55 ? 0 : (frac - 0.55) / 0.45;
-      const pos = Math.min(slides.length - 1, idx + (idx < slides.length - 1 ? eased * eased * (3 - 2 * eased) : 0));
-      gsap.set(track, { y: -pos * h });
-      activate(Math.min(slides.length - 1, Math.round(pos)));
-    },
-  });
-  btns.forEach((b, k) => b.addEventListener('click', () => {
-    const top = st.start + ((st.end - st.start) * (k + 0.2)) / slides.length;
-    if (lenis) lenis.scrollTo(top, { duration: 1.2 }); else window.scrollTo(0, top);
+  if (slides.length < 2) return;
+  let pin: ScrollTrigger | undefined;
+  if (!noMotion) {
+    gsap.matchMedia().add('(min-width: 64em) and (min-height: 44em)', () => {
+      section.style.setProperty('--pin-h', (100 + (slides.length - 1) * 54) + 'svh');
+      section.classList.add('pinned');
+      pin = ScrollTrigger.create({
+        trigger: section, start: 'top top', end: 'bottom bottom',
+        onUpdate: self => activate(Math.round(self.progress * (slides.length - 1))),
+      });
+      return () => { section.classList.remove('pinned'); pin = undefined; };
+    });
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    if (!pin || !lenis) return activate(i);
+    const top = pin.start + (pin.end - pin.start) * i / (slides.length - 1);
+    lenis.scrollTo(top, { duration: .75 });
   }));
 }
 
@@ -196,22 +154,28 @@ function initRotator(): void {
   const rot = document.getElementById('rotator');
   if (!rot) return;
   const pairs = $$('.rot__pair', rot);
-  const dots = $$('.statement__dots i');
-  if (noMotion) { rot.classList.add('static'); return; }
-  let i = 0;
-  window.setInterval(() => {
-    if (document.hidden) return;
-    pairs[i].classList.remove('on'); dots[i]?.classList.remove('on');
-    i = (i + 1) % pairs.length;
-    pairs[i].classList.add('on'); dots[i]?.classList.add('on');
-  }, 3800);
-}
-
-/* ---------- Hero intro ---------- */
-function heroIntro(): void {
+  const buttons = $$('.statement__dots button');
+  let current = 0;
+  const show = (index: number) => {
+    pairs.forEach((pair, i) => pair.classList.toggle('on', index === i));
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    current = index;
+  };
+  let autoplay = !noMotion;
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    autoplay = false;
+    show(i);
+  }));
   if (noMotion) return;
-  const items = $$('.hero__kicker, .hero h1, .hero .lead, .hero__cta, .hero__chip, .donut');
-  gsap.from(items, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15 });
+  const section = $('#statement')!;
+  gsap.fromTo('.statement__bg', { yPercent: -10 }, {
+    yPercent: 10, ease: 'none',
+    scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
+  });
+  window.setInterval(() => {
+    if (!autoplay || document.hidden || section.matches(':hover, :focus-within')) return;
+    show((current + 1) % pairs.length);
+  }, 4500);
 }
 
 initTheme();
@@ -219,8 +183,7 @@ initEngine();
 initScroll();
 initAnchors();
 initMenu();
-initInk();
-initPanels();
+initOverview();
 initSeasons();
 initReveal();
 initRotator();
@@ -228,5 +191,4 @@ initLibrary();
 initRecords();
 initChat();
 initDonut();
-void initLoader().then(() => { heroIntro(); ScrollTrigger.refresh(); });
 window.addEventListener('load', () => ScrollTrigger.refresh());
